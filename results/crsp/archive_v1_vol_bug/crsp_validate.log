@@ -1,0 +1,134 @@
+dev STATIC        fixed    SR  -0.46 trades   558 (0.3s)
+dev STATIC        vol      SR   0.17 trades   108 (0.3s)
+dev STATIC        adaptive SR  -0.47 trades   560 (0.9s)
+dev EG            fixed    SR  -0.27 trades   119 (0.1s)
+dev EG            vol      SR   0.20 trades    46 (0.1s)
+dev EG            adaptive SR  -0.26 trades   118 (0.2s)
+dev ROLL60        fixed    SR  -0.55 trades  1194 (0.4s)
+dev ROLL60        vol      SR  -0.46 trades  1124 (0.4s)
+dev ROLL60        adaptive SR  -0.43 trades  1149 (1.1s)
+dev ROLL120       fixed    SR  -0.04 trades   766 (0.5s)
+dev ROLL120       vol      SR   0.02 trades   674 (0.4s)
+dev ROLL120       adaptive SR  -0.01 trades   744 (0.9s)
+dev ROLL250       fixed    SR  -0.28 trades   498 (0.4s)
+dev ROLL250       vol      SR  -0.11 trades   360 (0.4s)
+dev ROLL250       adaptive SR  -0.28 trades   495 (0.8s)
+dev KF-MLE        fixed    SR  -3.12 trades  1784 (0.3s)
+dev KF-MLE        vol      SR  -2.55 trades  1273 (0.4s)
+dev KF-MLE        adaptive SR  -2.00 trades  1423 (1.2s)
+dev KF-d1e-06     fixed    SR  -0.10 trades   440 (0.3s)
+dev KF-d1e-06     vol      SR   0.21 trades   108 (0.3s)
+dev KF-d1e-06     adaptive SR  -0.09 trades   440 (1.0s)
+dev KF-d1e-05     fixed    SR  -0.05 trades   394 (0.4s)
+dev KF-d1e-05     vol      SR   0.49 trades   100 (0.4s)
+dev KF-d1e-05     adaptive SR  -0.04 trades   394 (0.8s)
+dev KF-d0.0001    fixed    SR   0.24 trades   256 (0.3s)
+dev KF-d0.0001    vol      SR   0.42 trades    69 (0.3s)
+dev KF-d0.0001    adaptive SR   0.24 trades   255 (1.1s)
+dev KF-d0.001     fixed    SR   0.58 trades   103 (0.2s)
+dev KF-d0.001     vol      SR   0.25 trades    30 (0.2s)
+dev KF-d0.001     adaptive SR   0.58 trades   102 (0.9s)
+dev KF-d0.01      fixed    SR   0.19 trades    33 (0.2s)
+dev KF-d0.01      vol      SR   0.19 trades    12 (0.2s)
+dev KF-d0.01      adaptive SR   0.22 trades    31 (0.9s)
+dev KF-d0.1       fixed    SR   0.01 trades     9 (0.2s)
+dev KF-d0.1       vol      SR   0.06 trades     4 (0.2s)
+dev KF-d0.1       adaptive SR   0.01 trades     9 (1.0s)
+dev CHAN-d0.0001  fixed    SR   0.82 trades   188 (0.3s)
+dev CHAN-d0.0001  vol      SR   0.48 trades    47 (0.3s)
+dev CHAN-d0.0001  adaptive SR   0.85 trades   188 (1.4s)
+dev KF-SPREAD     fixed    SR   0.06 trades    67 (0.3s)
+dev KF-SPREAD     vol      SR   0.17 trades     9 (0.4s)
+dev KF-SPREAD     adaptive SR   0.07 trades    61 (1.1s)
+val STATIC        fixed    SR  -0.17 trades   440 (0.3s)
+val STATIC        vol      SR   0.18 trades    74 (0.3s)
+val STATIC        adaptive SR  -0.17 trades   440 (1.1s)
+val EG            fixed    SR   0.30 trades    48 (0.1s)
+val EG            vol      SR   0.13 trades    19 (0.1s)
+val EG            adaptive SR   0.30 trades    48 (0.1s)
+val ROLL60        fixed    SR   0.11 trades  1022 (0.4s)
+val ROLL60        vol      SR   0.21 trades   970 (0.5s)
+val ROLL60        adaptive SR   0.11 trades  1022 (0.9s)
+val ROLL120       fixed    SR   0.28 trades   608 (0.3s)
+val ROLL120       vol      SR   0.36 trades   535 (0.4s)
+val ROLL120       adaptive SR   0.28 trades   608 (0.9s)
+val ROLL250       fixed    SR   0.30 trades   395 (0.4s)
+val ROLL250       vol      SR   0.16 trades   287 (0.3s)
+val ROLL250       adaptive SR   0.30 trades   395 (0.8s)
+val KF-MLE        fixed    SR  -1.34 trades  1411 (0.4s)
+val KF-MLE        vol      SR  -1.35 trades  1000 (0.4s)
+val KF-MLE        adaptive SR  -1.34 trades  1411 (1.5s)
+val KF-d1e-06     fixed    SR   0.65 trades   324 (0.4s)
+val KF-d1e-06     vol      SR   0.07 trades    68 (0.3s)
+val KF-d1e-06     adaptive SR   0.65 trades   324 (1.0s)
+val KF-d1e-05     fixed    SR   0.48 trades   287 (0.3s)
+val KF-d1e-05     vol      SR  -0.05 trades    64 (0.3s)
+val KF-d1e-05     adaptive SR   0.48 trades   287 (1.1s)
+val KF-d0.0001    fixed    SR   0.45 trades   184 (0.3s)
+val KF-d0.0001    vol      SR   0.09 trades    47 (0.3s)
+val KF-d0.0001    adaptive SR   0.45 trades   184 (1.1s)
+val KF-d0.001     fixed    SR   0.54 trades    79 (0.3s)
+val KF-d0.001     vol      SR   0.15 trades    24 (0.3s)
+val KF-d0.001     adaptive SR   0.54 trades    79 (1.0s)
+val KF-d0.01      fixed    SR   0.26 trades    22 (0.2s)
+val KF-d0.01      vol      SR   0.04 trades    11 (0.3s)
+val KF-d0.01      adaptive SR   0.26 trades    22 (1.2s)
+val KF-d0.1       fixed    SR  -0.25 trades    10 (0.2s)
+val KF-d0.1       vol      SR  -0.23 trades     6 (0.3s)
+val KF-d0.1       adaptive SR  -0.25 trades    10 (0.8s)
+val CHAN-d0.0001  fixed    SR   0.58 trades   121 (0.2s)
+val CHAN-d0.0001  vol      SR   0.16 trades    28 (0.2s)
+val CHAN-d0.0001  adaptive SR   0.58 trades   121 (1.0s)
+val KF-SPREAD     fixed    SR   0.59 trades    58 (0.2s)
+val KF-SPREAD     vol      SR  -0.49 trades    10 (0.4s)
+val KF-SPREAD     adaptive SR   0.59 trades    58 (1.2s)
+{
+ "created_at": "2026-11-28T15:16:53Z",
+ "prereg_sha256": "295fc6eca978e6cb341e5f2457d3c06df687703db8e5376b89f5a6f3c3a2b312",
+ "package_version": "1.0.0",
+ "model_versions": {
+  "kalman_filter": "1.0",
+  "dynreg": "1.0",
+  "pci": "1.0",
+  "static_ols": "1.0",
+  "rolling_ols": "1.0",
+  "engle_granger": "1.0",
+  "ou": "1.0",
+  "breaks": "1.0",
+  "backtest": "1.0",
+  "export_schema": "1.0"
+ },
+ "selection_metric": "net Sharpe on the validation split",
+ "families": {
+  "static": {
+   "spec": "STATIC",
+   "rule": "vol",
+   "val_sharpe": 0.17695981024794102,
+   "val_n_trades": 74
+  },
+  "engle_granger": {
+   "spec": "EG",
+   "rule": "fixed",
+   "val_sharpe": 0.2972285575443006,
+   "val_n_trades": 48
+  },
+  "rolling": {
+   "spec": "ROLL120",
+   "rule": "vol",
+   "val_sharpe": 0.3644272312765594,
+   "val_n_trades": 535
+  },
+  "kalman_hedge": {
+   "spec": "KF-d1e-06",
+   "rule": "fixed",
+   "val_sharpe": 0.6483557283977168,
+   "val_n_trades": 324
+  },
+  "kalman_spread": {
+   "spec": "KF-SPREAD",
+   "rule": "fixed",
+   "val_sharpe": 0.5873830340360391,
+   "val_n_trades": 58
+  }
+ }
+}

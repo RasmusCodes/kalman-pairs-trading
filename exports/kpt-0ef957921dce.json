@@ -1,0 +1,233 @@
+{
+ "config": {
+  "break_day": 100,
+  "false_alarm_target": 0.2,
+  "seeds": 200,
+  "window": 252
+ },
+ "created_at": "2026-11-29T16:24:41Z",
+ "data": {
+  "dataset": "synthetic",
+  "dataset_digest": "synthetic-seeds-1000-1029-5000-5199-9000-9199",
+  "licence": "generated",
+  "source": "kpt.data.synthetic.make_pair (seeded)"
+ },
+ "evidence": "synthetic (known truth)",
+ "experiment_id": "kpt-0ef957921dce",
+ "files": {},
+ "kind": "synthetic",
+ "metrics": {
+  "rows": 24
+ },
+ "model_versions": {
+  "backtest": "1.0",
+  "breaks": "1.0",
+  "dynreg": "1.0",
+  "engle_granger": "1.0",
+  "export_schema": "1.0",
+  "kalman_filter": "1.0",
+  "ou": "1.0",
+  "pci": "1.0",
+  "rolling_ols": "1.0",
+  "signals": "1.1",
+  "static_ols": "1.0"
+ },
+ "name": "Synthetic SYN2: break detection at matched false-alarm rate",
+ "package_version": "1.0.0",
+ "project": "kalman-pairs-trading",
+ "schema": "kpt.experiment/1",
+ "table": [
+  {
+   "detect_within_126d": 0.685,
+   "false_alarm_252d": null,
+   "false_alarm_pre_break": 0.09,
+   "median_delay": 53.0,
+   "monitor": "Page CUSUM on OU innovations (frozen formation spread)",
+   "scenario": "break"
+  },
+  {
+   "detect_within_126d": 0.46,
+   "false_alarm_252d": null,
+   "false_alarm_pre_break": 0.08,
+   "median_delay": 70.0,
+   "monitor": "Page CUSUM on Kalman innovations (delta = 1e-3)",
+   "scenario": "break"
+  },
+  {
+   "detect_within_126d": 0.44,
+   "false_alarm_252d": null,
+   "false_alarm_pre_break": 0.075,
+   "median_delay": 41.5,
+   "monitor": "Page CUSUM on Kalman innovations (MLE)",
+   "scenario": "break"
+  },
+  {
+   "detect_within_126d": 0.57,
+   "false_alarm_252d": null,
+   "false_alarm_pre_break": 0.09,
+   "median_delay": 73.0,
+   "monitor": "Kalman hedge ratio leaves its formation band",
+   "scenario": "break"
+  },
+  {
+   "detect_within_126d": 0.295,
+   "false_alarm_252d": null,
+   "false_alarm_pre_break": 0.14,
+   "median_delay": 61.0,
+   "monitor": "Rolling Engle-Granger p-value (252-day window)",
+   "scenario": "break"
+  },
+  {
+   "detect_within_126d": 0.29,
+   "false_alarm_252d": null,
+   "false_alarm_pre_break": 0.02,
+   "median_delay": 66.0,
+   "monitor": "CUSUM of recursive residuals (regression levels)",
+   "scenario": "break"
+  },
+  {
+   "detect_within_126d": 0.975,
+   "false_alarm_252d": null,
+   "false_alarm_pre_break": null,
+   "median_delay": null,
+   "monitor": "BDE CUSUM 5% test (textbook bounds, not calibrated)",
+   "scenario": "break"
+  },
+  {
+   "detect_within_126d": 1.0,
+   "false_alarm_252d": null,
+   "false_alarm_pre_break": 1.0,
+   "median_delay": null,
+   "monitor": "PELT change point on the frozen spread (penalty 3 log n)",
+   "scenario": "break"
+  },
+  {
+   "detect_within_126d": 0.575,
+   "false_alarm_252d": null,
+   "false_alarm_pre_break": 0.09,
+   "median_delay": 59.0,
+   "monitor": "Page CUSUM on OU innovations (frozen formation spread)",
+   "scenario": "breakdown"
+  },
+  {
+   "detect_within_126d": 0.57,
+   "false_alarm_252d": null,
+   "false_alarm_pre_break": 0.08,
+   "median_delay": 65.0,
+   "monitor": "Page CUSUM on Kalman innovations (delta = 1e-3)",
+   "scenario": "breakdown"
+  },
+  {
+   "detect_within_126d": 0.18,
+   "false_alarm_252d": null,
+   "false_alarm_pre_break": 0.075,
+   "median_delay": 54.5,
+   "monitor": "Page CUSUM on Kalman innovations (MLE)",
+   "scenario": "breakdown"
+  },
+  {
+   "detect_within_126d": 0.34,
+   "false_alarm_252d": null,
+   "false_alarm_pre_break": 0.09,
+   "median_delay": 68.0,
+   "monitor": "Kalman hedge ratio leaves its formation band",
+   "scenario": "breakdown"
+  },
+  {
+   "detect_within_126d": 0.51,
+   "false_alarm_252d": null,
+   "false_alarm_pre_break": 0.14,
+   "median_delay": 66.0,
+   "monitor": "Rolling Engle-Granger p-value (252-day window)",
+   "scenario": "breakdown"
+  },
+  {
+   "detect_within_126d": 0.485,
+   "false_alarm_252d": null,
+   "false_alarm_pre_break": 0.025,
+   "median_delay": 71.0,
+   "monitor": "CUSUM of recursive residuals (regression levels)",
+   "scenario": "breakdown"
+  },
+  {
+   "detect_within_126d": 0.995,
+   "false_alarm_252d": null,
+   "false_alarm_pre_break": null,
+   "median_delay": null,
+   "monitor": "BDE CUSUM 5% test (textbook bounds, not calibrated)",
+   "scenario": "breakdown"
+  },
+  {
+   "detect_within_126d": 1.0,
+   "false_alarm_252d": null,
+   "false_alarm_pre_break": 1.0,
+   "median_delay": null,
+   "monitor": "PELT change point on the frozen spread (penalty 3 log n)",
+   "scenario": "breakdown"
+  },
+  {
+   "detect_within_126d": null,
+   "false_alarm_252d": 0.255,
+   "false_alarm_pre_break": null,
+   "median_delay": null,
+   "monitor": "Page CUSUM on OU innovations (frozen formation spread)",
+   "scenario": "constant"
+  },
+  {
+   "detect_within_126d": null,
+   "false_alarm_252d": 0.185,
+   "false_alarm_pre_break": null,
+   "median_delay": null,
+   "monitor": "Page CUSUM on Kalman innovations (delta = 1e-3)",
+   "scenario": "constant"
+  },
+  {
+   "detect_within_126d": null,
+   "false_alarm_252d": 0.165,
+   "false_alarm_pre_break": null,
+   "median_delay": null,
+   "monitor": "Page CUSUM on Kalman innovations (MLE)",
+   "scenario": "constant"
+  },
+  {
+   "detect_within_126d": null,
+   "false_alarm_252d": 0.22,
+   "false_alarm_pre_break": null,
+   "median_delay": null,
+   "monitor": "Kalman hedge ratio leaves its formation band",
+   "scenario": "constant"
+  },
+  {
+   "detect_within_126d": null,
+   "false_alarm_252d": 0.25,
+   "false_alarm_pre_break": null,
+   "median_delay": null,
+   "monitor": "Rolling Engle-Granger p-value (252-day window)",
+   "scenario": "constant"
+  },
+  {
+   "detect_within_126d": null,
+   "false_alarm_252d": 0.27,
+   "false_alarm_pre_break": null,
+   "median_delay": null,
+   "monitor": "CUSUM of recursive residuals (regression levels)",
+   "scenario": "constant"
+  },
+  {
+   "detect_within_126d": null,
+   "false_alarm_252d": 0.96,
+   "false_alarm_pre_break": null,
+   "median_delay": null,
+   "monitor": "BDE CUSUM 5% test (textbook bounds, not calibrated)",
+   "scenario": "constant"
+  },
+  {
+   "detect_within_126d": null,
+   "false_alarm_252d": 1.0,
+   "false_alarm_pre_break": null,
+   "median_delay": null,
+   "monitor": "PELT change point on the frozen spread (penalty 3 log n)",
+   "scenario": "constant"
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "config": {
+  "execution": "next_open",
+  "family": "kalman_spread",
+  "prereg_sha256": "62554a91ac9900e4e07edd7c3c77c7946037f0c1f05e223fcc018b6715211584",
+  "rule": "fixed",
+  "spec": "KF-SPREAD",
+  "split": "test"
+ },
+ "created_at": "2026-11-29T16:24:40Z",
+ "data": {
+  "dataset": "crsp_study",
+  "dataset_digest": "3d439f066b7b3925507f7ea6395d1e7e30840d4a8c61b5d48db2d2dcf9f8a04e",
+  "licence": "CRSP/WRDS licence: raw data not redistributed; only derived, aggregated results are exported",
+  "licensed": true,
+  "period": [
+   "2013-01-01",
+   "2024-12-31"
+  ],
+  "source": "CRSP daily stock file via WRDS (dsf, dsenames, dsedelist, dsp500list)",
+  "universe": "point-in-time S&P 500 members, FF48 industries 21, 22, 24, 34, 35, 36, 37, 40"
+ },
+ "evidence": "out-of-sample test (pre-registered, single look)",
+ "experiment_id": "kpt-42527748762f",
+ "files": {
+  "daily_csv": "kpt-42527748762f_daily.csv",
+  "daily_csv_sha256": "2fc03675d7f53e93727f43442352b1e41c69ce5e9179351b2e0723a51e0f3a5d",
+  "qros_manifest": "kpt-42527748762f_qros-run.json"
+ },
+ "kind": "backtest",
+ "metrics": {
+  "ann_return": 0.00011423716122682994,
+  "ann_vol": 0.013400528482700954,
+  "avg_gross_leverage": 0.1017986832599992,
+  "avg_open_pairs": 0.9920424403183024,
+  "avg_trade_ret_on_gross": 0.0001478309909778422,
+  "borrow_bps_yr": 1.2972218453360826,
+  "calmar": 0.002040335501189799,
+  "cost_commission_bps_yr": 1.461143596260017,
+  "cost_impact_bps_yr": 7.31772369815238,
+  "cost_slippage_bps_yr": 1.715908046973042,
+  "cost_spread_bps_yr": 1.9605638420976563,
+  "cost_total_bps_yr": 12.455339183483096,
+  "days": 3016,
+  "end": "2024-12-31",
+  "max_drawdown": -0.0559894003511745,
+  "median_holding_days": 25.0,
+  "n_trades": 101,
+  "sharpe": 0.008524825074943967,
+  "sharpe_se": 0.2890345256557293,
+  "sortino": 0.012222810897803062,
+  "start": "2013-01-08",
+  "time_in_market": 0.5268567639257294,
+  "total_return": 0.0002931969689541347,
+  "trades_per_year": 8.438992042440319,
+  "turnover_yr": 1.715908046973042,
+  "win_rate": 0.4752475247524752
+ },
+ "model_versions": {
+  "backtest": "1.0",
+  "breaks": "1.0",
+  "dynreg": "1.0",
+  "engle_granger": "1.0",
+  "export_schema": "1.0",
+  "kalman_filter": "1.0",
+  "ou": "1.0",
+  "pci": "1.0",
+  "rolling_ols": "1.0",
+  "signals": "1.1",
+  "static_ols": "1.0"
+ },
+ "name": "CRSP test kalman_spread: KF-SPREAD (fixed rule)",
+ "package_version": "1.0.0",
+ "project": "kalman-pairs-trading",
+ "schema": "kpt.experiment/1"
+}

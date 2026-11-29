@@ -1,0 +1,97 @@
+{
+ "schema": "kpt.experiment-index/1",
+ "project": "kalman-pairs-trading",
+ "generated_at": "2026-11-29T16:24:42Z",
+ "experiments": [
+  {
+   "experiment_id": "kpt-0ef957921dce",
+   "name": "Synthetic SYN2: break detection at matched false-alarm rate",
+   "kind": "synthetic",
+   "evidence": "synthetic (known truth)",
+   "created_at": "2026-11-29T16:24:41Z",
+   "file": "kpt-0ef957921dce.json",
+   "sharpe": null,
+   "n_trades": null
+  },
+  {
+   "experiment_id": "kpt-0f925f141963",
+   "name": "CRSP test static: STATIC (vol rule)",
+   "kind": "backtest",
+   "evidence": "out-of-sample test (pre-registered, single look)",
+   "created_at": "2026-11-29T16:24:40Z",
+   "file": "kpt-0f925f141963.json",
+   "sharpe": -0.2508700042890388,
+   "n_trades": 582
+  },
+  {
+   "experiment_id": "kpt-1819fc3d24d4",
+   "name": "Synthetic SYN1/SYN3: tracking and trading by data-generating process",
+   "kind": "synthetic",
+   "evidence": "synthetic (known truth)",
+   "created_at": "2026-11-29T16:24:41Z",
+   "file": "kpt-1819fc3d24d4.json",
+   "sharpe": null,
+   "n_trades": null
+  },
+  {
+   "experiment_id": "kpt-2ce4d810e561",
+   "name": "Case studies: named pairs, frozen configurations, walk-forward",
+   "kind": "case_study",
+   "evidence": "case study (hand-picked survivors; illustration, not evidence)",
+   "created_at": "2026-11-29T16:24:42Z",
+   "file": "kpt-2ce4d810e561.json",
+   "sharpe": null,
+   "n_trades": null
+  },
+  {
+   "experiment_id": "kpt-42527748762f",
+   "name": "CRSP test kalman_spread: KF-SPREAD (fixed rule)",
+   "kind": "backtest",
+   "evidence": "out-of-sample test (pre-registered, single look)",
+   "created_at": "2026-11-29T16:24:40Z",
+   "file": "kpt-42527748762f.json",
+   "sharpe": 0.008524825074943967,
+   "n_trades": 101
+  },
+  {
+   "experiment_id": "kpt-57899fe78686",
+   "name": "CRSP test engle_granger: EG (fixed rule)",
+   "kind": "backtest",
+   "evidence": "out-of-sample test (pre-registered, single look)",
+   "created_at": "2026-11-29T16:24:40Z",
+   "file": "kpt-57899fe78686.json",
+   "sharpe": -0.28013482286144875,
+   "n_trades": 100
+  },
+  {
+   "experiment_id": "kpt-75499fa2a53d",
+   "name": "CRSP test rolling: ROLL250 (fixed rule)",
+   "kind": "backtest",
+   "evidence": "out-of-sample test (pre-registered, single look)",
+   "created_at": "2026-11-29T16:24:40Z",
+   "file": "kpt-75499fa2a53d.json",
+   "sharpe": 0.07906143860756598,
+   "n_trades": 635
+  },
+  {
+   "experiment_id": "kpt-b56a882277b5",
+   "name": "CRSP pre-registered hypotheses H1-H3",
+   "kind": "diagnostic",
+   "evidence": "out-of-sample test (pre-registered, single look)",
+   "created_at": "2026-11-29T16:24:41Z",
+   "file": "kpt-b56a882277b5.json",
+   "sharpe": null,
+   "n_trades": null
+  },
+  {
+   "experiment_id": "kpt-f0f5626c6e2a",
+   "name": "CRSP test kalman_hedge: KF-d1e-06 (fixed rule)",
+   "kind": "backtest",
+   "evidence": "out-of-sample test (pre-registered, single look)",
+   "created_at": "2026-11-29T16:24:40Z",
+   "file": "kpt-f0f5626c6e2a.json",
+   "sharpe": -0.2793990013194783,
+   "n_trades": 561
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+experiment_id,name,kind,evidence,created_at,file,sharpe,n_trades
+kpt-0ef957921dce,Synthetic SYN2: break detection at matched false-alarm rate,synthetic,synthetic (known truth),2026-11-29T16:24:41Z,kpt-0ef957921dce.json,,
+kpt-0f925f141963,CRSP test static: STATIC (vol rule),backtest,"out-of-sample test (pre-registered, single look)",2026-11-29T16:24:40Z,kpt-0f925f141963.json,-0.2508700042890388,582.0
+kpt-1819fc3d24d4,Synthetic SYN1/SYN3: tracking and trading by data-generating process,synthetic,synthetic (known truth),2026-11-29T16:24:41Z,kpt-1819fc3d24d4.json,,
+kpt-2ce4d810e561,"Case studies: named pairs, frozen configurations, walk-forward",case_study,"case study (hand-picked survivors; illustration, not evidence)",2026-11-29T16:24:42Z,kpt-2ce4d810e561.json,,
+kpt-42527748762f,CRSP test kalman_spread: KF-SPREAD (fixed rule),backtest,"out-of-sample test (pre-registered, single look)",2026-11-29T16:24:40Z,kpt-42527748762f.json,0.008524825074943967,101.0
+kpt-57899fe78686,CRSP test engle_granger: EG (fixed rule),backtest,"out-of-sample test (pre-registered, single look)",2026-11-29T16:24:40Z,kpt-57899fe78686.json,-0.28013482286144875,100.0
+kpt-75499fa2a53d,CRSP test rolling: ROLL250 (fixed rule),backtest,"out-of-sample test (pre-registered, single look)",2026-11-29T16:24:40Z,kpt-75499fa2a53d.json,0.07906143860756598,635.0
+kpt-b56a882277b5,CRSP pre-registered hypotheses H1-H3,diagnostic,"out-of-sample test (pre-registered, single look)",2026-11-29T16:24:41Z,kpt-b56a882277b5.json,,
+kpt-f0f5626c6e2a,CRSP test kalman_hedge: KF-d1e-06 (fixed rule),backtest,"out-of-sample test (pre-registered, single look)",2026-11-29T16:24:40Z,kpt-f0f5626c6e2a.json,-0.2793990013194783,561.0

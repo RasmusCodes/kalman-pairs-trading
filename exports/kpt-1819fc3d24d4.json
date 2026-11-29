@@ -1,0 +1,880 @@
+{
+ "config": {
+  "dgps": [
+   "break_beta_jump=0.3",
+   "breakdown",
+   "constant",
+   "partial_sigma_rw=0.002",
+   "rw_beta_q_beta=0.0005",
+   "rw_beta_q_beta=0.002",
+   "rw_beta_q_beta=0.005",
+   "sine"
+  ],
+  "n": 1000,
+  "n_form": 500,
+  "seeds": 30
+ },
+ "created_at": "2026-11-29T16:24:41Z",
+ "data": {
+  "dataset": "synthetic",
+  "dataset_digest": "synthetic-seeds-1000-1029-5000-5199-9000-9199",
+  "licence": "generated",
+  "source": "kpt.data.synthetic.make_pair (seeded)"
+ },
+ "evidence": "synthetic (known truth)",
+ "experiment_id": "kpt-1819fc3d24d4",
+ "files": {},
+ "kind": "synthetic",
+ "metrics": {
+  "rows": 83
+ },
+ "model_versions": {
+  "backtest": "1.0",
+  "breaks": "1.0",
+  "dynreg": "1.0",
+  "engle_granger": "1.0",
+  "export_schema": "1.0",
+  "kalman_filter": "1.0",
+  "ou": "1.0",
+  "pci": "1.0",
+  "rolling_ols": "1.0",
+  "signals": "1.1",
+  "static_ols": "1.0"
+ },
+ "name": "Synthetic SYN1/SYN3: tracking and trading by data-generating process",
+ "package_version": "1.0.0",
+ "project": "kalman-pairs-trading",
+ "schema": "kpt.experiment/1",
+ "table": [
+  {
+   "beta_rmse": 0.148179368,
+   "dgp": "break_beta_jump=0.3",
+   "hedged_var": 4.14159e-05,
+   "n_seeds": 30,
+   "n_trades": 26.8666666667,
+   "sharpe_gross": 0.175486425,
+   "sharpe_net": -1.0816765814,
+   "spec": "KF-MLE"
+  },
+  {
+   "beta_rmse": 0.1712393382,
+   "dgp": "break_beta_jump=0.3",
+   "hedged_var": 4.28628e-05,
+   "n_seeds": 30,
+   "n_trades": 5.7666666667,
+   "sharpe_gross": 0.7848933276,
+   "sharpe_net": 0.6262376584,
+   "spec": "KF-SPREAD"
+  },
+  {
+   "beta_rmse": 0.1940953873,
+   "dgp": "break_beta_jump=0.3",
+   "hedged_var": 4.45625e-05,
+   "n_seeds": 30,
+   "n_trades": 7.4,
+   "sharpe_gross": 0.8319613097,
+   "sharpe_net": 0.6549920318,
+   "spec": "KF-d0.0001"
+  },
+  {
+   "beta_rmse": 0.1814687031,
+   "dgp": "break_beta_jump=0.3",
+   "hedged_var": 4.36095e-05,
+   "n_seeds": 30,
+   "n_trades": 5.4,
+   "sharpe_gross": 0.7910222769,
+   "sharpe_net": 0.6252530145,
+   "spec": "KF-d0.001"
+  },
+  {
+   "beta_rmse": 0.1589765484,
+   "dgp": "break_beta_jump=0.3",
+   "hedged_var": 4.19567e-05,
+   "n_seeds": 30,
+   "n_trades": 1.6,
+   "sharpe_gross": 0.4602915893,
+   "sharpe_net": 0.3553690321,
+   "spec": "KF-d0.01"
+  },
+  {
+   "beta_rmse": 0.1304210831,
+   "dgp": "break_beta_jump=0.3",
+   "hedged_var": 4.00754e-05,
+   "n_seeds": 30,
+   "n_trades": 0.0,
+   "sharpe_gross": 0.0,
+   "sharpe_net": 0.0,
+   "spec": "KF-d0.1"
+  },
+  {
+   "beta_rmse": 0.1536398498,
+   "dgp": "break_beta_jump=0.3",
+   "hedged_var": 4.18536e-05,
+   "n_seeds": 30,
+   "n_trades": 10.2333333333,
+   "sharpe_gross": 1.1559981464,
+   "sharpe_net": 0.8973870028,
+   "spec": "ROLL120"
+  },
+  {
+   "beta_rmse": 0.1594052926,
+   "dgp": "break_beta_jump=0.3",
+   "hedged_var": 4.27356e-05,
+   "n_seeds": 30,
+   "n_trades": 7.4333333333,
+   "sharpe_gross": 1.0940116323,
+   "sharpe_net": 0.9105624034,
+   "spec": "ROLL250"
+  },
+  {
+   "beta_rmse": 0.1679089801,
+   "dgp": "break_beta_jump=0.3",
+   "hedged_var": 4.28103e-05,
+   "n_seeds": 30,
+   "n_trades": 15.3666666667,
+   "sharpe_gross": 1.2306679695,
+   "sharpe_net": 0.8534950678,
+   "spec": "ROLL60"
+  },
+  {
+   "beta_rmse": 0.2129500934,
+   "dgp": "break_beta_jump=0.3",
+   "hedged_var": 4.61572e-05,
+   "n_seeds": 30,
+   "n_trades": 10.0,
+   "sharpe_gross": 0.7253114812,
+   "sharpe_net": 0.4962278567,
+   "spec": "STATIC"
+  },
+  {
+   "beta_rmse": 0.0216199955,
+   "dgp": "breakdown",
+   "hedged_var": 3.60643e-05,
+   "n_seeds": 30,
+   "n_trades": 19.3,
+   "sharpe_gross": -0.222349795,
+   "sharpe_net": -1.2770320825,
+   "spec": "KF-MLE"
+  },
+  {
+   "beta_rmse": 0.0317011053,
+   "dgp": "breakdown",
+   "hedged_var": 3.63215e-05,
+   "n_seeds": 30,
+   "n_trades": 4.9,
+   "sharpe_gross": 0.2830369496,
+   "sharpe_net": 0.1423697892,
+   "spec": "KF-SPREAD"
+  },
+  {
+   "beta_rmse": 0.0387482213,
+   "dgp": "breakdown",
+   "hedged_var": 3.64033e-05,
+   "n_seeds": 30,
+   "n_trades": 6.4333333333,
+   "sharpe_gross": 0.3884138223,
+   "sharpe_net": 0.2145853477,
+   "spec": "KF-d0.0001"
+  },
+  {
+   "beta_rmse": 0.0364920998,
+   "dgp": "breakdown",
+   "hedged_var": 3.63338e-05,
+   "n_seeds": 30,
+   "n_trades": 3.9333333333,
+   "sharpe_gross": 0.3938252109,
+   "sharpe_net": 0.248356643,
+   "spec": "KF-d0.001"
+  },
+  {
+   "beta_rmse": 0.0340175651,
+   "dgp": "breakdown",
+   "hedged_var": 3.62521e-05,
+   "n_seeds": 30,
+   "n_trades": 0.9,
+   "sharpe_gross": 0.0585022968,
+   "sharpe_net": 0.0041001474,
+   "spec": "KF-d0.01"
+  },
+  {
+   "beta_rmse": 0.0331353906,
+   "dgp": "breakdown",
+   "hedged_var": 3.62138e-05,
+   "n_seeds": 30,
+   "n_trades": 0.0,
+   "sharpe_gross": 0.0,
+   "sharpe_net": 0.0,
+   "spec": "KF-d0.1"
+  },
+  {
+   "beta_rmse": 0.1572635025,
+   "dgp": "breakdown",
+   "hedged_var": 4.18979e-05,
+   "n_seeds": 30,
+   "n_trades": 10.1666666667,
+   "sharpe_gross": 0.8243413441,
+   "sharpe_net": 0.5913074196,
+   "spec": "ROLL120"
+  },
+  {
+   "beta_rmse": 0.120619431,
+   "dgp": "breakdown",
+   "hedged_var": 3.97962e-05,
+   "n_seeds": 30,
+   "n_trades": 6.9333333333,
+   "sharpe_gross": 0.6266783763,
+   "sharpe_net": 0.4572736978,
+   "spec": "ROLL250"
+  },
+  {
+   "beta_rmse": 0.1878127181,
+   "dgp": "breakdown",
+   "hedged_var": 4.43559e-05,
+   "n_seeds": 30,
+   "n_trades": 14.9666666667,
+   "sharpe_gross": 0.7237927755,
+   "sharpe_net": 0.3955608692,
+   "spec": "ROLL60"
+  },
+  {
+   "beta_rmse": 0.029474507,
+   "dgp": "breakdown",
+   "hedged_var": 3.62959e-05,
+   "n_seeds": 30,
+   "n_trades": 8.6,
+   "sharpe_gross": 0.5304879938,
+   "sharpe_net": 0.2990814594,
+   "spec": "STATIC"
+  },
+  {
+   "beta_rmse": 0.0218514211,
+   "dgp": "constant",
+   "hedged_var": 3.63916e-05,
+   "n_seeds": 30,
+   "n_trades": 20.8333333333,
+   "sharpe_gross": 0.3123585211,
+   "sharpe_net": -0.8169586572,
+   "spec": "KF-MLE"
+  },
+  {
+   "beta_rmse": 0.0189672903,
+   "dgp": "constant",
+   "hedged_var": 3.63696e-05,
+   "n_seeds": 30,
+   "n_trades": 2.7,
+   "sharpe_gross": 1.0748386317,
+   "sharpe_net": 0.9629498935,
+   "spec": "KF-SPREAD"
+  },
+  {
+   "beta_rmse": 0.0269064098,
+   "dgp": "constant",
+   "hedged_var": 3.6417e-05,
+   "n_seeds": 30,
+   "n_trades": 4.4333333333,
+   "sharpe_gross": 1.3392120505,
+   "sharpe_net": 1.1840130716,
+   "spec": "KF-d0.0001"
+  },
+  {
+   "beta_rmse": 0.0302983104,
+   "dgp": "constant",
+   "hedged_var": 3.65043e-05,
+   "n_seeds": 30,
+   "n_trades": 2.8333333333,
+   "sharpe_gross": 0.8280897554,
+   "sharpe_net": 0.7018992571,
+   "spec": "KF-d0.001"
+  },
+  {
+   "beta_rmse": 0.0323972016,
+   "dgp": "constant",
+   "hedged_var": 3.65298e-05,
+   "n_seeds": 30,
+   "n_trades": 0.6,
+   "sharpe_gross": 0.2182171281,
+   "sharpe_net": 0.1703496693,
+   "spec": "KF-d0.01"
+  },
+  {
+   "beta_rmse": 0.0331458812,
+   "dgp": "constant",
+   "hedged_var": 3.64973e-05,
+   "n_seeds": 30,
+   "n_trades": 0.0,
+   "sharpe_gross": 0.0,
+   "sharpe_net": 0.0,
+   "spec": "KF-d0.1"
+  },
+  {
+   "beta_rmse": 0.1131349564,
+   "dgp": "constant",
+   "hedged_var": 3.93175e-05,
+   "n_seeds": 30,
+   "n_trades": 9.6666666667,
+   "sharpe_gross": 1.3000776386,
+   "sharpe_net": 1.0518743894,
+   "spec": "ROLL120"
+  },
+  {
+   "beta_rmse": 0.0717463416,
+   "dgp": "constant",
+   "hedged_var": 3.75585e-05,
+   "n_seeds": 30,
+   "n_trades": 6.7333333333,
+   "sharpe_gross": 1.4220074911,
+   "sharpe_net": 1.2303508564,
+   "spec": "ROLL250"
+  },
+  {
+   "beta_rmse": 0.1553837168,
+   "dgp": "constant",
+   "hedged_var": 4.18951e-05,
+   "n_seeds": 30,
+   "n_trades": 15.0,
+   "sharpe_gross": 1.2644156053,
+   "sharpe_net": 0.912780602,
+   "spec": "ROLL60"
+  },
+  {
+   "beta_rmse": 0.029474507,
+   "dgp": "constant",
+   "hedged_var": 3.65742e-05,
+   "n_seeds": 30,
+   "n_trades": 5.9,
+   "sharpe_gross": 1.5351436522,
+   "sharpe_net": 1.3604253634,
+   "spec": "STATIC"
+  },
+  {
+   "beta_rmse": 0.0228102728,
+   "dgp": "partial_sigma_rw=0.002",
+   "hedged_var": 4.00761e-05,
+   "n_seeds": 30,
+   "n_trades": 20.0,
+   "sharpe_gross": 0.3614962218,
+   "sharpe_net": -0.7157883495,
+   "spec": "KF-MLE"
+  },
+  {
+   "beta_rmse": 0.0261726988,
+   "dgp": "partial_sigma_rw=0.002",
+   "hedged_var": 4.01334e-05,
+   "n_seeds": 30,
+   "n_trades": 1.3666666667,
+   "sharpe_gross": 0.4061400441,
+   "sharpe_net": 0.3520650769,
+   "spec": "KF-SPREAD"
+  },
+  {
+   "beta_rmse": 0.0536651769,
+   "dgp": "partial_sigma_rw=0.002",
+   "hedged_var": 4.06185e-05,
+   "n_seeds": 30,
+   "n_trades": 3.0666666667,
+   "sharpe_gross": 0.8812287821,
+   "sharpe_net": 0.7736684021,
+   "spec": "KF-d0.0001"
+  },
+  {
+   "beta_rmse": 0.0427039583,
+   "dgp": "partial_sigma_rw=0.002",
+   "hedged_var": 4.03548e-05,
+   "n_seeds": 30,
+   "n_trades": 1.3,
+   "sharpe_gross": 0.4945981935,
+   "sharpe_net": 0.4289222465,
+   "spec": "KF-d0.001"
+  },
+  {
+   "beta_rmse": 0.0389408358,
+   "dgp": "partial_sigma_rw=0.002",
+   "hedged_var": 4.03053e-05,
+   "n_seeds": 30,
+   "n_trades": 0.1333333333,
+   "sharpe_gross": 0.072928941,
+   "sharpe_net": 0.0591000768,
+   "spec": "KF-d0.01"
+  },
+  {
+   "beta_rmse": 0.035025208,
+   "dgp": "partial_sigma_rw=0.002",
+   "hedged_var": 4.01945e-05,
+   "n_seeds": 30,
+   "n_trades": 0.0,
+   "sharpe_gross": 0.0,
+   "sharpe_net": 0.0,
+   "spec": "KF-d0.1"
+  },
+  {
+   "beta_rmse": 0.1347820493,
+   "dgp": "partial_sigma_rw=0.002",
+   "hedged_var": 4.41274e-05,
+   "n_seeds": 30,
+   "n_trades": 9.7,
+   "sharpe_gross": 1.0909419853,
+   "sharpe_net": 0.8586703595,
+   "spec": "ROLL120"
+  },
+  {
+   "beta_rmse": 0.1046175249,
+   "dgp": "partial_sigma_rw=0.002",
+   "hedged_var": 4.26769e-05,
+   "n_seeds": 30,
+   "n_trades": 6.2333333333,
+   "sharpe_gross": 1.1159285532,
+   "sharpe_net": 0.9458361897,
+   "spec": "ROLL250"
+  },
+  {
+   "beta_rmse": 0.1749159416,
+   "dgp": "partial_sigma_rw=0.002",
+   "hedged_var": 4.71077e-05,
+   "n_seeds": 30,
+   "n_trades": 15.6333333333,
+   "sharpe_gross": 1.1207209699,
+   "sharpe_net": 0.782484506,
+   "spec": "ROLL60"
+  },
+  {
+   "beta_rmse": 0.0766797818,
+   "dgp": "partial_sigma_rw=0.002",
+   "hedged_var": 4.16769e-05,
+   "n_seeds": 30,
+   "n_trades": 7.0666666667,
+   "sharpe_gross": 0.789214806,
+   "sharpe_net": 0.6321212338,
+   "spec": "STATIC"
+  },
+  {
+   "beta_rmse": 0.0247443498,
+   "dgp": "rw_beta_q_beta=0.0005",
+   "hedged_var": 4.04228e-05,
+   "n_seeds": 30,
+   "n_trades": 20.0333333333,
+   "sharpe_gross": 0.3517709684,
+   "sharpe_net": -0.7291930931,
+   "spec": "KF-MLE"
+  },
+  {
+   "beta_rmse": 0.0257429932,
+   "dgp": "rw_beta_q_beta=0.0005",
+   "hedged_var": 4.04592e-05,
+   "n_seeds": 30,
+   "n_trades": 1.5666666667,
+   "sharpe_gross": 0.4344661571,
+   "sharpe_net": 0.370781652,
+   "spec": "KF-SPREAD"
+  },
+  {
+   "beta_rmse": 0.0532148018,
+   "dgp": "rw_beta_q_beta=0.0005",
+   "hedged_var": 4.09242e-05,
+   "n_seeds": 30,
+   "n_trades": 3.0,
+   "sharpe_gross": 0.7702552073,
+   "sharpe_net": 0.6744171023,
+   "spec": "KF-d0.0001"
+  },
+  {
+   "beta_rmse": 0.0431402902,
+   "dgp": "rw_beta_q_beta=0.0005",
+   "hedged_var": 4.06894e-05,
+   "n_seeds": 30,
+   "n_trades": 1.4333333333,
+   "sharpe_gross": 0.4839234374,
+   "sharpe_net": 0.4117746136,
+   "spec": "KF-d0.001"
+  },
+  {
+   "beta_rmse": 0.0398088994,
+   "dgp": "rw_beta_q_beta=0.0005",
+   "hedged_var": 4.06514e-05,
+   "n_seeds": 30,
+   "n_trades": 0.1333333333,
+   "sharpe_gross": 0.0733191269,
+   "sharpe_net": 0.0596006447,
+   "spec": "KF-d0.01"
+  },
+  {
+   "beta_rmse": 0.0357986991,
+   "dgp": "rw_beta_q_beta=0.0005",
+   "hedged_var": 4.05385e-05,
+   "n_seeds": 30,
+   "n_trades": 0.0,
+   "sharpe_gross": 0.0,
+   "sharpe_net": 0.0,
+   "spec": "KF-d0.1"
+  },
+  {
+   "beta_rmse": 0.0320579273,
+   "dgp": "rw_beta_q_beta=0.0005",
+   "hedged_var": null,
+   "n_seeds": 30,
+   "n_trades": null,
+   "sharpe_gross": null,
+   "sharpe_net": null,
+   "spec": "ORACLE-KF"
+  },
+  {
+   "beta_rmse": 0.1359884717,
+   "dgp": "rw_beta_q_beta=0.0005",
+   "hedged_var": 4.45189e-05,
+   "n_seeds": 30,
+   "n_trades": 9.8,
+   "sharpe_gross": 1.1068582515,
+   "sharpe_net": 0.8739855703,
+   "spec": "ROLL120"
+  },
+  {
+   "beta_rmse": 0.1060009367,
+   "dgp": "rw_beta_q_beta=0.0005",
+   "hedged_var": 4.30763e-05,
+   "n_seeds": 30,
+   "n_trades": 6.5666666667,
+   "sharpe_gross": 1.1424750056,
+   "sharpe_net": 0.9659135062,
+   "spec": "ROLL250"
+  },
+  {
+   "beta_rmse": 0.1758106291,
+   "dgp": "rw_beta_q_beta=0.0005",
+   "hedged_var": 4.74886e-05,
+   "n_seeds": 30,
+   "n_trades": 15.3666666667,
+   "sharpe_gross": 1.0681568936,
+   "sharpe_net": 0.7332496604,
+   "spec": "ROLL60"
+  },
+  {
+   "beta_rmse": 0.0774918802,
+   "dgp": "rw_beta_q_beta=0.0005",
+   "hedged_var": 4.20001e-05,
+   "n_seeds": 30,
+   "n_trades": 6.9666666667,
+   "sharpe_gross": 0.7171970812,
+   "sharpe_net": 0.565026924,
+   "spec": "STATIC"
+  },
+  {
+   "beta_rmse": 0.0458926356,
+   "dgp": "rw_beta_q_beta=0.002",
+   "hedged_var": 0.0001045931,
+   "n_seeds": 30,
+   "n_trades": 18.8,
+   "sharpe_gross": 0.0475913865,
+   "sharpe_net": -0.6342269034,
+   "spec": "KF-MLE"
+  },
+  {
+   "beta_rmse": 0.0471534536,
+   "dgp": "rw_beta_q_beta=0.002",
+   "hedged_var": 0.0001045777,
+   "n_seeds": 30,
+   "n_trades": 1.0666666667,
+   "sharpe_gross": 0.0580971082,
+   "sharpe_net": 0.0396248888,
+   "spec": "KF-SPREAD"
+  },
+  {
+   "beta_rmse": 0.1875302005,
+   "dgp": "rw_beta_q_beta=0.002",
+   "hedged_var": 0.0001131966,
+   "n_seeds": 30,
+   "n_trades": 2.6,
+   "sharpe_gross": 0.0961579485,
+   "sharpe_net": 0.05290109,
+   "spec": "KF-d0.0001"
+  },
+  {
+   "beta_rmse": 0.1181949176,
+   "dgp": "rw_beta_q_beta=0.002",
+   "hedged_var": 0.0001070659,
+   "n_seeds": 30,
+   "n_trades": 0.7333333333,
+   "sharpe_gross": 0.0467897603,
+   "sharpe_net": 0.028383293,
+   "spec": "KF-d0.001"
+  },
+  {
+   "beta_rmse": 0.0834273649,
+   "dgp": "rw_beta_q_beta=0.002",
+   "hedged_var": 0.0001054977,
+   "n_seeds": 30,
+   "n_trades": 0.1333333333,
+   "sharpe_gross": -0.0102092701,
+   "sharpe_net": -0.0165037724,
+   "spec": "KF-d0.01"
+  },
+  {
+   "beta_rmse": 0.0653691979,
+   "dgp": "rw_beta_q_beta=0.002",
+   "hedged_var": 0.0001048014,
+   "n_seeds": 30,
+   "n_trades": 0.0,
+   "sharpe_gross": 0.0,
+   "sharpe_net": 0.0,
+   "spec": "KF-d0.1"
+  },
+  {
+   "beta_rmse": 0.0357678829,
+   "dgp": "rw_beta_q_beta=0.002",
+   "hedged_var": null,
+   "n_seeds": 30,
+   "n_trades": null,
+   "sharpe_gross": null,
+   "sharpe_net": null,
+   "spec": "ORACLE-KF"
+  },
+  {
+   "beta_rmse": 0.3261746171,
+   "dgp": "rw_beta_q_beta=0.002",
+   "hedged_var": 0.0001284673,
+   "n_seeds": 30,
+   "n_trades": 8.9666666667,
+   "sharpe_gross": 0.3728260709,
+   "sharpe_net": 0.252861004,
+   "spec": "ROLL120"
+  },
+  {
+   "beta_rmse": 0.3340878342,
+   "dgp": "rw_beta_q_beta=0.002",
+   "hedged_var": 0.0001348017,
+   "n_seeds": 30,
+   "n_trades": 5.4,
+   "sharpe_gross": 0.2820663336,
+   "sharpe_net": 0.2039801909,
+   "spec": "ROLL250"
+  },
+  {
+   "beta_rmse": 0.3503163421,
+   "dgp": "rw_beta_q_beta=0.002",
+   "hedged_var": 0.0001321041,
+   "n_seeds": 30,
+   "n_trades": 14.6,
+   "sharpe_gross": 0.423231386,
+   "sharpe_net": 0.232723527,
+   "spec": "ROLL60"
+  },
+  {
+   "beta_rmse": 0.283842038,
+   "dgp": "rw_beta_q_beta=0.002",
+   "hedged_var": 0.0001298395,
+   "n_seeds": 30,
+   "n_trades": 6.6333333333,
+   "sharpe_gross": 0.0370586659,
+   "sharpe_net": -0.0499283419,
+   "spec": "STATIC"
+  },
+  {
+   "beta_rmse": 0.0976178412,
+   "dgp": "rw_beta_q_beta=0.005",
+   "hedged_var": 0.000467144,
+   "n_seeds": 30,
+   "n_trades": 20.4,
+   "sharpe_gross": -0.1055127221,
+   "sharpe_net": -0.5047453134,
+   "spec": "KF-MLE"
+  },
+  {
+   "beta_rmse": 0.103786348,
+   "dgp": "rw_beta_q_beta=0.005",
+   "hedged_var": 0.0004670783,
+   "n_seeds": 30,
+   "n_trades": 1.0666666667,
+   "sharpe_gross": -0.0272938719,
+   "sharpe_net": -0.037408321,
+   "spec": "KF-SPREAD"
+  },
+  {
+   "beta_rmse": 0.4624923054,
+   "dgp": "rw_beta_q_beta=0.005",
+   "hedged_var": 0.0005221192,
+   "n_seeds": 30,
+   "n_trades": 2.3666666667,
+   "sharpe_gross": 0.0301585792,
+   "sharpe_net": 0.0083425172,
+   "spec": "KF-d0.0001"
+  },
+  {
+   "beta_rmse": 0.2853289369,
+   "dgp": "rw_beta_q_beta=0.005",
+   "hedged_var": 0.000482015,
+   "n_seeds": 30,
+   "n_trades": 0.5666666667,
+   "sharpe_gross": 0.005138374,
+   "sharpe_net": -0.0013727724,
+   "spec": "KF-d0.001"
+  },
+  {
+   "beta_rmse": 0.1886780123,
+   "dgp": "rw_beta_q_beta=0.005",
+   "hedged_var": 0.0004713573,
+   "n_seeds": 30,
+   "n_trades": 0.0666666667,
+   "sharpe_gross": -0.0363887418,
+   "sharpe_net": -0.0385072425,
+   "spec": "KF-d0.01"
+  },
+  {
+   "beta_rmse": 0.1454760806,
+   "dgp": "rw_beta_q_beta=0.005",
+   "hedged_var": 0.0004679537,
+   "n_seeds": 30,
+   "n_trades": 0.0,
+   "sharpe_gross": 0.0,
+   "sharpe_net": 0.0,
+   "spec": "KF-d0.1"
+  },
+  {
+   "beta_rmse": 0.0548064825,
+   "dgp": "rw_beta_q_beta=0.005",
+   "hedged_var": null,
+   "n_seeds": 30,
+   "n_trades": null,
+   "sharpe_gross": null,
+   "sharpe_net": null,
+   "spec": "ORACLE-KF"
+  },
+  {
+   "beta_rmse": 0.7736418659,
+   "dgp": "rw_beta_q_beta=0.005",
+   "hedged_var": 0.0006039128,
+   "n_seeds": 30,
+   "n_trades": 7.8333333333,
+   "sharpe_gross": 0.1572493104,
+   "sharpe_net": 0.0984159886,
+   "spec": "ROLL120"
+  },
+  {
+   "beta_rmse": 0.8283778683,
+   "dgp": "rw_beta_q_beta=0.005",
+   "hedged_var": 0.0006565273,
+   "n_seeds": 30,
+   "n_trades": 4.5333333333,
+   "sharpe_gross": 0.024642749,
+   "sharpe_net": -0.0128053462,
+   "spec": "ROLL250"
+  },
+  {
+   "beta_rmse": 0.7928600459,
+   "dgp": "rw_beta_q_beta=0.005",
+   "hedged_var": 0.0006065924,
+   "n_seeds": 30,
+   "n_trades": 14.4333333333,
+   "sharpe_gross": 0.2902293275,
+   "sharpe_net": 0.1870432588,
+   "spec": "ROLL60"
+  },
+  {
+   "beta_rmse": 0.70083155,
+   "dgp": "rw_beta_q_beta=0.005",
+   "hedged_var": 0.000627545,
+   "n_seeds": 30,
+   "n_trades": 6.1,
+   "sharpe_gross": 0.0500090336,
+   "sharpe_net": 0.0048070444,
+   "spec": "STATIC"
+  },
+  {
+   "beta_rmse": 0.1778282071,
+   "dgp": "sine",
+   "hedged_var": 0.0001680579,
+   "n_seeds": 30,
+   "n_trades": 8.2333333333,
+   "sharpe_gross": -4.9138174555,
+   "sharpe_net": -4.9918186445,
+   "spec": "KF-MLE"
+  },
+  {
+   "beta_rmse": 0.1844777881,
+   "dgp": "sine",
+   "hedged_var": 0.0001687503,
+   "n_seeds": 30,
+   "n_trades": 0.0,
+   "sharpe_gross": 0.0,
+   "sharpe_net": 0.0,
+   "spec": "KF-SPREAD"
+  },
+  {
+   "beta_rmse": 2.0334896253,
+   "dgp": "sine",
+   "hedged_var": 0.0013469659,
+   "n_seeds": 30,
+   "n_trades": 0.6,
+   "sharpe_gross": -0.1797315392,
+   "sharpe_net": -0.1849005904,
+   "spec": "KF-d0.0001"
+  },
+  {
+   "beta_rmse": 1.2723421425,
+   "dgp": "sine",
+   "hedged_var": 0.0005852499,
+   "n_seeds": 30,
+   "n_trades": 0.0,
+   "sharpe_gross": 0.0,
+   "sharpe_net": 0.0,
+   "spec": "KF-d0.001"
+  },
+  {
+   "beta_rmse": 0.6039023489,
+   "dgp": "sine",
+   "hedged_var": 0.0002498258,
+   "n_seeds": 30,
+   "n_trades": 0.0,
+   "sharpe_gross": 0.0,
+   "sharpe_net": 0.0,
+   "spec": "KF-d0.01"
+  },
+  {
+   "beta_rmse": 0.3496142661,
+   "dgp": "sine",
+   "hedged_var": 0.0001894842,
+   "n_seeds": 30,
+   "n_trades": 0.0,
+   "sharpe_gross": 0.0,
+   "sharpe_net": 0.0,
+   "spec": "KF-d0.1"
+  },
+  {
+   "beta_rmse": 3.9251415085,
+   "dgp": "sine",
+   "hedged_var": 0.0037232084,
+   "n_seeds": 30,
+   "n_trades": 4.2666666667,
+   "sharpe_gross": -3.4587372739,
+   "sharpe_net": -3.4356438797,
+   "spec": "ROLL120"
+  },
+  {
+   "beta_rmse": 4.9412551873,
+   "dgp": "sine",
+   "hedged_var": 0.0059930011,
+   "n_seeds": 30,
+   "n_trades": 2.6666666667,
+   "sharpe_gross": -3.1519311351,
+   "sharpe_net": -3.1756793258,
+   "spec": "ROLL250"
+  },
+  {
+   "beta_rmse": 2.8552284773,
+   "dgp": "sine",
+   "hedged_var": 0.0020146408,
+   "n_seeds": 30,
+   "n_trades": 7.2,
+   "sharpe_gross": -4.6532113749,
+   "sharpe_net": -4.6852833304,
+   "spec": "ROLL60"
+  },
+  {
+   "beta_rmse": 3.7758801361,
+   "dgp": "sine",
+   "hedged_var": 0.0041456562,
+   "n_seeds": 30,
+   "n_trades": 2.6,
+   "sharpe_gross": 0.0497109609,
+   "sharpe_net": 0.0312494075,
+   "spec": "STATIC"
+  }
+ ]
+}

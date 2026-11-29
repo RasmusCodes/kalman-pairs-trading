@@ -1,0 +1,25 @@
+scenario,monitor,false_alarm_252d,false_alarm_pre_break,detect_within_126d,median_delay
+break,Page CUSUM on OU innovations (frozen formation spread),,0.09,0.685,53.0
+break,Page CUSUM on Kalman innovations (delta = 1e-3),,0.08,0.46,70.0
+break,Page CUSUM on Kalman innovations (MLE),,0.075,0.44,41.5
+break,Kalman hedge ratio leaves its formation band,,0.09,0.57,73.0
+break,Rolling Engle-Granger p-value (252-day window),,0.14,0.295,61.0
+break,CUSUM of recursive residuals (regression levels),,0.02,0.29,66.0
+break,"BDE CUSUM 5% test (textbook bounds, not calibrated)",,,0.975,
+break,PELT change point on the frozen spread (penalty 3 log n),,1.0,1.0,
+breakdown,Page CUSUM on OU innovations (frozen formation spread),,0.09,0.575,59.0
+breakdown,Page CUSUM on Kalman innovations (delta = 1e-3),,0.08,0.57,65.0
+breakdown,Page CUSUM on Kalman innovations (MLE),,0.075,0.18,54.5
+breakdown,Kalman hedge ratio leaves its formation band,,0.09,0.34,68.0
+breakdown,Rolling Engle-Granger p-value (252-day window),,0.14,0.51,66.0
+breakdown,CUSUM of recursive residuals (regression levels),,0.025,0.485,71.0
+breakdown,"BDE CUSUM 5% test (textbook bounds, not calibrated)",,,0.995,
+breakdown,PELT change point on the frozen spread (penalty 3 log n),,1.0,1.0,
+constant,Page CUSUM on OU innovations (frozen formation spread),0.255,,,
+constant,Page CUSUM on Kalman innovations (delta = 1e-3),0.185,,,
+constant,Page CUSUM on Kalman innovations (MLE),0.165,,,
+constant,Kalman hedge ratio leaves its formation band,0.22,,,
+constant,Rolling Engle-Granger p-value (252-day window),0.25,,,
+constant,CUSUM of recursive residuals (regression levels),0.27,,,
+constant,"BDE CUSUM 5% test (textbook bounds, not calibrated)",0.96,,,
+constant,PELT change point on the frozen spread (penalty 3 log n),1.0,,,

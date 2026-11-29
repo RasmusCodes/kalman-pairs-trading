@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kalman-pairs-trading"
+version = "1.0.0"
+description = "Kalman filters and state-space models for pairs trading: the mathematics from scratch, structural breaks, an event-driven backtester and a pre-registered walk-forward study"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "RasmusCodes" }]
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "pandas>=2.1",
+  "pyarrow>=14",
+  "pyyaml>=6",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+compare = ["statsmodels>=0.14", "pykalman>=0.9"]
+api = ["fastapi>=0.110", "uvicorn>=0.27"]
+research = ["duckdb>=1.0", "matplotlib>=3.8", "plotly>=5.20"]
+dev = [
+  "pytest>=8",
+  "httpx>=0.27",
+  "statsmodels>=0.14",
+  "pykalman>=0.9",
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+  "duckdb>=1.0",
+  "matplotlib>=3.8",
+  "plotly>=5.20",
+]
+
+[project.scripts]
+kpt = "kpt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+kpt = ["configs/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "slow: long-running (Monte Carlo or full pipeline) tests",
+  "data: needs locally built market data (skipped in CI)",
+]

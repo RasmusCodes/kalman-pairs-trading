@@ -1,0 +1,18 @@
+# licensed / vendor data and anything derived row-by-row from it (rebuild with scripts/, see docs/DATA.md)
+/data/
+/results/crsp/signals/
+/results/crsp/daily/
+/results/crsp/archive_v1_vol_bug/signals/
+/results/crsp/archive_v1_vol_bug/daily/
+/results/cases/
+/results/crsp/test_trades__*.csv
+/results/crsp/test_pair_diagnostics.csv
+/results/crsp/test_pairs.csv
+# environments, caches, logs
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+/logs/
+/scratch/
+*.egg-info/

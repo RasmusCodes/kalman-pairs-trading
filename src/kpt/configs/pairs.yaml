@@ -1,0 +1,37 @@
+# Case-study pairs: y is regressed on x (log prices). Hand-picked survivors -> case studies, not inference.
+# borrow: assumed annual fee for shorting y / x (general collateral unless noted); half_spread: assumed one-way
+# half-spread in bps when no quote data exist (large caps ~1-3 bp, ETFs ~0.5-1 bp).
+groups:
+  - name: Semiconductors
+    pairs:
+      - {y: LITE, x: MRVL, note: "Marvell agreed to acquire Lumentum on 2026-11-01 (4.50 MRVL per LITE): a structural break by construction"}
+      - {y: NVDA, x: AMD}
+      - {y: AMAT, x: LRCX}
+      - {y: LRCX, x: KLAC}
+      - {y: TXN, x: ADI}
+      - {y: AVGO, x: QCOM}
+      - {y: SMH, x: SOXX, note: "two semiconductor ETFs: near-identical exposure (positive control)"}
+  - name: Technology
+    pairs:
+      - {y: NVDA, x: QQQ, note: "NVDA's weight in the Nasdaq-100 changed enormously: a moving relationship"}
+      - {y: MSFT, x: GOOGL}
+      - {y: AAPL, x: MSFT}
+      - {y: CRM, x: NOW}
+      - {y: XLK, x: QQQ}
+  - name: Industrials
+    pairs:
+      - {y: CAT, x: DE}
+      - {y: CAT, x: CMI}
+      - {y: UNP, x: CSX}
+      - {y: CSX, x: NSC}
+      - {y: UPS, x: FDX}
+      - {y: HON, x: MMM}
+      - {y: ETN, x: EMR}
+      - {y: CAT, x: XLI}
+      - {y: CAT, x: DE, basket: [DE, CMI, PCAR, URI], id_suffix: basket, note: "CAT against a basket of industrial peers (multivariate state space)"}
+  - name: Controls
+    pairs:
+      - {y: KO, x: PEP, note: "the classic textbook pair"}
+      - {y: EWA, x: EWC, note: "Chan's (2013) Kalman example (Australia vs Canada ETFs)"}
+      - {y: GLD, x: IAU, note: "same underlying (gold): cointegrated by construction (positive control)"}
+      - {y: SPY, x: IVV, note: "same index: cointegrated by construction (positive control)"}

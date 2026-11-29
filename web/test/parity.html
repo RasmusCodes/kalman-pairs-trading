@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>kpt.js parity</title></head>
+<body><pre id="out">running...</pre>
+<script type="module">
+import { runParity } from "./parity.mjs?v=2";
+const data = await (await fetch("./parity.json")).json();
+const res = runParity(data);
+const bad = res.filter(r => !r.ok);
+document.getElementById("out").textContent = `${res.length - bad.length}/${res.length} parity checks pass` + (bad.length ? "\n" + JSON.stringify(bad, null, 1) : "");
+document.title = bad.length ? "FAIL" : "PASS";
+</script></body></html>

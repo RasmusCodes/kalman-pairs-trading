@@ -1,0 +1,97 @@
+{
+ "experiments": [
+  {
+   "experiment_id": "kpt-0ef957921dce",
+   "name": "Synthetic SYN2: break detection at matched false-alarm rate",
+   "evidence": "synthetic (known truth)",
+   "files": [
+    "kpt-0ef957921dce.json"
+   ]
+  },
+  {
+   "experiment_id": "kpt-0f925f141963",
+   "name": "CRSP test static: STATIC (vol rule)",
+   "evidence": "out-of-sample test (pre-registered, single look)",
+   "files": [
+    "kpt-0f925f141963.json",
+    "kpt-0f925f141963_daily.csv",
+    "kpt-0f925f141963_qros-run.json"
+   ]
+  },
+  {
+   "experiment_id": "kpt-1819fc3d24d4",
+   "name": "Synthetic SYN1/SYN3: tracking and trading by data-generating process",
+   "evidence": "synthetic (known truth)",
+   "files": [
+    "kpt-1819fc3d24d4.json"
+   ]
+  },
+  {
+   "experiment_id": "kpt-2ce4d810e561",
+   "name": "Case studies: named pairs, frozen configurations, walk-forward",
+   "evidence": "case study (hand-picked survivors; illustration, not evidence)",
+   "files": [
+    "kpt-2ce4d810e561.json"
+   ]
+  },
+  {
+   "experiment_id": "kpt-42527748762f",
+   "name": "CRSP test kalman_spread: KF-SPREAD (fixed rule)",
+   "evidence": "out-of-sample test (pre-registered, single look)",
+   "files": [
+    "kpt-42527748762f.json",
+    "kpt-42527748762f_daily.csv",
+    "kpt-42527748762f_qros-run.json"
+   ]
+  },
+  {
+   "experiment_id": "kpt-57899fe78686",
+   "name": "CRSP test engle_granger: EG (fixed rule)",
+   "evidence": "out-of-sample test (pre-registered, single look)",
+   "files": [
+    "kpt-57899fe78686.json",
+    "kpt-57899fe78686_daily.csv",
+    "kpt-57899fe78686_qros-run.json"
+   ]
+  },
+  {
+   "experiment_id": "kpt-75499fa2a53d",
+   "name": "CRSP test rolling: ROLL250 (fixed rule)",
+   "evidence": "out-of-sample test (pre-registered, single look)",
+   "files": [
+    "kpt-75499fa2a53d.json",
+    "kpt-75499fa2a53d_daily.csv",
+    "kpt-75499fa2a53d_qros-run.json"
+   ]
+  },
+  {
+   "experiment_id": "kpt-b56a882277b5",
+   "name": "CRSP pre-registered hypotheses H1-H3",
+   "evidence": "out-of-sample test (pre-registered, single look)",
+   "files": [
+    "kpt-b56a882277b5.json"
+   ]
+  },
+  {
+   "experiment_id": "kpt-f0f5626c6e2a",
+   "name": "CRSP test kalman_hedge: KF-d1e-06 (fixed rule)",
+   "evidence": "out-of-sample test (pre-registered, single look)",
+   "files": [
+    "kpt-f0f5626c6e2a.json",
+    "kpt-f0f5626c6e2a_daily.csv",
+    "kpt-f0f5626c6e2a_qros-run.json"
+   ]
+  }
+ ],
+ "tables": [
+  "case_studies_walk_forward.csv",
+  "crsp_dev_validation.csv",
+  "crsp_test_exploratory.csv",
+  "crsp_test_hedge_quality.csv",
+  "crsp_test_mle_process_noise.json",
+  "crsp_test_pairs_summary.csv",
+  "synthetic_break_detection.csv",
+  "synthetic_post_break.csv",
+  "synthetic_tracking_trading.csv"
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "schema": "rasmus-quant.project/1",
+ "name": "kalman-pairs-trading",
+ "title": "Kalman Pairs Trading Machine",
+ "description": "Kalman filters and state-space models for pairs trading: the mathematics from scratch, structural-break detection, an event-driven backtester and a pre-registered walk-forward study on survivorship-free CRSP data.",
+ "version": "1.0.0",
+ "status": "done",
+ "created": "2026-11-27",
+ "updated": "2026-11-29",
+ "license": "MIT",
+ "repository": "https://github.com/RasmusCodes/kalman-pairs-trading",
+ "website": "https://rasmuscodes.github.io/projects/kalman-pairs/",
+ "app": "https://rasmuscodes.github.io/apps/kalman-pairs/",
+ "tags": [
+  "statistical arbitrage",
+  "pairs trading",
+  "kalman filter",
+  "state space",
+  "cointegration",
+  "structural breaks",
+  "backtesting",
+  "pre-registered"
+ ],
+ "research_question": "Can dynamically estimated (Kalman-filter) hedge ratios identify more attractive relative-value opportunities than static or rolling regression, out of sample and after realistic costs?",
+ "answer": "No in this test: Kalman hedges estimate and hedge better (lower hedged-return variance) but none of the three pre-registered trading comparisons favours them; results depend strongly on process noise and maximum likelihood picks the worst setting for trading.",
+ "evidence": {
+  "preregistration": "docs/PREREGISTRATION.md",
+  "preregistration_sha256": "62554a91ac9900e4e07edd7c3c77c7946037f0c1f05e223fcc018b6715211584",
+  "frozen_configuration": "configs/frozen_test_config.json",
+  "holdout_ledger": "results/crsp/holdout_ledger.json",
+  "test_results": "results/crsp/test_results.json",
+  "report": "reports/REPORT.md"
+ },
+ "headline_results": [
+  {
+   "hypothesis": "H1",
+   "a": "KF-d1e-06",
+   "b": "ROLL250",
+   "sharpe_a": -0.279,
+   "sharpe_b": 0.079,
+   "diff": -0.358,
+   "ci95": [
+    -0.871,
+    0.145
+   ],
+   "p_holm": 0.546,
+   "supported": false,
+   "split": "test 2013-2024",
+   "net_of_costs": true
+  },
+  {
+   "hypothesis": "H2",
+   "a": "KF-d1e-06",
+   "b": "STATIC",
+   "sharpe_a": -0.279,
+   "sharpe_b": -0.251,
+   "diff": -0.029,
+   "ci95": [
+    -0.364,
+    0.308
+   ],
+   "p_holm": 1.0,
+   "supported": false,
+   "split": "test 2013-2024",
+   "net_of_costs": true
+  },
+  {
+   "hypothesis": "H3",
+   "a": "KF-SPREAD",
+   "b": "ROLL250",
+   "sharpe_a": 0.009,
+   "sharpe_b": 0.079,
+   "diff": -0.071,
+   "ci95": [
+    -0.654,
+    0.526
+   ],
+   "p_holm": 1.0,
+   "supported": false,
+   "split": "test 2013-2024",
+   "net_of_costs": true
+  }
+ ],
+ "entry_points": {
+  "cli": "kpt (serve | crsp | cases | synthetic | demo)",
+  "api": "kpt.api.app:app (docs/API.md)",
+  "terminal": "web/index.html",
+  "python": [
+   "kpt.ssm",
+   "kpt.stats",
+   "kpt.signals",
+   "kpt.backtest"
+  ]
+ },
+ "outputs": [
+  {
+   "path": "exports/index.json",
+   "schema": "kpt.experiment-index/1"
+  },
+  {
+   "path": "exports/kpt-*.json",
+   "schema": "kpt.experiment/1"
+  },
+  {
+   "path": "exports/kpt-*_daily.csv",
+   "schema": "date,experiment_id,strategy,net_return,equity,gross_leverage,n_open"
+  },
+  {
+   "path": "exports/kpt-*_qros-run.json",
+   "schema": "qros.run-manifest/1"
+  },
+  {
+   "path": "exports/tables/*.csv",
+   "schema": "docs/SCHEMAS.md#tables"
+  }
+ ],
+ "data_sources": [
+  {
+   "name": "CRSP via WRDS",
+   "licensed": true,
+   "redistributed": false,
+   "use": "pre-registered study 1990-2024"
+  },
+  {
+   "name": "Yahoo Finance daily bars",
+   "licensed": false,
+   "redistributed": false,
+   "use": "named case-study pairs to 2026-11-27"
+  },
+  {
+   "name": "synthetic (seeded)",
+   "licensed": false,
+   "redistributed": true,
+   "use": "known-truth experiments"
+  }
+ ],
+ "evidence_types": [
+  "out-of-sample test (pre-registered)",
+  "exploratory (test split)",
+  "synthetic",
+  "case study"
+ ],
+ "live_results": false,
+ "model_versions": {
+  "kalman_filter": "1.0",
+  "dynreg": "1.0",
+  "pci": "1.0",
+  "static_ols": "1.0",
+  "rolling_ols": "1.0",
+  "engle_granger": "1.0",
+  "ou": "1.0",
+  "breaks": "1.0",
+  "backtest": "1.0",
+  "export_schema": "1.0",
+  "signals": "1.1"
+ },
+ "tests": {
+  "runner": "pytest",
+  "count": 55,
+  "browser_parity": "node web/test/run_node.mjs (36 checks)"
+ }
+}

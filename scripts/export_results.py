@@ -1,0 +1,132 @@
+"""Export every result in the standard schema (docs/SCHEMAS.md) to exports/ - derived analytics only.
+
+    python scripts/export_results.py
+
+Writes:
+    exports/kpt-<id>.json (+ _daily.csv, _returns.csv, _qros-run.json)   one envelope per experiment
+    exports/index.json, exports/index.csv                                the catalogue the platform reads first
+    exports/tables/*.csv                                                 study tables (validation, exploratory,
+                                                                         hedge quality, synthetic, case studies)
+"""
+import json
+import pathlib
+import sys
+
+import numpy as np
+import pandas as pd
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from kpt.data.provenance import Manifest, sha256_file  # noqa: E402
+from kpt.export import write_experiment, write_index  # noqa: E402
+from kpt.research.crsp_study import hedge_quality_tests  # noqa: E402
+
+OUT = ROOT / "exports"
+TAB = OUT / "tables"
+TAB.mkdir(parents=True, exist_ok=True)
+CRSP = ROOT / "results" / "crsp"
+
+
+def crsp_data():
+    fn = ROOT / "data" / "processed" / "crsp_study.npz"
+    return {"dataset": "crsp_study", "source": "CRSP daily stock file via WRDS (dsf, dsenames, dsedelist, dsp500list)",
+            "licence": "CRSP/WRDS licence: raw data not redistributed; only derived, aggregated results are exported",
+            "licensed": True, "dataset_digest": sha256_file(fn) if fn.exists() else None,
+            "universe": "point-in-time S&P 500 members, FF48 industries 21, 22, 24, 34, 35, 36, 37, 40"}
+
+
+def main():
+    frozen = json.loads((ROOT / "configs" / "frozen_test_config.json").read_text())
+    test = json.loads((CRSP / "test_results.json").read_text())
+    data = crsp_data()
+    # ---- primary test: one experiment per frozen family
+    for fam, c in frozen["families"].items():
+        daily = pd.read_parquet(CRSP / "daily" / f"test__{c['spec']}__{c['rule']}.parquet")
+        write_experiment(OUT, name=f"CRSP test {fam}: {c['spec']} ({c['rule']} rule)", kind="backtest",
+                         evidence="out-of-sample test (pre-registered, single look)",
+                         config={"family": fam, "spec": c["spec"], "rule": c["rule"], "split": "test",
+                                 "execution": "next_open", "prereg_sha256": frozen["prereg_sha256"]},
+                         metrics={k: v for k, v in test["summary"][fam].items() if not isinstance(v, dict)},
+                         data={**data, "period": ["2013-01-01", "2024-12-31"]}, daily=daily, strategy=c["spec"],
+                         period=("2013-01-01", "2024-12-31"))
+    # ---- hypothesis tests as one diagnostic experiment
+    write_experiment(OUT, name="CRSP pre-registered hypotheses H1-H3", kind="diagnostic",
+                     evidence="out-of-sample test (pre-registered, single look)",
+                     config={"prereg_sha256": frozen["prereg_sha256"], "test": "stationary bootstrap, Holm"},
+                     metrics={f"{t['hypothesis']}_diff": t["diff"] for t in test["tests"]} |
+                     {f"{t['hypothesis']}_p_holm": t["p_holm"] for t in test["tests"]},
+                     data={**data, "period": ["2013-01-01", "2024-12-31"]}, extra={"tests": test["tests"]}, qros=False)
+    # ---- validation and exploratory tables
+    val = pd.read_csv(CRSP / "validation_table.csv")
+    keep = ["split", "spec", "rule", "sharpe", "sharpe_se", "ann_return", "ann_vol", "max_drawdown", "n_trades",
+            "win_rate", "median_holding_days", "cost_total_bps_yr", "borrow_bps_yr", "turnover_yr", "avg_gross_leverage"]
+    val[[c for c in keep if c in val]].to_csv(TAB / "crsp_dev_validation.csv", index=False)
+    ex = pd.read_csv(CRSP / "explore_table.csv")
+    ex[[c for c in ["analysis", "family", "spec", "rule", "costs", "cost_mult", "execution"] + keep[3:] if c in ex]].to_csv(
+        TAB / "crsp_test_exploratory.csv", index=False)
+    diag = pd.read_csv(CRSP / "test_pair_diagnostics.csv")
+    hq = []
+    for a in ["KF-MLE", "KF-d1e-06", "KF-d1e-05", "KF-d0.0001", "KF-d0.001", "KF-d0.01", "KF-d0.1", "CHAN-d0.0001",
+              "KF-SPREAD", "ROLL60", "ROLL120", "STATIC"]:
+        hq.append({"model": a, "vs": "ROLL250", **hedge_quality_tests(diag, a, "ROLL250")})
+    pd.DataFrame(hq).to_csv(TAB / "crsp_test_hedge_quality.csv", index=False)
+    mle = diag[diag["spec"] == "KF-MLE"]
+    s7 = {"delta_quantiles": mle["info_delta"].quantile([0.1, 0.25, 0.5, 0.75, 0.9]).to_dict(),
+          "share_delta_above_1e6": float((mle["info_delta"] > 1e6).mean()), "n": int(len(mle))}
+    (TAB / "crsp_test_mle_process_noise.json").write_text(json.dumps(s7, indent=1, default=float))
+    pairs = pd.read_csv(CRSP / "test_pairs.csv")
+    pd.DataFrame([{"n_pair_windows": len(pairs), "share_eg_p_below_5pct": float((pairs.eg_pvalue < 0.05).mean()),
+                   "share_with_break_alarm": float(pairs.first_alarm.notna().mean()),
+                   "median_formation_half_life": float(pairs.ou_half_life.median()),
+                   "median_corr": float(pairs["corr"].median())}]).to_csv(TAB / "crsp_test_pairs_summary.csv", index=False)
+    # ---- synthetic
+    syn = pd.read_csv(ROOT / "results" / "synthetic" / "syn_tracking_trading.csv")
+    agg = syn.groupby(["dgp", "spec"]).agg(beta_rmse=("beta_rmse", "mean"), hedged_var=("hedged_var", "mean"),
+                                           sharpe_gross=("sharpe_gross", "mean"), sharpe_net=("sharpe_net", "mean"),
+                                           n_trades=("n_trades", "mean"), n_seeds=("seed", "nunique")).reset_index()
+    agg.to_csv(TAB / "synthetic_tracking_trading.csv", index=False)
+    br = syn[syn["scenario"].isin(["break", "breakdown"])].groupby(["scenario", "spec"])[
+        ["n_trades_pre_break", "n_trades_post_break", "pnl_post_break_on_gross"]].mean().reset_index()
+    br.to_csv(TAB / "synthetic_post_break.csv", index=False)
+    det = pd.read_csv(ROOT / "results" / "synthetic" / "syn_detection_summary.csv")
+    det.to_csv(TAB / "synthetic_break_detection.csv", index=False)
+    sdata = {"dataset": "synthetic", "source": "kpt.data.synthetic.make_pair (seeded)", "licence": "generated",
+             "dataset_digest": "synthetic-seeds-1000-1029-5000-5199-9000-9199"}
+    write_experiment(OUT, name="Synthetic SYN1/SYN3: tracking and trading by data-generating process", kind="synthetic",
+                     evidence="synthetic (known truth)", config={"dgps": sorted(agg["dgp"].unique().tolist()),
+                                                                 "seeds": 30, "n": 1000, "n_form": 500},
+                     metrics={"rows": int(len(agg))}, data=sdata, qros=False,
+                     extra={"table": json.loads(agg.to_json(orient="records"))})
+    write_experiment(OUT, name="Synthetic SYN2: break detection at matched false-alarm rate", kind="synthetic",
+                     evidence="synthetic (known truth)", config={"false_alarm_target": 0.2, "window": 252,
+                                                                 "break_day": 100, "seeds": 200},
+                     metrics={"rows": int(len(det))}, data=sdata, qros=False,
+                     extra={"table": json.loads(det.to_json(orient="records"))})
+    # ---- case studies
+    man = Manifest(ROOT / "data" / "raw" / "yahoo" / "manifest.json")
+    ydata = {"dataset": "yahoo_daily", "source": "Yahoo Finance chart API (daily bars)",
+             "licence": "personal research use; raw prices not redistributed", "dataset_digest": man.digest()}
+    rows = []
+    for fn in sorted((ROOT / "results" / "cases").glob("*.json")):
+        r = json.loads(fn.read_text())
+        for fam, v in r["walk_forward"]["families"].items():
+            rows.append({"pair": r["id"], "group": r["group"], "family": fam, "spec": v["spec"], "rule": v["rule"],
+                         "start": r["start"], "end": r["end"], "net_sharpe": v["net"].get("sharpe"),
+                         "gross_sharpe": v["gross"].get("sharpe"), "net_ann_return": v["net"].get("ann_return"),
+                         "n_trades": v["net"].get("n_trades"), "max_drawdown": v["net"].get("max_drawdown")})
+    cs = pd.DataFrame(rows)
+    cs.to_csv(TAB / "case_studies_walk_forward.csv", index=False)
+    write_experiment(OUT, name="Case studies: named pairs, frozen configurations, walk-forward", kind="case_study",
+                     evidence="case study (hand-picked survivors; illustration, not evidence)",
+                     config={"frozen": {f: f"{c['spec']}|{c['rule']}" for f, c in frozen["families"].items()},
+                             "form_len": 504, "trade_len": 126},
+                     metrics={"n_pairs": int(cs["pair"].nunique()),
+                              "median_net_sharpe": {f: float(g["net_sharpe"].median()) for f, g in cs.groupby("family")}},
+                     data={**ydata, "period": [str(cs["start"].min()), str(cs["end"].max())]}, qros=False,
+                     extra={"table": json.loads(cs.to_json(orient="records"))})
+    idx = write_index(OUT)
+    print("exported", idx)
+
+
+if __name__ == "__main__":
+    main()

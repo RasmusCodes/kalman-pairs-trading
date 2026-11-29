@@ -1,0 +1,61 @@
+# Output schemas
+
+## Experiment envelope - `kpt.experiment/1` (`exports/kpt-<id>.json`)
+
+| Field | Type | Meaning |
+|---|---|---|
+| `schema` | string | `"kpt.experiment/1"` |
+| `project` | string | `"kalman-pairs-trading"` |
+| `experiment_id` | string | `kpt-` + first 12 hex of SHA-256 over the canonical JSON of name, kind, config and model versions |
+| `name` | string | human-readable name |
+| `kind` | string | `backtest`, `synthetic`, `case_study` or `diagnostic` |
+| `evidence` | string | `out-of-sample test (pre-registered, single look)`, `synthetic (known truth)`, `case study (...)`, ... |
+| `created_at` | string | UTC ISO-8601 |
+| `package_version`, `model_versions` | string, object | code versions that produced the result (`kpt/version.py`) |
+| `data` | object | `dataset`, `source`, `licence`, `licensed`, `dataset_digest` (SHA-256 of the input), `period` |
+| `config` | object | everything needed to re-run (family, spec, rule, split, execution, pre-registration hash, ...) |
+| `metrics` | object | summary statistics (`sharpe`, `sharpe_se`, `ann_return`, `max_drawdown`, `n_trades`, `cost_total_bps_yr`, ...); NaN is `null` |
+| `files` | object | `daily_csv` (+ `daily_csv_sha256`), `qros_manifest` |
+| extra keys | | `tests` (hypothesis results) or `table` (row-level summaries) where relevant |
+
+## Daily CSV (`exports/kpt-<id>_daily.csv`)
+
+Fixed header, one row per trading day:
+
+```
+date,experiment_id,strategy,net_return,equity,gross_leverage,n_open
+2013-01-03,kpt-3a1c...,ROLL250,0.000123,10001230.0,0.45,9
+```
+
+`net_return` is the daily return on equity after all costs and borrow; `gross_leverage` = gross exposure / equity.
+
+## quant-research-os run manifest (`exports/kpt-<id>_qros-run.json`)
+
+Schema `qros.run-manifest/1` written by the vendored, unmodified `kpt/export/qros_emit.py`: project, experiment
+(name, family, tags), code (git commit when available), params, data (dataset, SHA-256, licence flags), periods,
+returns file (`date,net`, SHA-256) and metrics. `qros ingest exports/kpt-<id>_qros-run.json` registers the run.
+
+## Catalogue (`exports/index.json`, `exports/index.csv`)
+
+`{"schema": "kpt.experiment-index/1", "project", "generated_at", "experiments": [{experiment_id, name, kind,
+evidence, created_at, file, sharpe, n_trades}]}`.
+
+## Tables (`exports/tables/*.csv`)
+
+| File | Rows |
+|---|---|
+| `crsp_dev_validation.csv` | split x model x threshold rule: Sharpe, s.e., return, vol, drawdown, trades, costs, turnover |
+| `crsp_test_exploratory.csv` | exploratory test analyses S1-S6 (one row per variant) |
+| `crsp_test_hedge_quality.csv` | model vs ROLL250: share of pair-windows with lower hedged variance, median ratio, t |
+| `crsp_test_mle_process_noise.json` | quantiles of the MLE noise ratio, share above 1e6 |
+| `crsp_test_pairs_summary.csv` | test pair-windows: share passing Engle-Granger, share with a break alarm, medians |
+| `synthetic_tracking_trading.csv` | process x model: tracking RMSE, hedged variance, gross/net Sharpe, trades |
+| `synthetic_break_detection.csv` | scenario x monitor: false alarms, detection within 126 days, median delay |
+| `synthetic_post_break.csv` | scenario x model: trades before/after the break, P&L after |
+| `case_studies_walk_forward.csv` | named pair x family: net and gross Sharpe, return, trades, drawdown |
+
+## Web payloads (`web/data/`)
+
+`overview.json` (study results and findings), `pairs/index.json`, `pairs/<Y>_<X>.json` (case payloads; long numeric
+series are stored as `{"enc": "i16b64", "scale", "offset", "log", "data"}`: little-endian int16 in base64,
+value = offset + q/scale, or 10^(q/scale) when `log`, q = -32768 = missing), `downloads/` (copies of `exports/`).
