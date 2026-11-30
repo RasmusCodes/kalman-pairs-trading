@@ -90,10 +90,16 @@ const seqScale = () => [[0, cssv("--seq-lo")], [1, cssv("--seq-hi")]];
 const divScale = () => [[0, cssv("--div-neg")], [0.5, cssv("--div-mid")], [1, cssv("--div-pos")]];
 
 // ------------------------------------------------------------------------------------------------ shell
+let lastHeight = 0;
 function postHeight() {
-  if (window.parent !== window) {
-    try { window.parent.postMessage({ type: "kpt:height", height: document.documentElement.scrollHeight + 8 }, "*"); } catch (e) { /* */ }
-  }
+  // measure the content, not documentElement.scrollHeight: inside an iframe that is never smaller than the frame
+  // itself, so reporting it lets the parent grow the frame forever (a feedback loop)
+  if (window.parent === window) return;
+  const app = document.querySelector(".app");
+  const h = Math.ceil(app ? app.getBoundingClientRect().height : document.body.scrollHeight) + 12;
+  if (Math.abs(h - lastHeight) < 2) return;
+  lastHeight = h;
+  try { window.parent.postMessage({ type: "kpt:height", height: h }, "*"); } catch (e) { /* */ }
 }
 function setTab(name) {
   current = name;
@@ -494,7 +500,7 @@ function boot() {
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => applyTheme(document.documentElement.getAttribute("data-theme")));
   ["labScen", "labSeed", "labDelta", "labRm", "labWin", "labEntry", "labCost"].forEach((k) => $(`#${k}`).addEventListener("input", labSchedule));
   $("#labMle").addEventListener("click", labMle);
-  if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => postHeight()).observe(document.body);
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => postHeight()).observe(document.querySelector(".app"));
   const h = location.hash.replace("#", "");
   const start = ["overview", "lab", "pairs", "study", "math", "data"].find((t) => h === t || h.startsWith(t + "/")) || "overview";
   if (h.startsWith("pairs/")) DATA.pair = decodeURIComponent(h.slice(6));
