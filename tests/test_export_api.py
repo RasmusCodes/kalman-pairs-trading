@@ -58,11 +58,34 @@ def test_api_endpoints():
     assert c.get("/api/pairs/AB$/CD").status_code in (400, 404)
 
 
-def test_browser_parity_vectors_are_current():
-    """web/test/parity.json must equal what the Python engine produces today (the JS side runs in CI)."""
+def _same(a, b, rtol=1e-9, atol=1e-12, path="$"):
+    """Structural equality with a floating-point tolerance (last-digit differences across platforms are fine)."""
+    if isinstance(a, dict):
+        assert isinstance(b, dict) and a.keys() == b.keys(), path
+        for k in a:
+            _same(a[k], b[k], rtol, atol, f"{path}.{k}")
+    elif isinstance(a, list):
+        assert isinstance(b, list) and len(a) == len(b), path
+        for i, (x, y) in enumerate(zip(a, b)):
+            _same(x, y, rtol, atol, f"{path}[{i}]")
+    elif isinstance(a, float) or isinstance(b, float):
+        assert a is not None and b is not None, path
+        assert abs(a - b) <= atol + rtol * max(abs(a), abs(b)), f"{path}: {a} vs {b}"
+    else:
+        assert a == b, path
+
+
+def test_browser_parity_vectors_are_current(tmp_path):
+    """web/test/parity.json must match what the Python engine produces today (the JS side is checked in CI).
+    The file is regenerated into a temporary copy, so the repository is never modified by the test."""
+    import shutil
     import subprocess
     import sys
     fn = ROOT / "web" / "test" / "parity.json"
-    before = fn.read_text()
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "make_parity.py")], check=True, capture_output=True)
-    assert json.loads(fn.read_text()) == json.loads(before)
+    committed = json.loads(fn.read_text())
+    work = tmp_path / "repo"
+    (work / "web" / "test").mkdir(parents=True)
+    shutil.copytree(ROOT / "scripts", work / "scripts")
+    env = {**__import__("os").environ, "PYTHONPATH": str(ROOT / "src")}
+    subprocess.run([sys.executable, str(work / "scripts" / "make_parity.py")], check=True, capture_output=True, env=env)
+    _same(json.loads((work / "web" / "test" / "parity.json").read_text()), committed)

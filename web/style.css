@@ -29,7 +29,9 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.45 var(--sans); }
-body.embed { background: transparent; }
+html.embed body { background: transparent; }
+html.embed header.top { display: none; }
+html.embed .app { padding-top: 4px; }
 a { color: var(--s1); }
 .app { max-width: 1320px; margin: 0 auto; padding: 14px 16px 40px; }
 header.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; border-bottom: 1px solid var(--axis); padding-bottom: 10px; }
