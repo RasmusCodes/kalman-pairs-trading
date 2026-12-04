@@ -1,10 +1,12 @@
 experiment_id,name,kind,evidence,created_at,file,sharpe,n_trades
-kpt-0ef957921dce,Synthetic SYN2: break detection at matched false-alarm rate,synthetic,synthetic (known truth),2026-11-29T16:24:41Z,kpt-0ef957921dce.json,,
-kpt-0f925f141963,CRSP test static: STATIC (vol rule),backtest,"out-of-sample test (pre-registered, single look)",2026-11-29T16:24:40Z,kpt-0f925f141963.json,-0.2508700042890388,582.0
-kpt-1819fc3d24d4,Synthetic SYN1/SYN3: tracking and trading by data-generating process,synthetic,synthetic (known truth),2026-11-29T16:24:41Z,kpt-1819fc3d24d4.json,,
-kpt-2ce4d810e561,"Case studies: named pairs, frozen configurations, walk-forward",case_study,"case study (hand-picked survivors; illustration, not evidence)",2026-11-29T16:24:42Z,kpt-2ce4d810e561.json,,
-kpt-42527748762f,CRSP test kalman_spread: KF-SPREAD (fixed rule),backtest,"out-of-sample test (pre-registered, single look)",2026-11-29T16:24:40Z,kpt-42527748762f.json,0.008524825074943967,101.0
-kpt-57899fe78686,CRSP test engle_granger: EG (fixed rule),backtest,"out-of-sample test (pre-registered, single look)",2026-11-29T16:24:40Z,kpt-57899fe78686.json,-0.28013482286144875,100.0
-kpt-75499fa2a53d,CRSP test rolling: ROLL250 (fixed rule),backtest,"out-of-sample test (pre-registered, single look)",2026-11-29T16:24:40Z,kpt-75499fa2a53d.json,0.07906143860756598,635.0
-kpt-b56a882277b5,CRSP pre-registered hypotheses H1-H3,diagnostic,"out-of-sample test (pre-registered, single look)",2026-11-29T16:24:41Z,kpt-b56a882277b5.json,,
-kpt-f0f5626c6e2a,CRSP test kalman_hedge: KF-d1e-06 (fixed rule),backtest,"out-of-sample test (pre-registered, single look)",2026-11-29T16:24:40Z,kpt-f0f5626c6e2a.json,-0.2793990013194783,561.0
+kpt-0ef957921dce,Synthetic SYN2: break detection at matched false-alarm rate,synthetic,synthetic (known truth),2026-12-04T06:03:50Z,kpt-0ef957921dce.json,,
+kpt-1546f1d37b46,CRSP test kalman_spread: KF-SPREAD (fixed rule),backtest,"out-of-sample test (pre-registered; corrected second look, Amendment 2)",2026-12-04T06:03:50Z,kpt-1546f1d37b46.json,0.01015799027049254,101.0
+kpt-1819fc3d24d4,Synthetic SYN1/SYN3: tracking and trading by data-generating process,synthetic,synthetic (known truth),2026-12-04T06:03:50Z,kpt-1819fc3d24d4.json,,
+kpt-55418c3d6d4c,CRSP first look (superseded: adjusted prices used as raw prices),diagnostic,"out-of-sample test, first look - superseded by the corrected run (Amendment 2)",2026-12-04T06:03:50Z,kpt-55418c3d6d4c.json,,
+kpt-6712d6c88d29,CRSP test static: STATIC (vol rule),backtest,"out-of-sample test (pre-registered; corrected second look, Amendment 2)",2026-12-04T06:03:49Z,kpt-6712d6c88d29.json,-0.2461341285993708,582.0
+kpt-6eb5596d4412,CRSP test rolling: ROLL250 (fixed rule),backtest,"out-of-sample test (pre-registered; corrected second look, Amendment 2)",2026-12-04T06:03:50Z,kpt-6eb5596d4412.json,0.08721306283227181,635.0
+kpt-960c50b209e1,"Case studies: named pairs, frozen configurations, walk-forward",case_study,"case study (hand-picked survivors; illustration, not evidence)",2026-12-04T06:03:51Z,kpt-960c50b209e1.json,,
+kpt-9aedd70ce9d1,CRSP pre-registered hypotheses H1-H3,diagnostic,"out-of-sample test (pre-registered; corrected second look, Amendment 2)",2026-12-04T06:03:50Z,kpt-9aedd70ce9d1.json,,
+kpt-a237f2c82fa4,CRSP test kalman_hedge: CHAN-d0.0001 (fixed rule),backtest,"out-of-sample test (pre-registered; corrected second look, Amendment 2)",2026-12-04T06:03:50Z,kpt-a237f2c82fa4.json,0.08934827124365076,167.0
+kpt-a4ed2956eeb3,CRSP test engle_granger: EG (fixed rule),backtest,"out-of-sample test (pre-registered; corrected second look, Amendment 2)",2026-12-04T06:03:50Z,kpt-a4ed2956eeb3.json,-0.27762442489918415,100.0
+kpt-de631eeea2d3,Case study: CAT against a basket of industrial peers (multivariate state space),case_study,"case study (hand-picked; analysis as hedge and signal, not traded)",2026-12-04T06:03:51Z,kpt-de631eeea2d3.json,,

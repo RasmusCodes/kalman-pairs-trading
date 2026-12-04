@@ -28,6 +28,11 @@ LABEL = {"kalman_hedge": "Kalman hedge", "kalman_spread": "Kalman spread", "roll
          "static": "static OLS", "engle_granger": "Engle-Granger"}
 
 
+def pct(x: float) -> str:
+    """Whole percent, half rounded up (as the terminal's Math.round does; f"{0.575:.0%}" would print 57%)."""
+    return f"{np.floor(100 * float(x) + 0.5 + 1e-9):.0f}%"
+
+
 def enc(values, scale: float, offset: float = 0.0, log: bool = False) -> dict:
     """Compact array encoding for the browser: int16 little-endian, base64. value = offset + q / scale
     (or 10 ** (q / scale) when log=True); q = -32768 marks a missing value. Decoded by dec() in web/app.js."""
@@ -70,6 +75,18 @@ def compact_case(r: dict) -> dict:
     return r
 
 
+def compact_basket(r: dict) -> dict:
+    kw = r["kalman_weights"]
+    for p_ in kw["w"]:
+        kw["w"][p_] = enc(kw["w"][p_], 1000.0)
+        kw["w_sd"][p_] = enc(kw["w_sd"][p_], 1000.0, log=True)
+    r["kalman_spread"]["z"] = enc(r["kalman_spread"]["z"], 100.0)
+    r["kalman_spread"]["band"] = enc(r["kalman_spread"]["band"], 1000.0, log=True)
+    for c in r["common_trend"]["z"]:
+        r["common_trend"]["z"][c] = enc(r["common_trend"]["z"][c], 100.0)
+    return r
+
+
 def weekly(daily: pd.DataFrame) -> dict:
     d = daily[["date", "equity"]].copy()
     d["date"] = pd.to_datetime(d["date"])
@@ -81,6 +98,7 @@ def main():
     WEB.mkdir(parents=True, exist_ok=True)
     frozen = json.loads((ROOT / "configs" / "frozen_test_config.json").read_text())["families"]
     test = json.loads((CRSP / "test_results.json").read_text())
+    first = json.loads((CRSP / "archive_v2_adjusted_prices" / "test_results.json").read_text())
     summ = test["summary"]
     tests = test["tests"]
     val = pd.read_csv(CRSP / "validation_table.csv")
@@ -99,6 +117,21 @@ def main():
     vv = val[val["split"] == "val"]
     validation = {"specs": specs, "val": {s: {r: (None if pd.isna(x) else float(x)) for r, x in
                                               vv[vv["spec"] == s].set_index("rule")["sharpe"].items()} for s in specs}}
+    kspecs = [s for s in specs if s.startswith(("KF-d", "KF-MLE", "CHAN"))]
+    kv = val[val["spec"].isin(kspecs)].pivot_table(index="spec", columns="split", values="sharpe", aggfunc="max")
+    rho = float(kv["dev"].rank().corr(kv["val"].rank()))
+    dev_top, val_top = kv["dev"].idxmax(), kv["val"].idxmax()
+    if dev_top == val_top:
+        moved = (kv["dev"].rank(ascending=False) - kv["val"].rank(ascending=False)).abs().idxmax()
+        validation["note"] = (
+            f"Development (1995-2004) picked the same Kalman setting ({val_top}: Sharpe {kv.loc[val_top, 'dev']:.2f} there, "
+            f"{kv.loc[val_top, 'val']:.2f} on validation) but reordered the rest (rank correlation {rho:.2f}; {moved} ranked "
+            f"{int(kv['dev'].rank(ascending=False)[moved])} on development and {int(kv['val'].rank(ascending=False)[moved])} "
+            f"on validation). Agreement between the two selection periods did not carry into the test split "
+            f"({summ['kalman_hedge']['sharpe']:.2f}).")
+    else:
+        validation["note"] = (f"Development (1995-2004) would have picked {dev_top} instead of {val_top} (rank correlation "
+                              f"{rho:.2f} across Kalman settings): selection on noisy Sharpe ratios.")
 
     s12 = ex[ex["analysis"].str.startswith("S1/S2")]
     deltas = [1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1]
@@ -149,10 +182,14 @@ def main():
     ou_bd = det_i.loc[("breakdown", "Page CUSUM on OU innovations (frozen formation spread)"), "detect_within_126d"]
     bde_null = det_i.loc[("constant", "BDE CUSUM 5% test (textbook bounds, not calibrated)"), "false_alarm_252d"]
     gross = {f: float(cm[(cm["family"] == f) & (cm["cost_mult"] == 0.0)]["sharpe"].iloc[0]) for f in FAMS}
+    cost_take = [gross[f] - summ[f]["sharpe"] for f in FAMS]
+    s6c = ex[(ex["analysis"] == "S6 execution") & (ex["execution"] == "same_close")]
+    close_gain = {r["family"]: float(r["sharpe"]) - summ[r["family"]]["sharpe"] for _, r in s6c.iterrows()}
+    cg_top = max(close_gain, key=close_gain.get)
     findings = [
         {"q": "When does a Kalman hedge ratio beat rolling OLS?",
          "a": (f"At hedging, consistently: on the CRSP test split a Kalman hedge (delta 1e-3) lowered the variance of next-day "
-               f"hedged returns versus 250-day rolling OLS in {kf3['share_a_better']:.0%} of {int(kf3['n'])} pair-windows "
+               f"hedged returns versus 250-day rolling OLS in {pct(kf3['share_a_better'])} of {int(kf3['n'])} pair-windows "
                f"(median ratio {kf3['median_var_ratio']:.3f}, t {kf3['t_log_ratio']:.1f}). On synthetic pairs with a drifting "
                f"hedge ratio its tracking error was {rm_rw.get('KF-MLE', np.nan):.3f} vs {rm_rw.get('ROLL120', np.nan):.3f} for "
                f"120-day rolling OLS. Rolling windows estimate the slope from too little variation in the hedge leg."),
@@ -160,29 +197,33 @@ def main():
         {"q": "Does it improve out-of-sample Sharpe?",
          "a": (f"No. Pre-registered on 2013-2024: Kalman hedge {t['H1']['sharpe_a']:.2f} vs rolling OLS {t['H1']['sharpe_b']:.2f} "
                f"(difference {t['H1']['diff']:+.2f}, Holm p {t['H1']['p_holm']:.2f}); vs static {t['H2']['diff']:+.2f} "
-               f"(p {t['H2']['p_holm']:.2f}); Kalman spread vs rolling {t['H3']['diff']:+.2f} (p {t['H3']['p_holm']:.2f}). "
+               f"(Holm p {t['H2']['p_holm']:.2f}); Kalman spread vs rolling {t['H3']['diff']:+.2f} "
+               f"(Holm p {t['H3']['p_holm']:.2f}). "
                f"None supported. The validation winner (Sharpe {frozen['kalman_hedge']['val_sharpe']:.2f}) fell to "
-               f"{summ['kalman_hedge']['sharpe']:.2f}."),
+               f"{summ['kalman_hedge']['sharpe']:.2f}. (Corrected second look; the first look, with the adjusted-price "
+               f"bug, had {first['tests'][0]['sharpe_a']:.2f} vs {first['tests'][0]['sharpe_b']:.2f}.)"),
          "evidence": "out-of-sample test"},
         {"q": "How sensitive is it to process noise?",
          "a": (f"Very. Test net Sharpe ranges from {min(delta_curve['net']):.2f} to {max(delta_curve['net']):.2f} across "
                f"delta = 1e-6 ... 1e-1, and maximum likelihood ({delta_curve['mle_net']:.2f} net) puts the noise at a median "
-               f"q/h of {mle_med:.0f} ({s7['share_delta_above_1e6']:.0%} of fits run off above 1e6): the likelihood rewards a "
+               f"q/h of {mle_med:.0f} ({pct(s7['share_delta_above_1e6'])} of fits run off above 1e6): the likelihood rewards a "
                f"filter that absorbs the mean reversion it is supposed to trade."),
          "evidence": "test split (exploratory)"},
         {"q": "Can it detect structural breaks?",
          "a": (f"An adaptive filter mostly follows a broken relationship: when cointegration dies, a Page CUSUM on the MLE "
-               f"filter's innovations detects {mle_bd:.0%} within 126 days at a 20% false-alarm rate, against {ou_bd:.0%} "
-               f"for the same monitor on a frozen formation spread. Textbook CUSUM rejects {bde_null:.0%} of stable pairs "
+               f"filter's innovations detects {pct(mle_bd)} within 126 days at a 20% false-alarm rate, against {pct(ou_bd)} "
+               f"for the same monitor on a frozen formation spread. Textbook CUSUM rejects {pct(bde_null)} of stable pairs "
                f"(persistent spreads violate its iid assumption). In the CRSP test windows the monitor fired in "
-               f"{pairs_sum['share_with_break_alarm']:.0%} of pairs; exiting on it did not help reliably."),
+               f"{pct(pairs_sum['share_with_break_alarm'])} of pairs; exiting on it did not help reliably."),
          "evidence": "synthetic + test split (exploratory)"},
         {"q": "Does the apparent improvement survive trading costs?",
          "a": (f"There is little to survive: gross test Sharpe was {gross['kalman_hedge']:.2f} (Kalman hedge), "
                f"{gross['rolling']:.2f} (rolling), {gross['static']:.2f} (static), {gross['kalman_spread']:.2f} (Kalman spread). "
-               f"Costs then take 0.1-0.4 of Sharpe; the high-turnover MLE filter goes from {delta_curve['mle_gross']:.2f} gross "
-               f"to {delta_curve['mle_net']:.2f} net. Filling at the signal's own close instead of the next open would have "
-               f"added roughly +0.05 to +0.2 of illusory Sharpe."),
+               f"Costs then take {min(cost_take):.2f}-{max(cost_take):.2f} of Sharpe; the high-turnover MLE filter goes from "
+               f"{delta_curve['mle_gross']:.2f} gross to {delta_curve['mle_net']:.2f} net. Filling at the signal's own close "
+               f"instead of the next open would have added {min(close_gain.values()):+.2f} to "
+               f"{max(close_gain.values()):+.2f} of illusory Sharpe ({close_gain[cg_top]:+.2f} for the "
+               f"{LABEL[cg_top]})."),
          "evidence": "test split (exploratory)"},
     ]
     yman = Manifest(ROOT / "data" / "raw" / "yahoo" / "manifest.json")
@@ -193,20 +234,28 @@ def main():
         "question": "Can dynamically estimated (Kalman-filter) hedge ratios find more attractive relative-value trades than static or rolling regression, out of sample and after realistic costs?",
         "answer": ("Not in this test. Kalman filters estimate hedge ratios better (lower hedged-return variance, smaller "
                    "tracking error) but that does not become better trading: none of the three pre-registered comparisons "
-                   "favours the Kalman variants, results swing with the process-noise setting, maximum likelihood picks the "
+                   "is significant, results swing with the process-noise setting, maximum likelihood picks the "
                    "worst setting for trading, and an adaptive filter tends to follow a broken relationship rather than flag it."),
         "frozen": frozen, "test_summary": {f: {k: v for k, v in s.items() if not isinstance(v, dict)} for f, s in summ.items()},
         "tests": tests, "test_equity": test_equity, "findings": findings, "validation": validation,
         "delta_curve": delta_curve,
         "mle_note": (f"Maximum likelihood sits far outside this range (median q/h {mle_med:.0f}); it is drawn at the right edge. "
-                     f"Exploratory: the frozen choice was delta 1e-6 (validation)."),
+                     f"Exploratory: validation froze {frozen['kalman_hedge']['spec']} for the Kalman hedge."),
+        "amendment": {
+            "text": ("Corrected run (Amendment 2, 3 Dec 2026). The first run used split-adjusted prices where raw prices "
+                     "belong: in the $5 candidate filter (a look-ahead that dropped future heavy splitters) and in "
+                     "per-share commissions; delisting days used CRSP's monthly delisting return. With raw prices and "
+                     "daily delisting returns the study was re-validated and the test split evaluated a second time "
+                     "(recorded in the holdout ledger). Conclusions are unchanged."),
+            "first_look": [{"hypothesis": t_["hypothesis"], "a": t_["spec_a"], "b": t_["spec_b"], "diff": t_["diff"],
+                            "p_holm": t_["p_holm"]} for t_ in first["tests"]]},
         "cost_curve": cost_curve, "hedge_quality": json.loads(hq.to_json(orient="records")), "other": other,
         "synthetic": synthetic, "pairs_summary": pairs_sum,
         "provenance": [
             {"name": "CRSP (licensed)", "what": "Daily stock file, S&P 500 membership history, delisting returns, closing quotes; 1990-2024; 370 securities in the target industries.",
              "licence": "WRDS/CRSP licence: raw data are never published; only derived results (strategy returns, statistics).",
              "digest": sha256_file(crsp_fn)[:16] if crsp_fn.exists() else None},
-            {"name": "Yahoo daily bars", "what": "Adjusted daily OHLCV for 43 tickers, 2005-01-03 to 2026-11-27, for the named case-study pairs.",
+            {"name": "Yahoo daily bars", "what": "Adjusted daily OHLCV for 43 tickers, 2005-01-03 to 2026-11-27, for the named case-study pairs and the CAT basket; per-share commissions use the traded price rebuilt from the split events.",
              "licence": "Personal research use; prices are not redistributed (only hedge ratios, z-scores, spreads, backtest equity).",
              "digest": yman.digest()},
             {"name": "Synthetic", "what": "Seeded generators with known hedge ratios, spreads and break dates (constant, random-walk, break, breakdown, partial cointegration, cyclical).",
@@ -220,6 +269,14 @@ def main():
     rows = []
     for fn in sorted((ROOT / "results" / "cases").glob("*.json")):
         r = json.loads(fn.read_text(encoding="utf-8"))
+        if r.get("kind") == "basket":
+            ct = {a["ticker"]: a for a in r["common_trend"]["assets"]}
+            rows.append({"id": r["id"], "file": fn.name, "group": r["group"], "kind": "basket", "start": r["start"],
+                         "end": r["end"], "eg_p": r["eg"]["median_p_basket"], "z_now": r["kalman_spread"]["z"][-1],
+                         "half_life": ct[r["y"]]["half_life"], "tradable": False, "sharpe": {}})
+            (WEB / "pairs" / fn.name).write_text(json.dumps(compact_basket(r), allow_nan=False, separators=(",", ":")),
+                                                 encoding="utf-8")
+            continue
         for fam in r["walk_forward"]["families"].values():   # trade lists are long; the terminal shows summaries
             fam.pop("trades", None)
             fam.pop("periods", None)
@@ -238,6 +295,8 @@ def main():
     # downloads: copy the standard exports
     dl = WEB / "downloads"
     (dl / "tables").mkdir(parents=True, exist_ok=True)
+    for p in [p for p in dl.rglob("*") if p.is_file()]:   # regenerated below: experiments no longer exported go
+        p.unlink()
     idx = json.loads((ROOT / "exports" / "index.json").read_text())
     exps = []
     for e in idx["experiments"]:

@@ -5,18 +5,19 @@ CRSP gives (i) historical S&P 500 membership (who was in the index ON the format
 (what a holder actually got when a company was acquired or failed), (iii) closing bid and ask quotes, used as a
 point-in-time estimate of the half-spread, and (iv) point-in-time SIC codes -> Fama-French 48 industries.
 
-Input: a directory of daily panels in the layout below (one parquet per field, index = trading date, columns =
-PERMNO as strings) plus ``monthly.parquet`` (permno, date, ff48, member, permco, ticker, comnam). This is the layout
-produced from WRDS tables crsp.dsf / crsp.dsenames / crsp.dsedelist / crsp.dsp500list (see docs/DATA.md for the
-SQL). Set KPT_CRSP_DIR to point at it. Raw CRSP data are licensed and never committed or published; only derived,
-aggregated results leave the machine.
+Input: a directory of daily panels (index = trading date, columns = PERMNO as strings) plus ``monthly.parquet``
+(permno, date, ff48, member, permco, ticker, comnam), as written by ``kpt.data.wrds.build_panels`` (scripts/
+pull_crsp_wrds.py). Set KPT_CRSP_DIR to point at it. Raw CRSP data are licensed and never committed or published;
+only derived, aggregated results leave the machine.
 
-    panel_close.parquet   |PRC| (raw closing price; negative CRSP bid/ask midpoints made positive)
-    panel_open.parquet    OPENPRC
-    panel_bid.parquet     closing BID          panel_ask.parquet   closing ASK
-    panel_volume.parquet  VOL (shares)         panel_tr.parquet    total return incl. delisting return
-    panel_member.parquet  S&P 500 member on the day (bool)
-    panel_mcap.parquet    market capitalisation ($M)
+    panel_prc.parquet     |PRC|, the RAW price: the $5 filter and per-share commissions must use it
+    panel_close.parquet   |PRC| / CFACPR (split-adjusted); open / bid / ask the same way
+    panel_volume.parquet  VOL x CFACSHR             panel_tr.parquet   total return incl. CRSP's daily delisting return
+    panel_member.parquet  S&P 500 member on the day (bool)        panel_mcap.parquet   market capitalisation ($M)
+
+Correction (2026-12-03, docs/PREREGISTRATION.md Amendment 2): the first study panel read split-ADJUSTED closes as if
+they were raw prices. Adjusted prices embed later splits, so the $5 filter dropped future heavy splitters (a look-ahead)
+and commissions per share were overstated. ``build_study_panel`` now requires ``panel_prc``.
 
 Output (``build_study_panel``): compact float32 arrays for the selected PERMNOs and dates, saved as
 data/processed/crsp_study.npz + crsp_securities.csv.
@@ -40,7 +41,7 @@ def default_src() -> pathlib.Path:
     env = os.environ.get("KPT_CRSP_DIR")
     if env:
         return pathlib.Path(env)
-    return pathlib.Path(__file__).resolve().parents[4] / "statarb" / "data" / "processed_crsp"
+    return pathlib.Path(__file__).resolve().parents[3] / "data" / "panels_crsp"
 
 
 @dataclass
@@ -83,7 +84,11 @@ def build_study_panel(src_dir=None, out_dir="data/processed", start: str = "1990
 
     tr = load("tr")
     dates = tr.index
-    close_raw = load("close").abs()
+    if not (src / "panel_prc.parquet").exists():
+        raise FileNotFoundError("panel_prc.parquet (raw |PRC|) is required: build the panels with "
+                                "scripts/pull_crsp_wrds.py (adjusted prices must not drive filters or commissions)")
+    close_raw = load("prc").abs()                  # RAW price: $5 filter, per-share commissions, dollar volume
+    close_adj = load("close").abs()                # split-adjusted, only used for same-day ratios
     open_raw = load("open").abs()
     bid, ask = load("bid"), load("ask")
     vol_sh = load("volume")
@@ -94,12 +99,12 @@ def build_study_panel(src_dir=None, out_dir="data/processed", start: str = "1990
     cum = np.nancumsum(np.where(np.isfinite(lr), lr, 0.0), axis=0)
     tri = np.where(np.isfinite(lr), np.exp(cum), np.nan)
     with np.errstate(invalid="ignore", divide="ignore"):
-        adj_open = tri * open_raw.to_numpy(float) / close_raw.to_numpy(float)
+        adj_open = tri * open_raw.to_numpy(float) / close_adj.to_numpy(float)   # same-day ratio, both adjusted
         b, a = bid.to_numpy(float), ask.to_numpy(float)
         rel = (a - b) / (a + b)
         rel = np.where((b > 0) & (a > b) & (rel < 0.2), rel, np.nan)
     hs = pd.DataFrame(rel).rolling(21, min_periods=5).median().to_numpy()
-    dv = close_raw.to_numpy(float) * vol_sh.to_numpy(float)
+    dv = close_adj.to_numpy(float) * vol_sh.to_numpy(float)      # adjusted price x adjusted shares = dollars
     adv = pd.DataFrame(dv).rolling(21, min_periods=5).mean().to_numpy()
     r = np.diff(np.log(tri), axis=0, prepend=np.nan)
     vol = pd.DataFrame(r).rolling(63, min_periods=20).std().to_numpy()

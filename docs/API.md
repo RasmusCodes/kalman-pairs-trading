@@ -9,8 +9,8 @@ no central platform. Interactive OpenAPI docs: `/docs`.
 | GET | `/api/project` | `project.json` (machine-readable project metadata) |
 | GET | `/api/experiments` | `exports/index.json`: one row per exported experiment |
 | GET | `/api/experiments/{experiment_id}` | one `kpt.experiment/1` envelope (see SCHEMAS.md) |
-| GET | `/api/pairs` | case-study pairs: id, group, period, Engle-Granger p (last 2 years), walk-forward net Sharpe per family |
-| GET | `/api/pairs/{y}/{x}` | full case-study payload (needs `results/cases/`, built locally) |
+| GET | `/api/pairs` | case studies: id, group, period, Engle-Granger p (last 2 years), walk-forward net Sharpe per family; the basket row has `kind: "basket"`, `x` = list of peers, the median formation EG p and no Sharpe ratios (not traded) |
+| GET | `/api/pairs/{y}/{x}` | full case-study payload (needs `results/cases/`, built locally); `/api/pairs/CAT/BASKET` is the basket analysis (hedge windows and summary, Kalman weights, innovation z, common-trend model) |
 | GET | `/api/pairs/{y}/{x}/kalman?delta=&rmult=&days=&n_form=` | live Kalman hedge on the locally cached prices for any noise setting |
 | POST | `/api/filter` | Kalman hedge on series you send (no local data needed) |
 | GET | `/api/synthetic?scenario=&seed=&n=&n_form=&models=` | a synthetic pair with known truth and the chosen models' estimates |

@@ -1,0 +1,78 @@
+{
+  "schema": "qros.run-manifest/1",
+  "project": "kalman-pairs-trading",
+  "experiment": {
+    "name": "CRSP test kalman_hedge: CHAN-d0.0001 (fixed rule)",
+    "family": "kalman_hedge",
+    "tags": [
+      "backtest",
+      "out-of-sample test (pre-registered; corrected second look, Amendment 2)"
+    ],
+    "notes": "kpt experiment kpt-a237f2c82fa4"
+  },
+  "code": {
+    "language": "python",
+    "commit": "1d18dda5c04b2c507eda1fe5be0d87e1edb70e54",
+    "dirty": true
+  },
+  "params": {
+    "execution": "next_open",
+    "family": "kalman_hedge",
+    "prereg_sha256": "41082c2c6dc670237d2c26b0a8ca4e9366aaaa9bab44e56d454ccd742aea8134",
+    "rule": "fixed",
+    "spec": "CHAN-d0.0001",
+    "split": "test"
+  },
+  "data": [
+    {
+      "role": "prices",
+      "dataset": "crsp_study",
+      "sha256": "90647a6680e9e0d96d33e3a9459d5f9baa883ca4d917e2588961c89976f29d1f",
+      "source": "CRSP daily stock file via WRDS (dsf, dsenames, dsedelist, dsp500list)",
+      "license": "CRSP/WRDS licence: raw data not redistributed; only derived, aggregated results are exported",
+      "licensed": true
+    }
+  ],
+  "results": {
+    "returns": {
+      "path": "kpt-a237f2c82fa4_returns.csv",
+      "sha256": "4b623f4fb9283416b2e4d924906d328c36aa7ae9952ef54b4410401fcb23d340",
+      "date_column": "date"
+    },
+    "metrics": {
+      "days": 3016.0,
+      "ann_return": 0.0013660554916164187,
+      "ann_vol": 0.015289109376176018,
+      "sharpe": 0.08934827124365076,
+      "sharpe_se": 0.2898810116241939,
+      "total_return": 0.015062332504156783,
+      "max_drawdown": -0.035385134011279074,
+      "avg_gross_leverage": 0.13807114359434242,
+      "time_in_market": 0.7125331564986738,
+      "avg_open_pairs": 1.3693633952254642,
+      "sortino": 0.1249089364751786,
+      "calmar": 0.03860535023495986,
+      "n_trades": 167.0,
+      "trades_per_year": 13.953580901856764,
+      "win_rate": 0.5988023952095808,
+      "avg_trade_ret_on_gross": 0.0009451455593025658,
+      "median_holding_days": 18.0,
+      "cost_spread_bps_yr": 3.2006665029351,
+      "cost_slippage_bps_yr": 2.7976039276923124,
+      "cost_impact_bps_yr": 12.304371215691539,
+      "cost_commission_bps_yr": 2.147036952332898,
+      "borrow_bps_yr": 1.6482196144936974,
+      "cost_total_bps_yr": 20.44967859865185,
+      "turnover_yr": 2.797603927692313
+    }
+  },
+  "periods": {
+    "test": [
+      "2013-01-01",
+      "2024-12-31"
+    ]
+  },
+  "periods_per_year": 252.0,
+  "started_at": "2026-12-04T06:03:50Z",
+  "finished_at": "2026-12-04T06:03:50Z"
+}

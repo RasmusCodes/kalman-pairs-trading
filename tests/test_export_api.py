@@ -58,6 +58,26 @@ def test_api_endpoints():
     assert c.get("/api/pairs/AB$/CD").status_code in (400, 404)
 
 
+def test_api_pairs_lists_pairs_and_baskets(tmp_path, monkeypatch):
+    pytest.importorskip("fastapi")
+    from fastapi.testclient import TestClient
+
+    import kpt.api.app as api
+
+    pair = {"id": "AAA/BBB", "group": "g", "y": "AAA", "x": "BBB", "start": "2020-01-02", "end": "2024-12-31",
+            "eg_last2y": {"pvalue": 0.2}, "walk_forward": {"families": {"rolling": {"net": {"sharpe": 0.1}}}}}
+    basket = {"id": "AAA/BASKET", "kind": "basket", "group": "g", "y": "AAA", "peers": ["BBB", "CCC"],
+              "start": "2020-01-02", "end": "2024-12-31", "eg": {"median_p_basket": 0.3}}
+    (tmp_path / "AAA_BBB.json").write_text(json.dumps(pair), encoding="utf-8")
+    (tmp_path / "AAA_BASKET.json").write_text(json.dumps(basket), encoding="utf-8")
+    monkeypatch.setattr(api, "CASES", tmp_path)
+    c = TestClient(api.app)
+    rows = {r["id"]: r for r in c.get("/api/pairs").json()["pairs"]}
+    assert rows["AAA/BBB"]["net_sharpe"] == {"rolling": 0.1} and rows["AAA/BBB"]["eg_pvalue_last2y"] == 0.2
+    assert rows["AAA/BASKET"]["kind"] == "basket" and rows["AAA/BASKET"]["x"] == ["BBB", "CCC"]
+    assert c.get("/api/pairs/AAA/BASKET").json()["kind"] == "basket"
+
+
 def _same(a, b, rtol=1e-9, atol=1e-12, path="$"):
     """Structural equality with a floating-point tolerance (last-digit differences across platforms are fine)."""
     if isinstance(a, dict):

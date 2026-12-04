@@ -1,0 +1,51 @@
+{
+ "created_at": "2026-11-29T02:16:28Z",
+ "prereg_sha256": "62554a91ac9900e4e07edd7c3c77c7946037f0c1f05e223fcc018b6715211584",
+ "package_version": "1.0.0",
+ "model_versions": {
+  "kalman_filter": "1.0",
+  "dynreg": "1.0",
+  "pci": "1.0",
+  "static_ols": "1.0",
+  "rolling_ols": "1.0",
+  "engle_granger": "1.0",
+  "ou": "1.0",
+  "breaks": "1.0",
+  "backtest": "1.0",
+  "export_schema": "1.0",
+  "signals": "1.1"
+ },
+ "selection_metric": "net Sharpe on the validation split",
+ "families": {
+  "static": {
+   "spec": "STATIC",
+   "rule": "vol",
+   "val_sharpe": 0.11532297735494126,
+   "val_n_trades": 344
+  },
+  "engle_granger": {
+   "spec": "EG",
+   "rule": "fixed",
+   "val_sharpe": 0.2972285575443006,
+   "val_n_trades": 48
+  },
+  "rolling": {
+   "spec": "ROLL250",
+   "rule": "fixed",
+   "val_sharpe": 0.2969575763845996,
+   "val_n_trades": 395
+  },
+  "kalman_hedge": {
+   "spec": "KF-d1e-06",
+   "rule": "fixed",
+   "val_sharpe": 0.6483557283977168,
+   "val_n_trades": 324
+  },
+  "kalman_spread": {
+   "spec": "KF-SPREAD",
+   "rule": "fixed",
+   "val_sharpe": 0.5873830340360391,
+   "val_n_trades": 58
+  }
+ }
+}

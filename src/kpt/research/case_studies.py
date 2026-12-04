@@ -53,7 +53,7 @@ def frozen_configs() -> dict:
 def load_wide(raw_dir=None):
     raw = pathlib.Path(raw_dir) if raw_dir else ROOT / "data" / "raw" / "yahoo"
     panel = yahoo.load_panel(raw)
-    return {f: yahoo.wide(panel, f) for f in ("adjclose", "adjopen", "close", "volume")}
+    return {f: yahoo.wide(panel, f) for f in ("adjclose", "adjopen", "close", "rawclose", "volume")}
 
 
 def pair_market(W: dict, tickers: list[str]) -> tuple[Market, pd.DatetimeIndex]:
@@ -61,11 +61,12 @@ def pair_market(W: dict, tickers: list[str]) -> tuple[Market, pd.DatetimeIndex]:
     idx = px.index
     close = px.to_numpy(float)
     opn = W["adjopen"][tickers].reindex(idx).to_numpy(float)
-    raw = W["close"][tickers].reindex(idx).to_numpy(float)
-    volu = W["volume"][tickers].reindex(idx).to_numpy(float)
+    raw = W["rawclose"][tickers].reindex(idx).to_numpy(float)      # traded price (splits undone): per-share commission
+    split_adj = W["close"][tickers].reindex(idx).to_numpy(float)   # Yahoo's close and volume are both split-adjusted,
+    volu = W["volume"][tickers].reindex(idx).to_numpy(float)       # so their product is the dollar volume
     hs = np.column_stack([np.full(len(idx), 0.5e-4 if t in ETFS else 1.5e-4) for t in tickers])
     mk = Market(idx.to_numpy().astype("datetime64[D]"), tickers, close, open=opn, raw_close=raw, half_spread=hs,
-                vol=Market.trailing_vol(close), adv=Market.trailing_adv(raw, volu),
+                vol=Market.trailing_vol(close), adv=Market.trailing_adv(split_adj, volu),
                 borrow_fee=np.full(len(tickers), 0.0025), shortable=np.ones(len(tickers), bool))
     return mk, idx
 
@@ -293,6 +294,49 @@ def clean(o):
     if isinstance(o, (pd.Timestamp, np.datetime64)):
         return str(o)[:10]
     return str(o)
+
+
+def update_family(fam: str, out_dir=None) -> list[str]:
+    """Recompute one family's walk-forward, weekly history and opportunity in existing case files (after its frozen
+    configuration changed), leaving the other families, the noise grid and the break diagnostics as they are."""
+    out = pathlib.Path(out_dir) if out_dir else ROOT / "results" / "cases"
+    W = load_wide()
+    c = {fam: frozen_configs()[fam]}
+    done = []
+    for fn in sorted(out.glob("*.json")):
+        r = json.loads(fn.read_text(encoding="utf-8"))
+        if r.get("kind") == "basket":
+            continue
+        mk, _ = pair_market(W, [r["y"], r["x"]])
+        ly, lx = np.log(mk.close[:, 0]), np.log(mk.close[:, 1])
+        r["walk_forward"]["families"][fam] = walk_forward_pair(W, r["y"], r["x"], frozen=c)["families"][fam]
+        r["history"][fam] = history_weekly(ly, lx, mk.dates, c)[fam]
+        r["opportunity"][fam] = opportunity_now(ly, lx, mk, c, breaks=r["breaks"])[fam]
+        fn.write_text(json.dumps(clean(r), allow_nan=False), encoding="utf-8")
+        done.append(r["id"])
+        v = r["walk_forward"]["families"][fam]["net"]
+        print(r["id"], fam, c[fam]["spec"], "net SR", round(v["sharpe"], 2) if v.get("n_trades") else None, flush=True)
+    return done
+
+
+def update_walk_forward(out_dir=None) -> list[str]:
+    """Recompute every family's walk-forward backtest in existing case files (after a fix to a cost input), leaving
+    the histories, noise grid, break diagnostics and opportunity analytics, none of which depend on it, as they are."""
+    out = pathlib.Path(out_dir) if out_dir else ROOT / "results" / "cases"
+    W = load_wide()
+    frozen = frozen_configs()
+    done = []
+    for fn in sorted(out.glob("*.json")):
+        r = json.loads(fn.read_text(encoding="utf-8"))
+        if r.get("kind") == "basket":
+            continue
+        r["walk_forward"] = walk_forward_pair(W, r["y"], r["x"], frozen=frozen)
+        fn.write_text(json.dumps(clean(r), allow_nan=False), encoding="utf-8")
+        done.append(r["id"])
+        wf = r["walk_forward"]["families"]
+        print(r["id"], {f: round(v["net"]["sharpe"], 2) if v["net"]["n_trades"] else None for f, v in wf.items()},
+              flush=True)
+    return done
 
 
 def _jsonable(o):

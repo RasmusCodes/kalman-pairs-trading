@@ -4,38 +4,38 @@
 
 | family | config | val Sharpe | test Sharpe | s.e. | ann. return % | vol % | max DD % | trades | win % | costs bp/yr | borrow bp/yr | turnover/yr |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| static | STATIC / vol | 0.12 | -0.25 | 0.29 | -0.88 | 3.51 | -14.77 | 582 | 44.67 | 68.47 | 8.48 | 9.81 |
-| engle_granger | EG / fixed | 0.30 | -0.28 | 0.29 | -0.23 | 0.82 | -3.15 | 100 | 38.00 | 10.21 | 1.00 | 1.69 |
-| rolling | ROLL250 / fixed | 0.30 | 0.08 | 0.29 | 0.27 | 3.47 | -11.44 | 635 | 57.48 | 78.29 | 8.11 | 10.70 |
-| kalman_hedge | KF-d1e-06 / fixed | 0.65 | -0.28 | 0.29 | -0.86 | 3.07 | -14.29 | 561 | 42.78 | 66.05 | 7.46 | 9.40 |
-| kalman_spread | KF-SPREAD / fixed | 0.59 | 0.01 | 0.29 | 0.01 | 1.34 | -5.60 | 101 | 47.52 | 12.46 | 1.30 | 1.72 |
+| static | STATIC / vol | 0.28 | -0.25 | 0.29 | -0.86 | 3.51 | -14.64 | 582 | 44.67 | 66.85 | 8.48 | 9.82 |
+| engle_granger | EG / fixed | 0.40 | -0.28 | 0.29 | -0.23 | 0.82 | -3.13 | 100 | 38.00 | 10.00 | 1.00 | 1.69 |
+| rolling | ROLL250 / fixed | 0.44 | 0.09 | 0.29 | 0.30 | 3.47 | -11.44 | 635 | 57.48 | 76.72 | 8.12 | 10.70 |
+| kalman_hedge | CHAN-d0.0001 / fixed | 0.88 | 0.09 | 0.29 | 0.14 | 1.53 | -3.54 | 167 | 59.88 | 20.45 | 1.65 | 2.80 |
+| kalman_spread | KF-SPREAD / fixed | 0.65 | 0.01 | 0.29 | 0.01 | 1.34 | -5.59 | 101 | 47.52 | 12.24 | 1.30 | 1.72 |
 
 ## T2. Pre-registered hypotheses
 
 | H | A | B | SR A | SR B | diff | CI low | CI high | p | Holm p | corr | supported |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| H1 | kalman_hedge (KF-d1e-06) | rolling (ROLL250) | -0.28 | 0.08 | -0.36 | -0.87 | 0.14 | 0.18 | 0.55 | 0.55 | False |
-| H2 | kalman_hedge (KF-d1e-06) | static (STATIC) | -0.28 | -0.25 | -0.03 | -0.36 | 0.31 | 0.88 | 1.00 | 0.78 | False |
-| H3 | kalman_spread (KF-SPREAD) | rolling (ROLL250) | 0.01 | 0.08 | -0.07 | -0.65 | 0.53 | 0.83 | 1.00 | 0.35 | False |
+| H1 | kalman_hedge (CHAN-d0.0001) | rolling (ROLL250) | 0.09 | 0.09 | 0.00 | -0.58 | 0.61 | 1.00 | 1.00 | 0.38 | False |
+| H2 | kalman_hedge (CHAN-d0.0001) | static (STATIC) | 0.09 | -0.25 | 0.34 | -0.27 | 0.94 | 0.28 | 0.85 | 0.35 | False |
+| H3 | kalman_spread (KF-SPREAD) | rolling (ROLL250) | 0.01 | 0.09 | -0.08 | -0.66 | 0.52 | 0.82 | 1.00 | 0.35 | False |
 
 ## T3. Development and validation Sharpe ratios (net) by model and rule
 
 | spec | dev adaptive | dev fixed | dev vol | val adaptive | val fixed | val vol |
 |---:|---:|---:|---:|---:|---:|---:|
-| CHAN-d0.0001 | 0.85 | 0.82 | 0.67 | 0.58 | 0.58 | 0.51 |
-| EG | -0.26 | -0.27 | 0.19 | 0.30 | 0.30 | 0.00 |
-| KF-MLE | -2.00 | -3.12 | -2.54 | -1.34 | -1.34 | -1.38 |
-| KF-SPREAD | 0.07 | 0.06 | -0.34 | 0.59 | 0.59 | 0.22 |
-| KF-d0.0001 | 0.24 | 0.24 | 0.00 | 0.45 | 0.45 | 0.18 |
-| KF-d0.001 | 0.58 | 0.58 | 0.68 | 0.54 | 0.54 | 0.37 |
-| KF-d0.01 | 0.22 | 0.19 | 0.26 | 0.26 | 0.26 | 0.16 |
-| KF-d0.1 | 0.01 | 0.01 | 0.02 | -0.25 | -0.25 | -0.13 |
-| KF-d1e-05 | -0.04 | -0.05 | -0.10 | 0.48 | 0.48 | 0.27 |
-| KF-d1e-06 | -0.09 | -0.10 | -0.13 | 0.65 | 0.65 | 0.36 |
-| ROLL120 | -0.01 | -0.04 | 0.18 | 0.28 | 0.28 | 0.21 |
-| ROLL250 | -0.28 | -0.28 | -0.25 | 0.30 | 0.30 | 0.14 |
-| ROLL60 | -0.43 | -0.55 | -0.45 | 0.11 | 0.11 | 0.18 |
-| STATIC | -0.47 | -0.46 | -0.17 | -0.17 | -0.17 | 0.12 |
+| CHAN-d0.0001 | 0.54 | 0.51 | 0.35 | 0.88 | 0.88 | 0.81 |
+| EG | -0.51 | -0.52 | 0.06 | 0.40 | 0.40 | 0.17 |
+| KF-MLE | -1.76 | -2.97 | -2.43 | -1.37 | -1.37 | -1.42 |
+| KF-SPREAD | 0.26 | 0.24 | -0.11 | 0.65 | 0.65 | 0.26 |
+| KF-d0.0001 | 0.04 | 0.04 | -0.08 | 0.70 | 0.70 | 0.42 |
+| KF-d0.001 | 0.53 | 0.53 | 0.52 | 0.82 | 0.82 | 0.68 |
+| KF-d0.01 | 0.17 | 0.11 | 0.26 | 0.37 | 0.37 | 0.31 |
+| KF-d0.1 | 0.01 | 0.01 | 0.02 | -0.17 | -0.17 | -0.13 |
+| KF-d1e-05 | -0.25 | -0.26 | -0.15 | 0.62 | 0.62 | 0.46 |
+| KF-d1e-06 | -0.28 | -0.29 | -0.22 | 0.73 | 0.73 | 0.52 |
+| ROLL120 | -0.26 | -0.29 | -0.07 | 0.34 | 0.34 | 0.20 |
+| ROLL250 | -0.32 | -0.32 | -0.22 | 0.44 | 0.44 | 0.33 |
+| ROLL60 | -0.57 | -0.70 | -0.55 | 0.18 | 0.18 | 0.21 |
+| STATIC | -0.69 | -0.68 | -0.28 | -0.05 | -0.05 | 0.28 |
 
 ## T4. Test split, every model with the frozen Kalman rule (exploratory S1/S2)
 
@@ -43,28 +43,28 @@
 |---:|---:|---:|---:|
 | CHAN-d0.0001 | 0.23 | 0.09 | 167.00 |
 | EG | -0.14 | -0.28 | 100.00 |
-| KF-MLE | 0.55 | -1.04 | 2065.00 |
+| KF-MLE | 0.54 | -1.02 | 2064.00 |
 | KF-SPREAD | 0.11 | 0.01 | 101.00 |
 | KF-d0.0001 | -0.12 | -0.29 | 316.00 |
-| KF-d0.001 | 0.50 | 0.34 | 159.00 |
+| KF-d0.001 | 0.50 | 0.35 | 159.00 |
 | KF-d0.01 | 0.87 | 0.75 | 65.00 |
 | KF-d0.1 | 0.44 | 0.37 | 18.00 |
-| KF-d1e-05 | -0.09 | -0.31 | 496.00 |
-| KF-d1e-06 | -0.04 | -0.28 | 561.00 |
-| ROLL120 | 0.42 | 0.09 | 959.00 |
-| ROLL250 | 0.33 | 0.08 | 635.00 |
-| ROLL60 | 0.85 | 0.31 | 1673.00 |
-| STATIC | -0.16 | -0.44 | 712.00 |
+| KF-d1e-05 | -0.09 | -0.30 | 496.00 |
+| KF-d1e-06 | -0.04 | -0.27 | 561.00 |
+| ROLL120 | 0.42 | 0.10 | 958.00 |
+| ROLL250 | 0.33 | 0.09 | 635.00 |
+| ROLL60 | 0.85 | 0.32 | 1673.00 |
+| STATIC | -0.16 | -0.43 | 712.00 |
 
 ## T5. Test Sharpe by cost multiplier (exploratory S1)
 
 | family | x0 | x0.5 | x1 | x2 | x3 |
 |---:|---:|---:|---:|---:|---:|
-| engle_granger | -0.14 | -0.21 | -0.28 | -0.41 | -0.55 |
-| kalman_hedge | -0.04 | -0.16 | -0.28 | -0.51 | -0.74 |
-| kalman_spread | 0.11 | 0.06 | 0.01 | -0.09 | -0.20 |
-| rolling | 0.33 | 0.20 | 0.08 | -0.16 | -0.40 |
-| static | -0.03 | -0.14 | -0.25 | -0.47 | -0.70 |
+| engle_granger | -0.14 | -0.21 | -0.28 | -0.41 | -0.54 |
+| kalman_hedge | 0.23 | 0.16 | 0.09 | -0.05 | -0.20 |
+| kalman_spread | 0.11 | 0.06 | 0.01 | -0.09 | -0.19 |
+| rolling | 0.33 | 0.21 | 0.09 | -0.15 | -0.38 |
+| static | -0.03 | -0.14 | -0.25 | -0.46 | -0.68 |
 
 ## T6. Break-alarm exits and execution timing (exploratory S3, S6)
 
@@ -72,17 +72,17 @@
 |---:|---:|---:|---:|---:|---:|---:|
 | S3 break exit | static | STATIC | vol |  | -0.25 | 240 |
 | S3 break exit | engle_granger | EG | fixed |  | 0.08 | 25 |
-| S3 break exit | rolling | ROLL250 | fixed |  | 0.10 | 314 |
-| S3 break exit | kalman_hedge | KF-d1e-06 | fixed |  | -0.03 | 193 |
+| S3 break exit | rolling | ROLL250 | fixed |  | 0.11 | 314 |
+| S3 break exit | kalman_hedge | CHAN-d0.0001 | fixed |  | 0.03 | 26 |
 | S3 break exit | kalman_spread | KF-SPREAD | fixed |  | -0.42 | 8 |
 | S6 execution | static | STATIC | vol | same_close | -0.18 | 587 |
 | S6 execution | static | STATIC | vol | next_close | -0.26 | 582 |
 | S6 execution | engle_granger | EG | fixed | same_close | -0.23 | 100 |
 | S6 execution | engle_granger | EG | fixed | next_close | -0.26 | 100 |
 | S6 execution | rolling | ROLL250 | fixed | same_close | 0.26 | 640 |
-| S6 execution | rolling | ROLL250 | fixed | next_close | 0.07 | 635 |
-| S6 execution | kalman_hedge | KF-d1e-06 | fixed | same_close | -0.13 | 564 |
-| S6 execution | kalman_hedge | KF-d1e-06 | fixed | next_close | -0.18 | 562 |
+| S6 execution | rolling | ROLL250 | fixed | next_close | 0.08 | 635 |
+| S6 execution | kalman_hedge | CHAN-d0.0001 | fixed | same_close | 0.41 | 168 |
+| S6 execution | kalman_hedge | CHAN-d0.0001 | fixed | next_close | 0.04 | 167 |
 | S6 execution | kalman_spread | KF-SPREAD | fixed | same_close | 0.03 | 101 |
 | S6 execution | kalman_spread | KF-SPREAD | fixed | next_close | -0.12 | 101 |
 
@@ -90,18 +90,18 @@
 
 | model | vs | n | share_a_better | median_var_ratio | t_log_ratio |
 |---:|---:|---:|---:|---:|---:|
-| KF-MLE | ROLL250 | 480 | 0.771 | 0.913 | -13.336 |
-| KF-d1e-06 | ROLL250 | 480 | 0.506 | 0.999 | -0.652 |
-| KF-d1e-05 | ROLL250 | 480 | 0.544 | 0.986 | -2.132 |
-| KF-d0.0001 | ROLL250 | 480 | 0.675 | 0.959 | -8.537 |
-| KF-d0.001 | ROLL250 | 480 | 0.802 | 0.917 | -13.439 |
-| KF-d0.01 | ROLL250 | 480 | 0.810 | 0.922 | -13.866 |
-| KF-d0.1 | ROLL250 | 480 | 0.808 | 0.908 | -14.234 |
-| CHAN-d0.0001 | ROLL250 | 480 | 0.790 | 0.922 | -12.192 |
-| KF-SPREAD | ROLL250 | 480 | 0.790 | 0.913 | -13.314 |
-| ROLL60 | ROLL250 | 480 | 0.312 | 1.111 | 5.534 |
-| ROLL120 | ROLL250 | 480 | 0.394 | 1.041 | 2.644 |
-| STATIC | ROLL250 | 480 | 0.506 | 0.998 | -0.271 |
+| KF-MLE | ROLL250 | 480 | 0.771 | 0.914 | -13.313 |
+| KF-d1e-06 | ROLL250 | 480 | 0.506 | 0.999 | -0.628 |
+| KF-d1e-05 | ROLL250 | 480 | 0.544 | 0.986 | -2.109 |
+| KF-d0.0001 | ROLL250 | 480 | 0.675 | 0.959 | -8.517 |
+| KF-d0.001 | ROLL250 | 480 | 0.802 | 0.917 | -13.412 |
+| KF-d0.01 | ROLL250 | 480 | 0.810 | 0.922 | -13.832 |
+| KF-d0.1 | ROLL250 | 480 | 0.808 | 0.912 | -14.202 |
+| CHAN-d0.0001 | ROLL250 | 480 | 0.790 | 0.923 | -12.160 |
+| KF-SPREAD | ROLL250 | 480 | 0.787 | 0.913 | -13.297 |
+| ROLL60 | ROLL250 | 480 | 0.312 | 1.111 | 5.648 |
+| ROLL120 | ROLL250 | 480 | 0.394 | 1.041 | 2.680 |
+| STATIC | ROLL250 | 480 | 0.506 | 0.998 | -0.247 |
 
 ## T8. Synthetic: hedge-ratio tracking RMSE (mean of 30 seeds)
 
@@ -193,26 +193,66 @@
 | group | pair | engle_granger | kalman_hedge | kalman_spread | rolling | static |
 |---:|---:|---:|---:|---:|---:|---:|
 | Controls | EWA/EWC | -0.22 | -0.15 | 0.04 | -0.08 | -0.18 |
-| Controls | GLD/IAU | -2.02 | -2.65 | -1.80 | -3.36 | -2.32 |
-| Controls | KO/PEP | 0.17 | 0.08 | -0.06 | -0.01 | 0.12 |
-| Controls | SPY/IVV | -0.78 | -0.92 | -0.88 | -1.26 | -0.62 |
-| Industrials | CAT/CMI | 0.20 | 0.19 | 0.00 | -0.04 | -0.20 |
-| Industrials | CAT/DE | 0.30 | 0.10 | 0.22 | -0.08 | 0.27 |
-| Industrials | CAT/XLI | -0.33 | 0.15 | 0.07 | -0.01 | 0.03 |
-| Industrials | CSX/NSC | 0.32 | 0.16 | -0.20 | -0.31 | 0.15 |
-| Industrials | ETN/EMR | 0.19 | 0.10 | -0.16 | 0.43 | 0.01 |
-| Industrials | HON/MMM | 0.31 | -0.05 | 0.14 | -0.02 | -0.20 |
-| Industrials | UNP/CSX | 0.01 | -0.00 | 0.28 | 0.17 | 0.02 |
-| Industrials | UPS/FDX | -0.22 | -0.02 | 0.21 | -0.22 | -0.08 |
-| Semiconductors | AMAT/LRCX | -0.07 | 0.04 | -0.22 | -0.13 | -0.07 |
-| Semiconductors | AVGO/QCOM | -0.22 | -0.29 | 0.20 | 0.12 | -0.22 |
-| Semiconductors | LITE/MRVL | -0.27 | -0.18 | 0.22 | -0.10 | -0.30 |
-| Semiconductors | LRCX/KLAC | 0.14 | -0.12 | -0.11 | -0.14 | -0.34 |
-| Semiconductors | NVDA/AMD |  | -0.40 | 0.22 | -0.37 | -0.35 |
-| Semiconductors | SMH/SOXX | 0.06 | -0.30 | -0.34 | -0.77 | -0.41 |
-| Semiconductors | TXN/ADI | -0.21 | 0.22 | -0.07 | -0.09 | 0.01 |
-| Technology | AAPL/MSFT | 0.10 | -0.17 | 0.05 | -0.25 | -0.06 |
-| Technology | CRM/NOW | -0.12 | 0.15 | -0.14 | 0.41 | 0.16 |
-| Technology | MSFT/GOOGL | -0.16 | 0.25 | 0.04 | -0.07 | 0.14 |
-| Technology | NVDA/QQQ | -0.34 | -0.05 | -0.15 | -0.25 | -0.05 |
-| Technology | XLK/QQQ | -0.20 | -0.25 | 0.00 | -0.07 | -0.40 |
+| Controls | GLD/IAU | -2.05 | -1.73 | -1.83 | -3.49 | -2.40 |
+| Controls | KO/PEP | 0.17 | 0.03 | -0.06 | -0.01 | 0.13 |
+| Controls | SPY/IVV | -0.78 | -0.84 | -0.88 | -1.26 | -0.62 |
+| Industrials | CAT/CMI | 0.20 | 0.08 | 0.00 | -0.04 | -0.20 |
+| Industrials | CAT/DE | 0.30 | 0.04 | 0.22 | -0.08 | 0.27 |
+| Industrials | CAT/XLI | -0.33 | 0.13 | 0.07 | -0.01 | 0.03 |
+| Industrials | CSX/NSC | 0.32 | -0.21 | -0.20 | -0.29 | 0.16 |
+| Industrials | ETN/EMR | 0.19 | 0.27 | -0.16 | 0.43 | 0.01 |
+| Industrials | HON/MMM | 0.31 | 0.07 | 0.14 | -0.02 | -0.20 |
+| Industrials | UNP/CSX | 0.01 | 0.43 | 0.29 | 0.19 | 0.03 |
+| Industrials | UPS/FDX | -0.22 | 0.02 | 0.21 | -0.22 | -0.08 |
+| Semiconductors | AMAT/LRCX | -0.06 | 0.13 | -0.22 | -0.12 | -0.06 |
+| Semiconductors | AVGO/QCOM | -0.21 | -0.11 | 0.21 | 0.13 | -0.21 |
+| Semiconductors | LITE/MRVL | -0.27 | 0.16 | 0.22 | -0.10 | -0.30 |
+| Semiconductors | LRCX/KLAC | 0.17 | 0.24 | -0.09 | -0.10 | -0.31 |
+| Semiconductors | NVDA/AMD |  | 0.12 | 0.25 | -0.29 | -0.26 |
+| Semiconductors | SMH/SOXX | 0.07 | -0.10 | -0.33 | -0.73 | -0.38 |
+| Semiconductors | TXN/ADI | -0.21 | 0.19 | -0.07 | -0.09 | 0.01 |
+| Technology | AAPL/MSFT | 0.10 | 0.11 | 0.05 | -0.24 | -0.06 |
+| Technology | CRM/NOW | -0.12 | 0.58 | -0.14 | 0.41 | 0.16 |
+| Technology | MSFT/GOOGL | -0.15 | 0.26 | 0.04 | -0.07 | 0.14 |
+| Technology | NVDA/QQQ | -0.34 | -0.16 | -0.12 | -0.15 | 0.08 |
+| Technology | XLK/QQQ | -0.19 | 0.38 | 0.01 | -0.05 | -0.39 |
+
+## T13. Amendment 2: pre-registered hypotheses, first look (adjusted-price bug) vs corrected run
+
+| hypothesis | first_look | first_look_diff | first_look_p_holm | corrected | corrected_diff | corrected_ci_low | corrected_ci_high | corrected_p_holm | corrected_supported |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| H1 | KF-d1e-06 vs ROLL250 | -0.36 | 0.55 | CHAN-d0.0001 vs ROLL250 | 0.00 | -0.58 | 0.61 | 1.00 | False |
+| H2 | KF-d1e-06 vs STATIC | -0.03 | 1.00 | CHAN-d0.0001 vs STATIC | 0.34 | -0.27 | 0.94 | 0.85 | False |
+| H3 | KF-SPREAD vs ROLL250 | -0.07 | 1.00 | KF-SPREAD vs ROLL250 | -0.08 | -0.66 | 0.52 | 1.00 | False |
+
+## T14. Amendment 2: frozen configuration and test Sharpe per family, first look vs corrected run
+
+| family | first_look_config | first_look_sharpe | first_look_costs_bps_yr | corrected_config | corrected_sharpe | corrected_costs_bps_yr |
+|---:|---:|---:|---:|---:|---:|---:|
+| static | STATIC|vol | -0.25 | 68.47 | STATIC|vol | -0.25 | 66.85 |
+| engle_granger | EG|fixed | -0.28 | 10.21 | EG|fixed | -0.28 | 10.00 |
+| rolling | ROLL250|fixed | 0.08 | 78.29 | ROLL250|fixed | 0.09 | 76.72 |
+| kalman_hedge | KF-d1e-06|fixed | -0.28 | 66.05 | CHAN-d0.0001|fixed | 0.09 | 20.45 |
+| kalman_spread | KF-SPREAD|fixed | 0.01 | 12.46 | KF-SPREAD|fixed | 0.01 | 12.24 |
+
+## T15. CAT basket (analysis only): next-day hedged-return variance over 40 walk-forward windows
+
+| hedge | median_var_ratio_vs_single_static | share_better_than_single_static | t_log_ratio | median_daily_vol_bp |
+|---:|---:|---:|---:|---:|
+| unhedged | 1.621 | 0.150 | 5.905 | 176.419 |
+| etf_static | 0.797 | 0.750 | -3.736 | 120.157 |
+| single_static | 1.000 | 0.000 |  | 142.068 |
+| single_kalman | 0.954 | 0.750 | -3.849 | 134.630 |
+| basket_static | 0.803 | 0.750 | -2.395 | 123.148 |
+| basket_rolling | 0.870 | 0.600 | -2.275 | 131.068 |
+| basket_kalman | 0.674 | 0.925 | -6.735 | 110.839 |
+
+## T16. CAT basket (analysis only): common-trend model, loadings and AR(1) deviations
+
+| ticker | loading | phi | half_life | sd_deviation | z_now |
+|---:|---:|---:|---:|---:|---:|
+| CAT | 1.000 | 0.993 | 94.457 | 0.082 | 0.634 |
+| DE | 0.653 | 0.990 | 69.892 | 0.089 | 2.054 |
+| CMI | 0.885 | 0.993 | 103.787 | 0.096 | -0.233 |
+| PCAR | 0.767 | 0.996 | 155.396 | 0.131 | -1.380 |
+| URI | 1.102 | 0.989 | 62.504 | 0.104 | -0.597 |

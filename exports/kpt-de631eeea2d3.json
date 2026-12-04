@@ -1,0 +1,157 @@
+{
+ "common_trend": {
+  "assets": [
+   {
+    "half_life": 94.45708259853936,
+    "loading": 1.0,
+    "phi": 0.9926886355511803,
+    "sd_deviation": 0.08186534372942109,
+    "ticker": "CAT",
+    "z_now": 0.6344008446001786
+   },
+   {
+    "half_life": 69.89179040032533,
+    "loading": 0.6526924385752761,
+    "phi": 0.9901315821150819,
+    "sd_deviation": 0.08921603852329966,
+    "ticker": "DE",
+    "z_now": 2.054406026042412
+   },
+   {
+    "half_life": 103.78676778077713,
+    "loading": 0.8851597279844541,
+    "phi": 0.9933436822094398,
+    "sd_deviation": 0.09620170196968615,
+    "ticker": "CMI",
+    "z_now": -0.2330327609504661
+   },
+   {
+    "half_life": 155.39588541510497,
+    "loading": 0.767136630731899,
+    "phi": 0.9955494086950208,
+    "sd_deviation": 0.1308555664514989,
+    "ticker": "PCAR",
+    "z_now": -1.3797084377416393
+   },
+   {
+    "half_life": 62.50380164954842,
+    "loading": 1.1021662389027262,
+    "phi": 0.9889715834867928,
+    "sd_deviation": 0.10370127726773722,
+    "ticker": "URI",
+    "z_now": -0.5967807983067024
+   }
+  ],
+  "converged": true,
+  "fit_window": [
+   "2023-11-22",
+   "2025-11-25"
+  ],
+  "loglik": 7020.682681798251,
+  "trend_sd_daily": 0.01534589617996417
+ },
+ "config": {
+  "form_len": 504,
+  "kalman_delta": 0.001,
+  "peers": [
+   "DE",
+   "CMI",
+   "PCAR",
+   "URI"
+  ],
+  "rolling_window": 250,
+  "target": "CAT",
+  "trade_len": 126
+ },
+ "created_at": "2026-12-04T06:03:51Z",
+ "data": {
+  "dataset": "yahoo_daily",
+  "dataset_digest": "844b15ee60182356",
+  "licence": "personal research use; raw prices not redistributed",
+  "period": [
+   "2005-01-03",
+   "2026-11-27"
+  ],
+  "source": "Yahoo Finance chart API (daily bars)"
+ },
+ "evidence": "case study (hand-picked; analysis as hedge and signal, not traded)",
+ "experiment_id": "kpt-de631eeea2d3",
+ "files": {},
+ "hedge_summary": [
+  {
+   "hedge": "unhedged",
+   "median_daily_vol_bp": 176.4188094017,
+   "median_var_ratio_vs_single_static": 1.6208231358,
+   "share_better_than_single_static": 0.15,
+   "t_log_ratio": 5.9047227629
+  },
+  {
+   "hedge": "etf_static",
+   "median_daily_vol_bp": 120.156675082,
+   "median_var_ratio_vs_single_static": 0.7967700802,
+   "share_better_than_single_static": 0.75,
+   "t_log_ratio": -3.7359697991
+  },
+  {
+   "hedge": "single_static",
+   "median_daily_vol_bp": 142.0683778832,
+   "median_var_ratio_vs_single_static": 1.0,
+   "share_better_than_single_static": 0.0,
+   "t_log_ratio": null
+  },
+  {
+   "hedge": "single_kalman",
+   "median_daily_vol_bp": 134.6298721582,
+   "median_var_ratio_vs_single_static": 0.9543749666,
+   "share_better_than_single_static": 0.75,
+   "t_log_ratio": -3.8485252647
+  },
+  {
+   "hedge": "basket_static",
+   "median_daily_vol_bp": 123.1478802476,
+   "median_var_ratio_vs_single_static": 0.8030432363,
+   "share_better_than_single_static": 0.75,
+   "t_log_ratio": -2.3945845031
+  },
+  {
+   "hedge": "basket_rolling",
+   "median_daily_vol_bp": 131.0680771244,
+   "median_var_ratio_vs_single_static": 0.8697037556,
+   "share_better_than_single_static": 0.6,
+   "t_log_ratio": -2.275302505
+  },
+  {
+   "hedge": "basket_kalman",
+   "median_daily_vol_bp": 110.8391872308,
+   "median_var_ratio_vs_single_static": 0.6743718174,
+   "share_better_than_single_static": 0.925,
+   "t_log_ratio": -6.7347109021
+  }
+ ],
+ "kind": "case_study",
+ "metrics": {
+  "etf_var_ratio_vs_single": 0.7967700802,
+  "kalman_basket_share_better": 0.925,
+  "kalman_basket_var_ratio_vs_single": 0.6743718174,
+  "share_eg_basket_below_5pct": 0.15,
+  "static_basket_var_ratio_vs_single": 0.8030432363,
+  "windows": 40
+ },
+ "model_versions": {
+  "backtest": "1.0",
+  "breaks": "1.0",
+  "dynreg": "1.0",
+  "engle_granger": "1.0",
+  "export_schema": "1.0",
+  "kalman_filter": "1.0",
+  "ou": "1.0",
+  "pci": "1.0",
+  "rolling_ols": "1.0",
+  "signals": "1.1",
+  "static_ols": "1.0"
+ },
+ "name": "Case study: CAT against a basket of industrial peers (multivariate state space)",
+ "package_version": "1.0.0",
+ "project": "kalman-pairs-trading",
+ "schema": "kpt.experiment/1"
+}

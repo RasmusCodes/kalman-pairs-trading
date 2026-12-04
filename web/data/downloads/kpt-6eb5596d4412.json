@@ -1,0 +1,76 @@
+{
+ "config": {
+  "execution": "next_open",
+  "family": "rolling",
+  "prereg_sha256": "41082c2c6dc670237d2c26b0a8ca4e9366aaaa9bab44e56d454ccd742aea8134",
+  "rule": "fixed",
+  "spec": "ROLL250",
+  "split": "test"
+ },
+ "created_at": "2026-12-04T06:03:50Z",
+ "data": {
+  "dataset": "crsp_study",
+  "dataset_digest": "90647a6680e9e0d96d33e3a9459d5f9baa883ca4d917e2588961c89976f29d1f",
+  "licence": "CRSP/WRDS licence: raw data not redistributed; only derived, aggregated results are exported",
+  "licensed": true,
+  "period": [
+   "2013-01-01",
+   "2024-12-31"
+  ],
+  "source": "CRSP daily stock file via WRDS (dsf, dsenames, dsedelist, dsp500list)",
+  "universe": "point-in-time S&P 500 members, FF48 industries 21, 22, 24, 34, 35, 36, 37, 40"
+ },
+ "evidence": "out-of-sample test (pre-registered; corrected second look, Amendment 2)",
+ "experiment_id": "kpt-6eb5596d4412",
+ "files": {
+  "daily_csv": "kpt-6eb5596d4412_daily.csv",
+  "daily_csv_sha256": "4dd1976a08145b075f86b63d3e902b71eb0357f87f4c225a680b4f8f24d36e7b",
+  "qros_manifest": "kpt-6eb5596d4412_qros-run.json"
+ },
+ "kind": "backtest",
+ "metrics": {
+  "ann_return": 0.003027499283174846,
+  "ann_vol": 0.034713828236915996,
+  "avg_gross_leverage": 0.6580144524127541,
+  "avg_open_pairs": 6.48607427055703,
+  "avg_trade_ret_on_gross": 0.0005605757027123062,
+  "borrow_bps_yr": 8.115020814075516,
+  "calmar": 0.026472933848471377,
+  "cost_commission_bps_yr": 7.817044628834593,
+  "cost_impact_bps_yr": 46.569758948005834,
+  "cost_slippage_bps_yr": 10.700320406743122,
+  "cost_spread_bps_yr": 11.633823361310375,
+  "cost_total_bps_yr": 76.72094734489393,
+  "days": 3016,
+  "end": "2024-12-31",
+  "max_drawdown": -0.11436206128508353,
+  "median_holding_days": 27.0,
+  "n_trades": 635,
+  "sharpe": 0.08721306283227181,
+  "sharpe_se": 0.2895772407276082,
+  "sortino": 0.12256542372049321,
+  "start": "2013-01-08",
+  "time_in_market": 0.9963527851458885,
+  "total_return": 0.029443234631668425,
+  "trades_per_year": 53.05702917771883,
+  "turnover_yr": 10.700320406743122,
+  "win_rate": 0.5748031496062992
+ },
+ "model_versions": {
+  "backtest": "1.0",
+  "breaks": "1.0",
+  "dynreg": "1.0",
+  "engle_granger": "1.0",
+  "export_schema": "1.0",
+  "kalman_filter": "1.0",
+  "ou": "1.0",
+  "pci": "1.0",
+  "rolling_ols": "1.0",
+  "signals": "1.1",
+  "static_ols": "1.0"
+ },
+ "name": "CRSP test rolling: ROLL250 (fixed rule)",
+ "package_version": "1.0.0",
+ "project": "kalman-pairs-trading",
+ "schema": "kpt.experiment/1"
+}

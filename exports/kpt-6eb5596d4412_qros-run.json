@@ -1,0 +1,78 @@
+{
+  "schema": "qros.run-manifest/1",
+  "project": "kalman-pairs-trading",
+  "experiment": {
+    "name": "CRSP test rolling: ROLL250 (fixed rule)",
+    "family": "rolling",
+    "tags": [
+      "backtest",
+      "out-of-sample test (pre-registered; corrected second look, Amendment 2)"
+    ],
+    "notes": "kpt experiment kpt-6eb5596d4412"
+  },
+  "code": {
+    "language": "python",
+    "commit": "1d18dda5c04b2c507eda1fe5be0d87e1edb70e54",
+    "dirty": true
+  },
+  "params": {
+    "execution": "next_open",
+    "family": "rolling",
+    "prereg_sha256": "41082c2c6dc670237d2c26b0a8ca4e9366aaaa9bab44e56d454ccd742aea8134",
+    "rule": "fixed",
+    "spec": "ROLL250",
+    "split": "test"
+  },
+  "data": [
+    {
+      "role": "prices",
+      "dataset": "crsp_study",
+      "sha256": "90647a6680e9e0d96d33e3a9459d5f9baa883ca4d917e2588961c89976f29d1f",
+      "source": "CRSP daily stock file via WRDS (dsf, dsenames, dsedelist, dsp500list)",
+      "license": "CRSP/WRDS licence: raw data not redistributed; only derived, aggregated results are exported",
+      "licensed": true
+    }
+  ],
+  "results": {
+    "returns": {
+      "path": "kpt-6eb5596d4412_returns.csv",
+      "sha256": "c501a7c8da5b1c9031d5b7bee1b3d0bd046791644879411fd9ee816300ebf697",
+      "date_column": "date"
+    },
+    "metrics": {
+      "days": 3016.0,
+      "ann_return": 0.003027499283174846,
+      "ann_vol": 0.034713828236915996,
+      "sharpe": 0.08721306283227181,
+      "sharpe_se": 0.2895772407276082,
+      "total_return": 0.029443234631668425,
+      "max_drawdown": -0.11436206128508353,
+      "avg_gross_leverage": 0.6580144524127541,
+      "time_in_market": 0.9963527851458885,
+      "avg_open_pairs": 6.48607427055703,
+      "sortino": 0.12256542372049321,
+      "calmar": 0.026472933848471377,
+      "n_trades": 635.0,
+      "trades_per_year": 53.05702917771883,
+      "win_rate": 0.5748031496062992,
+      "avg_trade_ret_on_gross": 0.0005605757027123062,
+      "median_holding_days": 27.0,
+      "cost_spread_bps_yr": 11.633823361310375,
+      "cost_slippage_bps_yr": 10.700320406743122,
+      "cost_impact_bps_yr": 46.569758948005834,
+      "cost_commission_bps_yr": 7.817044628834593,
+      "borrow_bps_yr": 8.115020814075516,
+      "cost_total_bps_yr": 76.72094734489393,
+      "turnover_yr": 10.700320406743122
+    }
+  },
+  "periods": {
+    "test": [
+      "2013-01-01",
+      "2024-12-31"
+    ]
+  },
+  "periods_per_year": 252.0,
+  "started_at": "2026-12-04T06:03:50Z",
+  "finished_at": "2026-12-04T06:03:50Z"
+}

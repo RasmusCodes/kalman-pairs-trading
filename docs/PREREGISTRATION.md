@@ -96,6 +96,28 @@ noticed after seeing development and validation results (two families had select
 split had not been run. The validation stage is re-run with the corrected rule and re-frozen; the archived first
 freeze is not used.
 
+## Amendment 2 (2026-12-03, after the test split had been evaluated once)
+
+Two implementation errors were found while writing the WRDS download script (`scripts/pull_crsp_wrds.py`), which
+rebuilds the input panels independently and was checked cell by cell against the panels used here.
+
+1. **Split-adjusted prices were used as raw prices.** The input panel's close is |PRC| / CFACPR. The study used it in
+   two places that need the traded price: the $5 minimum-price filter for pair candidates and per-share commissions.
+   Adjusted prices embed splits that happen later, so stocks that went on to split heavily looked cheap in earlier
+   years and were dropped from the candidates - a look-ahead in selection (about 5 of ~135 eligible stocks per
+   development period, 2.7 per validation period, 0.6 per test period). Commissions were overstated where later
+   splits occurred (raw / adjusted price: median 1, 90th percentile 6, 99th percentile 40).
+2. **Delisting returns.** The source panel booked CRSP's *monthly* delisting return (measured from the last month-end
+   price) on the day after the last trade, which counts the month-to-date return twice. The rebuilt panel uses CRSP's
+   *daily* delisting return (133 of 2.09 million daily returns change).
+
+Neither error depends on any result. Design, hypotheses, candidate configurations, rules and tests are unchanged.
+The panels are rebuilt with the repository's own pipeline (same CRSP vintage; same 370 securities, industries,
+membership and quotes), and signals, validation (configurations re-frozen) and the test are re-run. This is a
+**second look** at the 2013-2024 test split, recorded in the holdout ledger: a corrected run, not a fresh holdout.
+The original results are archived (`results/crsp/archive_v2_adjusted_prices/`) and reported next to the corrected
+ones.
+
 ## What would change the conclusion
 
 A positive, Holm-significant H1 or H3 would support Kalman hedges for this universe and cost level; a null result

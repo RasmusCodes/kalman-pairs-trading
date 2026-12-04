@@ -1,0 +1,76 @@
+{
+ "config": {
+  "execution": "next_open",
+  "family": "engle_granger",
+  "prereg_sha256": "41082c2c6dc670237d2c26b0a8ca4e9366aaaa9bab44e56d454ccd742aea8134",
+  "rule": "fixed",
+  "spec": "EG",
+  "split": "test"
+ },
+ "created_at": "2026-12-04T06:03:50Z",
+ "data": {
+  "dataset": "crsp_study",
+  "dataset_digest": "90647a6680e9e0d96d33e3a9459d5f9baa883ca4d917e2588961c89976f29d1f",
+  "licence": "CRSP/WRDS licence: raw data not redistributed; only derived, aggregated results are exported",
+  "licensed": true,
+  "period": [
+   "2013-01-01",
+   "2024-12-31"
+  ],
+  "source": "CRSP daily stock file via WRDS (dsf, dsenames, dsedelist, dsp500list)",
+  "universe": "point-in-time S&P 500 members, FF48 industries 21, 22, 24, 34, 35, 36, 37, 40"
+ },
+ "evidence": "out-of-sample test (pre-registered; corrected second look, Amendment 2)",
+ "experiment_id": "kpt-a4ed2956eeb3",
+ "files": {
+  "daily_csv": "kpt-a4ed2956eeb3_daily.csv",
+  "daily_csv_sha256": "1f1089b11141c5400b03f07b335594199805a8cb229b4758743592e047b7a6aa",
+  "qros_manifest": "kpt-a4ed2956eeb3_qros-run.json"
+ },
+ "kind": "backtest",
+ "metrics": {
+  "ann_return": -0.002283750692273437,
+  "ann_vol": 0.008226043847196633,
+  "avg_gross_leverage": 0.08076255549953795,
+  "avg_open_pairs": 0.7984084880636605,
+  "avg_trade_ret_on_gross": -0.00275200931568792,
+  "borrow_bps_yr": 1.0004366088281886,
+  "calmar": -0.07299356223207204,
+  "cost_commission_bps_yr": 0.9882374973774362,
+  "cost_impact_bps_yr": 5.701616737709393,
+  "cost_slippage_bps_yr": 1.6908054467917906,
+  "cost_spread_bps_yr": 1.6162048388759966,
+  "cost_total_bps_yr": 9.996864520754617,
+  "days": 3016,
+  "end": "2024-12-31",
+  "max_drawdown": -0.031287015216665215,
+  "median_holding_days": 19.5,
+  "n_trades": 100,
+  "sharpe": -0.27762442489918415,
+  "sharpe_se": 0.2860191343081661,
+  "sortino": -0.3678471517276341,
+  "start": "2013-01-08",
+  "time_in_market": 0.5308355437665783,
+  "total_return": -0.02735646570603456,
+  "trades_per_year": 8.355437665782492,
+  "turnover_yr": 1.6908054467917908,
+  "win_rate": 0.38
+ },
+ "model_versions": {
+  "backtest": "1.0",
+  "breaks": "1.0",
+  "dynreg": "1.0",
+  "engle_granger": "1.0",
+  "export_schema": "1.0",
+  "kalman_filter": "1.0",
+  "ou": "1.0",
+  "pci": "1.0",
+  "rolling_ols": "1.0",
+  "signals": "1.1",
+  "static_ols": "1.0"
+ },
+ "name": "CRSP test engle_granger: EG (fixed rule)",
+ "package_version": "1.0.0",
+ "project": "kalman-pairs-trading",
+ "schema": "kpt.experiment/1"
+}

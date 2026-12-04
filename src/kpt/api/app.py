@@ -75,6 +75,11 @@ def pairs():
     out = []
     for fn in sorted(CASES.glob("*.json")) if CASES.exists() else []:
         r = json.loads(fn.read_text(encoding="utf-8"))
+        if r.get("kind") == "basket":           # one target against several peers: analysed, not traded
+            out.append({"id": r["id"], "kind": "basket", "group": r["group"], "y": r["y"], "x": r["peers"],
+                        "start": r["start"], "end": r["end"], "eg_pvalue_median": r["eg"]["median_p_basket"],
+                        "net_sharpe": {}})
+            continue
         wf = r.get("walk_forward", {}).get("families", {})
         out.append({"id": r["id"], "group": r["group"], "y": r["y"], "x": r["x"], "start": r["start"],
                     "end": r["end"], "eg_pvalue_last2y": r["eg_last2y"]["pvalue"],

@@ -43,7 +43,7 @@ def main():
     for fam, c in frozen["families"].items():
         daily = pd.read_parquet(CRSP / "daily" / f"test__{c['spec']}__{c['rule']}.parquet")
         write_experiment(OUT, name=f"CRSP test {fam}: {c['spec']} ({c['rule']} rule)", kind="backtest",
-                         evidence="out-of-sample test (pre-registered, single look)",
+                         evidence="out-of-sample test (pre-registered; corrected second look, Amendment 2)",
                          config={"family": fam, "spec": c["spec"], "rule": c["rule"], "split": "test",
                                  "execution": "next_open", "prereg_sha256": frozen["prereg_sha256"]},
                          metrics={k: v for k, v in test["summary"][fam].items() if not isinstance(v, dict)},
@@ -51,11 +51,31 @@ def main():
                          period=("2013-01-01", "2024-12-31"))
     # ---- hypothesis tests as one diagnostic experiment
     write_experiment(OUT, name="CRSP pre-registered hypotheses H1-H3", kind="diagnostic",
-                     evidence="out-of-sample test (pre-registered, single look)",
+                     evidence="out-of-sample test (pre-registered; corrected second look, Amendment 2)",
                      config={"prereg_sha256": frozen["prereg_sha256"], "test": "stationary bootstrap, Holm"},
                      metrics={f"{t['hypothesis']}_diff": t["diff"] for t in test["tests"]} |
                      {f"{t['hypothesis']}_p_holm": t["p_holm"] for t in test["tests"]},
                      data={**data, "period": ["2013-01-01", "2024-12-31"]}, extra={"tests": test["tests"]}, qros=False)
+    # ---- first look (adjusted-price bug) vs corrected second look
+    old = json.loads((CRSP / "archive_v2_adjusted_prices" / "test_results.json").read_text())
+    rows = []
+    for fam, c in frozen["families"].items():
+        oc = old["frozen"]["families"][fam]
+        rows.append({"family": fam, "first_look_config": f"{oc['spec']}|{oc['rule']}", "first_look_sharpe": old["summary"][fam]["sharpe"],
+                     "first_look_costs_bps_yr": old["summary"][fam]["cost_total_bps_yr"],
+                     "corrected_config": f"{c['spec']}|{c['rule']}", "corrected_sharpe": test["summary"][fam]["sharpe"],
+                     "corrected_costs_bps_yr": test["summary"][fam]["cost_total_bps_yr"]})
+    pd.DataFrame(rows).to_csv(TAB / "crsp_test_first_vs_corrected_families.csv", index=False)
+    hyp = [{"hypothesis": tn["hypothesis"], "first_look": f"{to['spec_a']} vs {to['spec_b']}", "first_look_diff": to["diff"],
+            "first_look_p_holm": to["p_holm"], "corrected": f"{tn['spec_a']} vs {tn['spec_b']}", "corrected_diff": tn["diff"],
+            "corrected_ci_low": tn["ci95"][0], "corrected_ci_high": tn["ci95"][1], "corrected_p_holm": tn["p_holm"],
+            "corrected_supported": tn["supported"]} for to, tn in zip(old["tests"], test["tests"])]
+    pd.DataFrame(hyp).to_csv(TAB / "crsp_test_first_vs_corrected_hypotheses.csv", index=False)
+    write_experiment(OUT, name="CRSP first look (superseded: adjusted prices used as raw prices)", kind="diagnostic",
+                     evidence="out-of-sample test, first look - superseded by the corrected run (Amendment 2)",
+                     config={"prereg_sha256": old["prereg_sha256"], "frozen": {f: f"{c['spec']}|{c['rule']}" for f, c in old["frozen"]["families"].items()}},
+                     metrics={f"{t['hypothesis']}_diff": t["diff"] for t in old["tests"]} | {f"{t['hypothesis']}_p_holm": t["p_holm"] for t in old["tests"]},
+                     data={**data, "period": ["2013-01-01", "2024-12-31"]}, extra={"tests": old["tests"], "summary": {f: {k: v for k, v in s_.items() if not isinstance(v, dict)} for f, s_ in old["summary"].items()}}, qros=False)
     # ---- validation and exploratory tables
     val = pd.read_csv(CRSP / "validation_table.csv")
     keep = ["split", "spec", "rule", "sharpe", "sharpe_se", "ann_return", "ann_vol", "max_drawdown", "n_trades",
@@ -107,8 +127,12 @@ def main():
     ydata = {"dataset": "yahoo_daily", "source": "Yahoo Finance chart API (daily bars)",
              "licence": "personal research use; raw prices not redistributed", "dataset_digest": man.digest()}
     rows = []
+    basket = None
     for fn in sorted((ROOT / "results" / "cases").glob("*.json")):
         r = json.loads(fn.read_text())
+        if r.get("kind") == "basket":
+            basket = r
+            continue
         for fam, v in r["walk_forward"]["families"].items():
             rows.append({"pair": r["id"], "group": r["group"], "family": fam, "spec": v["spec"], "rule": v["rule"],
                          "start": r["start"], "end": r["end"], "net_sharpe": v["net"].get("sharpe"),
@@ -119,11 +143,26 @@ def main():
     write_experiment(OUT, name="Case studies: named pairs, frozen configurations, walk-forward", kind="case_study",
                      evidence="case study (hand-picked survivors; illustration, not evidence)",
                      config={"frozen": {f: f"{c['spec']}|{c['rule']}" for f, c in frozen["families"].items()},
-                             "form_len": 504, "trade_len": 126},
+                             "form_len": 504, "trade_len": 126,
+                             "commission_price": "rawclose: Yahoo close with later splits undone (kpt.data.yahoo)"},
                      metrics={"n_pairs": int(cs["pair"].nunique()),
                               "median_net_sharpe": {f: float(g["net_sharpe"].median()) for f, g in cs.groupby("family")}},
                      data={**ydata, "period": [str(cs["start"].min()), str(cs["end"].max())]}, qros=False,
                      extra={"table": json.loads(cs.to_json(orient="records"))})
+    if basket is not None:
+        hs = {h["hedge"]: h for h in basket["hedge_summary"]}
+        write_experiment(OUT, name="Case study: CAT against a basket of industrial peers (multivariate state space)",
+                         kind="case_study", evidence="case study (hand-picked; analysis as hedge and signal, not traded)",
+                         config={"target": basket["y"], "peers": basket["peers"], "form_len": 504, "trade_len": 126,
+                                 "kalman_delta": 1e-3, "rolling_window": 250},
+                         metrics={"windows": len(basket["hedge_windows"]),
+                                  "kalman_basket_var_ratio_vs_single": hs["basket_kalman"]["median_var_ratio_vs_single_static"],
+                                  "kalman_basket_share_better": hs["basket_kalman"]["share_better_than_single_static"],
+                                  "static_basket_var_ratio_vs_single": hs["basket_static"]["median_var_ratio_vs_single_static"],
+                                  "etf_var_ratio_vs_single": hs["etf_static"]["median_var_ratio_vs_single_static"],
+                                  "share_eg_basket_below_5pct": basket["eg"]["share_p_below_5pct_basket"]},
+                         data={**ydata, "period": [basket["start"], basket["end"]]}, qros=False,
+                         extra={"hedge_summary": basket["hedge_summary"], "common_trend": {k: v for k, v in basket["common_trend"].items() if k not in ("z", "dates")}})
     idx = write_index(OUT)
     print("exported", idx)
 

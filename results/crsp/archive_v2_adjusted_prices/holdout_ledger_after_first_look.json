@@ -1,0 +1,13 @@
+[
+ {
+  "run_at": "2026-11-29T08:29:38Z",
+  "prereg_sha256": "62554a91ac9900e4e07edd7c3c77c7946037f0c1f05e223fcc018b6715211584",
+  "configs": {
+   "static": "STATIC|vol",
+   "engle_granger": "EG|fixed",
+   "rolling": "ROLL250|fixed",
+   "kalman_hedge": "KF-d1e-06|fixed",
+   "kalman_spread": "KF-SPREAD|fixed"
+  }
+ }
+]

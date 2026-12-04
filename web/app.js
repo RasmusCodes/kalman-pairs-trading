@@ -1,6 +1,6 @@
 // Kalman Pairs Terminal - UI. Live numerics come from ./kpt.js; study and pair results from ./data/*.json
 // (derived analytics exported by scripts/export_web.py). Plotly (CDN) draws the charts; KaTeX renders the math tab.
-import * as K from "./kpt.js?v=20261129c";
+import * as K from "./kpt.js?v=20261203a";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -148,13 +148,16 @@ async function renderOverview(force) {
           <td class="num">${f2(r.sharpe_a)}</td><td class="num">${f2(r.sharpe_b)}</td>
           <td class="num">${f2(r.diff)} [${f2(r.ci95[0])}, ${f2(r.ci95[1])}]</td><td class="num">${f2(r.p_holm, 3)}</td>
           <td>${r.supported ? '<span class="badge good">supported</span>' : '<span class="badge bad">not supported</span>'}</td></tr>`).join("")}</tbody></table></div>
-        <p class="note">Configurations chosen on 2005-2012 validation, frozen, then run once on 2013-2024 (holdout ledger in the repository). Stationary bootstrap of the Sharpe difference, Holm correction across H1-H3.</p></div>
+        <p class="note">Configurations chosen on 2005-2012 validation, frozen, then run on 2013-2024 (holdout ledger in the repository). Stationary bootstrap of the Sharpe difference, Holm correction across H1-H3.</p>
+        ${o.amendment ? `<details><summary>Corrected run: what changed and the first look's numbers</summary><p class="note">${esc(o.amendment.text)}</p>
+          <table class="t"><thead><tr><th>First look</th><th class="num">A &minus; B</th><th class="num">Holm p</th></tr></thead><tbody>
+          ${o.amendment.first_look.map((r) => `<tr><td>${esc(r.hypothesis)}: ${esc(r.a)} vs ${esc(r.b)}</td><td class="num">${f2(r.diff)}</td><td class="num">${f2(r.p_holm, 3)}</td></tr>`).join("")}</tbody></table></details>` : ""}</div>
       <div class="panel"><h2>Test-period equity, net of costs</h2><div class="legend" id="lgOvEq"></div><div id="ovEq" class="chart"></div></div>
     </div>
     <div class="panel" style="margin-top:12px"><h2>The five research questions</h2>
       <div class="findings">${o.findings.map((f) => `<div class="finding"><b>${esc(f.q)}</b> <span class="badge ev">${esc(f.evidence)}</span><p>${esc(f.a)}</p></div>`).join("")}</div></div>
     <div class="panel" style="margin-top:12px"><h2>How to read the evidence</h2>
-      <p><span class="badge ev">out-of-sample test</span> pre-registered, frozen on validation, run once &middot;
+      <p><span class="badge ev">out-of-sample test</span> pre-registered, frozen on validation, scored on the held-out test split (twice: a first look and the corrected run) &middot;
       <span class="badge ev">exploratory</span> test-period analyses beyond the registered hypotheses &middot;
       <span class="badge ev">synthetic</span> generated data with a known truth &middot;
       <span class="badge ev">case study</span> hand-picked pairs: illustration only. No live trading results exist.</p></div>`;
@@ -270,7 +273,7 @@ async function pairsInit(force) {
       ${idx.pairs.map((p) => `<tr class="click${p.id === DATA.pair ? " sel" : ""}" data-id="${esc(p.id)}" tabindex="0">
         <td><b>${esc(p.id)}</b></td><td>${esc(p.group)}</td><td>${esc((p.start || "").slice(0, 4))}</td>
         <td class="num">${f2(p.eg_p, 3)}</td><td class="num">${f2(p.z_now)}</td><td class="num">${f2(p.half_life, 0)}</td>
-        <td>${p.tradable ? '<span class="badge good">tradable</span>' : '<span class="badge bad">not tradable</span>'}</td>
+        <td>${p.kind === "basket" ? '<span class="badge ev">analysis only</span>' : (p.tradable ? '<span class="badge good">tradable</span>' : '<span class="badge bad">not tradable</span>')}</td>
         ${FAM_ORDER.slice(0, 4).map((f) => `<td class="num">${f2(p.sharpe[f])}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     $("#pairTable").querySelectorAll("tr.click").forEach((tr) => {
       tr.addEventListener("click", () => showPair(tr.dataset.id));
@@ -287,6 +290,7 @@ async function showPair(id) {
   DATA.pair = meta.id;
   document.querySelectorAll("#pairTable tr.click").forEach((tr) => tr.classList.toggle("sel", tr.dataset.id === meta.id));
   const d = await getJSON(`data/pairs/${meta.file}`);
+  if (d.kind === "basket") return showBasket(d, meta);
   const g = d.kalman_grid;
   const view = $("#pairView");
   view.innerHTML = `
@@ -315,6 +319,57 @@ async function showPair(id) {
   ["pvDelta", "pvRm", "pvEntry"].forEach((k) => $(`#${k}`).addEventListener("input", redraw));
   pairCharts(d);
   pairStatic(d);
+  drawn.pairView = meta.id;
+  try { history.replaceState(null, "", `#pairs/${encodeURIComponent(meta.id)}`); } catch (e) { /* */ }
+  postHeight();
+}
+const plusSd = (a, sd, k) => a.map((v, i) => (v === null || sd[i] === null ? null : v + k * sd[i]));   // null-safe
+function showBasket(d, meta) {
+  const hs = Object.fromEntries(d.hedge_summary.map((h) => [h.hedge, h]));
+  const kb = hs.basket_kalman, ss = hs.single_static, ct = d.common_trend, peers = d.peers;
+  const PC = ["--s1", "--s2", "--s3", "--s4"];
+  const LAB = { unhedged: "No hedge", etf_static: "Sector ETF (XLI), static", single_static: "CAT vs DE, static OLS",
+    single_kalman: "CAT vs DE, Kalman", basket_static: "Basket, static OLS", basket_rolling: "Basket, 250-day rolling OLS",
+    basket_kalman: "Basket, Kalman" };
+  const nW = d.hedge_windows.length;
+  $("#pairView").innerHTML = `
+    <div class="panel"><h3>${esc(d.id)} <span class="note">${esc(d.group)} &middot; ${esc(d.start)} to ${esc(d.end)}</span></h3><p>${esc(d.note)}</p>
+      <div class="kpis">
+        <div class="kpi"><div class="k">Kalman basket hedge</div><div class="v">${f2(kb.median_var_ratio_vs_single_static)}&times;</div><div class="s">hedged variance vs CAT/DE static; better in ${pc(kb.share_better_than_single_static, 0)} of ${nW} windows</div></div>
+        <div class="kpi"><div class="k">Daily hedged volatility</div><div class="v">${f2(kb.median_daily_vol_bp, 0)} bp</div><div class="s">vs ${f2(ss.median_daily_vol_bp, 0)} bp hedged with DE, ${f2(hs.unhedged.median_daily_vol_bp, 0)} bp unhedged</div></div>
+        <div class="kpi"><div class="k">Engle-Granger p &lt; 5%</div><div class="v">${pc(d.eg.share_p_below_5pct_basket, 0)}</div><div class="s">of formation windows (basket); ${pc(d.eg.share_p_below_5pct_single, 0)} for CAT/DE</div></div>
+        <div class="kpi"><div class="k">CAT vs the common trend</div><div class="v">${f2(ct.assets[0].z_now)}</div><div class="s">deviation z; half-life ${f2(ct.assets[0].half_life, 0)} days</div></div>
+      </div></div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="panel"><h2>Kalman basket weights (weekly, &plusmn;2 s.d.)</h2><div class="legend" id="lgBw"></div><div id="bkW" class="chart"></div></div>
+      <div class="panel"><h2>Hedge quality over ${nW} walk-forward windows</h2><div id="bkHq" class="chart"></div>
+        <p class="note">Median variance of next-day hedged returns relative to the static CAT/DE hedge (below 1 = better). Formation 504 days, hedge applied over the next 126, weights known the day before.</p></div>
+      <div class="panel"><h2>Basket innovation z (last three years)</h2><div id="bkZ" class="chart short"></div><p class="note">Standardised one-step surprise of the Kalman basket regression; shown as a signal, not traded.</p></div>
+      <div class="panel"><h2>Deviations from the shared industrial trend (last year)</h2><div class="legend" id="lgCt"></div><div id="bkCt" class="chart short"></div></div>
+      <div class="panel" style="grid-column:1 / -1"><h2>Common-trend model, vector observations (fitted ${esc(ct.fit_window[0])} to ${esc(ct.fit_window[1])}, then filtered forward)</h2>
+        <div class="scroll"><table class="t"><thead><tr><th>Stock</th><th class="num">Loading on the trend</th><th class="num">AR(1) &phi;</th><th class="num">Half-life (days)</th><th class="num">Deviation s.d.</th><th class="num">z now</th></tr></thead><tbody>
+        ${ct.assets.map((a) => `<tr><td>${esc(a.ticker)}</td><td class="num">${f2(a.loading, 3)}</td><td class="num">${f2(a.phi, 4)}</td><td class="num">${f2(a.half_life, 0)}</td><td class="num">${pc(a.sd_deviation, 1)}</td><td class="num">${f2(a.z_now)}</td></tr>`).join("")}</tbody></table></div>
+        <p class="note">y<sub>i,t</sub> = &mu;<sub>i</sub> + &lambda;<sub>i</sub>&tau;<sub>t</sub> + m<sub>i,t</sub>: one random-walk trend shared by the five stocks (CAT's loading fixed at 1) and an AR(1) deviation per stock, estimated jointly by maximum likelihood from the filter's exact likelihood.</p></div>
+    </div>`;
+  const kw = d.kalman_weights, x = kw.dates, tr = [];
+  peers.forEach((p, i) => {
+    const c = cssv(PC[i]);
+    tr.push(...band(x, plusSd(kw.w[p], kw.w_sd[p], -2), plusSd(kw.w[p], kw.w_sd[p], 2), c, p));
+    tr.push(ln(x, kw.w[p], c, p));
+  });
+  draw("bkW", tr, { shapes: [hline(0, cssv("--axis"), "solid")] });
+  legend("lgBw", peers.map((p, i) => [p, PC[i]]));
+  const order = ["unhedged", "etf_static", "single_static", "single_kalman", "basket_static", "basket_rolling", "basket_kalman"];
+  draw("bkHq", [{ type: "bar", orientation: "h", y: order.map((k) => LAB[k]), x: order.map((k) => hs[k].median_var_ratio_vs_single_static),
+    marker: { color: order.map((k) => cssv(k.startsWith("basket") ? "--s1" : k.startsWith("single") ? "--s2" : k === "etf_static" ? "--s3" : "--muted")) },
+    hovertemplate: "%{y}: %{x:.3f}<extra></extra>" }], { hovermode: "closest", margin: { l: 170, r: 10, t: 6, b: 28 }, shapes: [vline(1, cssv("--axis"), "solid")] });
+  const sp = d.kalman_spread;
+  draw("bkZ", [ln(sp.dates, sp.z, cssv("--s1"), "z", { line: { width: 1, color: cssv("--s1") } })],
+    { shapes: [hline(2, cssv("--muted")), hline(-2, cssv("--muted"))], yaxis: { range: [-6, 6] } });
+  const CC = { CAT: "--ink", DE: "--s1", CMI: "--s2", PCAR: "--s3", URI: "--s4" };
+  draw("bkCt", Object.keys(ct.z).map((c) => ln(ct.dates, ct.z[c], cssv(CC[c] || "--muted"), c)),
+    { shapes: [hline(2, cssv("--muted")), hline(-2, cssv("--muted"))] });
+  legend("lgCt", Object.keys(ct.z).map((c) => [c, CC[c] || "--muted"]));
   drawn.pairView = meta.id;
   try { history.replaceState(null, "", `#pairs/${encodeURIComponent(meta.id)}`); } catch (e) { /* */ }
   postHeight();
@@ -407,7 +462,7 @@ async function renderStudy(force) {
         <td class="num">${v.n_trades}</td><td class="num">${pc(v.win_rate, 0)}</td><td class="num">${f2(v.median_holding_days, 0)}</td><td class="num">${f2(v.cost_total_bps_yr, 0)}</td>
         <td class="num">${f2(v.borrow_bps_yr, 1)}</td><td class="num">${f2(v.turnover_yr, 1)}</td></tr>`; }).join("")}</tbody></table></div></div>
     <div class="grid g2" style="margin-top:12px">
-      <div class="panel"><h2>Validation Sharpe by model and rule (2005-2012)</h2><div id="stVal" class="chart tall"></div><p class="note">The best cell of each family was frozen. Development (1995-2004) ranked the Kalman settings differently: selection on noisy Sharpe ratios.</p></div>
+      <div class="panel"><h2>Validation Sharpe by model and rule (2005-2012)</h2><div id="stVal" class="chart tall"></div><p class="note">The best cell of each family was frozen. ${esc(o.validation.note || "")}</p></div>
       <div class="panel"><h2>Process-noise sensitivity on the test split (exploratory)</h2><div class="legend" id="lgDelta"></div><div id="stDelta" class="chart tall"></div><p class="note">${esc(o.mle_note)}</p></div>
       <div class="panel"><h2>Cost sensitivity (test, exploratory)</h2><div class="legend" id="lgCost"></div><div id="stCost" class="chart"></div></div>
       <div class="panel"><h2>Hedge quality: one-step hedged-return variance vs ROLL250</h2><div id="stHq" class="chart"></div><p class="note">Bars: median variance ratio over 480 test pair-windows (below 1 = better hedge). Kalman hedges hedge better; they do not trade better.</p></div>

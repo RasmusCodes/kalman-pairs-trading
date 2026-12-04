@@ -9,13 +9,13 @@
    ]
   },
   {
-   "experiment_id": "kpt-0f925f141963",
-   "name": "CRSP test static: STATIC (vol rule)",
-   "evidence": "out-of-sample test (pre-registered, single look)",
+   "experiment_id": "kpt-1546f1d37b46",
+   "name": "CRSP test kalman_spread: KF-SPREAD (fixed rule)",
+   "evidence": "out-of-sample test (pre-registered; corrected second look, Amendment 2)",
    "files": [
-    "kpt-0f925f141963.json",
-    "kpt-0f925f141963_daily.csv",
-    "kpt-0f925f141963_qros-run.json"
+    "kpt-1546f1d37b46.json",
+    "kpt-1546f1d37b46_daily.csv",
+    "kpt-1546f1d37b46_qros-run.json"
    ]
   },
   {
@@ -27,66 +27,86 @@
    ]
   },
   {
-   "experiment_id": "kpt-2ce4d810e561",
+   "experiment_id": "kpt-55418c3d6d4c",
+   "name": "CRSP first look (superseded: adjusted prices used as raw prices)",
+   "evidence": "out-of-sample test, first look - superseded by the corrected run (Amendment 2)",
+   "files": [
+    "kpt-55418c3d6d4c.json"
+   ]
+  },
+  {
+   "experiment_id": "kpt-6712d6c88d29",
+   "name": "CRSP test static: STATIC (vol rule)",
+   "evidence": "out-of-sample test (pre-registered; corrected second look, Amendment 2)",
+   "files": [
+    "kpt-6712d6c88d29.json",
+    "kpt-6712d6c88d29_daily.csv",
+    "kpt-6712d6c88d29_qros-run.json"
+   ]
+  },
+  {
+   "experiment_id": "kpt-6eb5596d4412",
+   "name": "CRSP test rolling: ROLL250 (fixed rule)",
+   "evidence": "out-of-sample test (pre-registered; corrected second look, Amendment 2)",
+   "files": [
+    "kpt-6eb5596d4412.json",
+    "kpt-6eb5596d4412_daily.csv",
+    "kpt-6eb5596d4412_qros-run.json"
+   ]
+  },
+  {
+   "experiment_id": "kpt-960c50b209e1",
    "name": "Case studies: named pairs, frozen configurations, walk-forward",
    "evidence": "case study (hand-picked survivors; illustration, not evidence)",
    "files": [
-    "kpt-2ce4d810e561.json"
+    "kpt-960c50b209e1.json"
    ]
   },
   {
-   "experiment_id": "kpt-42527748762f",
-   "name": "CRSP test kalman_spread: KF-SPREAD (fixed rule)",
-   "evidence": "out-of-sample test (pre-registered, single look)",
-   "files": [
-    "kpt-42527748762f.json",
-    "kpt-42527748762f_daily.csv",
-    "kpt-42527748762f_qros-run.json"
-   ]
-  },
-  {
-   "experiment_id": "kpt-57899fe78686",
-   "name": "CRSP test engle_granger: EG (fixed rule)",
-   "evidence": "out-of-sample test (pre-registered, single look)",
-   "files": [
-    "kpt-57899fe78686.json",
-    "kpt-57899fe78686_daily.csv",
-    "kpt-57899fe78686_qros-run.json"
-   ]
-  },
-  {
-   "experiment_id": "kpt-75499fa2a53d",
-   "name": "CRSP test rolling: ROLL250 (fixed rule)",
-   "evidence": "out-of-sample test (pre-registered, single look)",
-   "files": [
-    "kpt-75499fa2a53d.json",
-    "kpt-75499fa2a53d_daily.csv",
-    "kpt-75499fa2a53d_qros-run.json"
-   ]
-  },
-  {
-   "experiment_id": "kpt-b56a882277b5",
+   "experiment_id": "kpt-9aedd70ce9d1",
    "name": "CRSP pre-registered hypotheses H1-H3",
-   "evidence": "out-of-sample test (pre-registered, single look)",
+   "evidence": "out-of-sample test (pre-registered; corrected second look, Amendment 2)",
    "files": [
-    "kpt-b56a882277b5.json"
+    "kpt-9aedd70ce9d1.json"
    ]
   },
   {
-   "experiment_id": "kpt-f0f5626c6e2a",
-   "name": "CRSP test kalman_hedge: KF-d1e-06 (fixed rule)",
-   "evidence": "out-of-sample test (pre-registered, single look)",
+   "experiment_id": "kpt-a237f2c82fa4",
+   "name": "CRSP test kalman_hedge: CHAN-d0.0001 (fixed rule)",
+   "evidence": "out-of-sample test (pre-registered; corrected second look, Amendment 2)",
    "files": [
-    "kpt-f0f5626c6e2a.json",
-    "kpt-f0f5626c6e2a_daily.csv",
-    "kpt-f0f5626c6e2a_qros-run.json"
+    "kpt-a237f2c82fa4.json",
+    "kpt-a237f2c82fa4_daily.csv",
+    "kpt-a237f2c82fa4_qros-run.json"
+   ]
+  },
+  {
+   "experiment_id": "kpt-a4ed2956eeb3",
+   "name": "CRSP test engle_granger: EG (fixed rule)",
+   "evidence": "out-of-sample test (pre-registered; corrected second look, Amendment 2)",
+   "files": [
+    "kpt-a4ed2956eeb3.json",
+    "kpt-a4ed2956eeb3_daily.csv",
+    "kpt-a4ed2956eeb3_qros-run.json"
+   ]
+  },
+  {
+   "experiment_id": "kpt-de631eeea2d3",
+   "name": "Case study: CAT against a basket of industrial peers (multivariate state space)",
+   "evidence": "case study (hand-picked; analysis as hedge and signal, not traded)",
+   "files": [
+    "kpt-de631eeea2d3.json"
    ]
   }
  ],
  "tables": [
+  "case_cat_basket_common_trend.csv",
+  "case_cat_basket_hedges.csv",
   "case_studies_walk_forward.csv",
   "crsp_dev_validation.csv",
   "crsp_test_exploratory.csv",
+  "crsp_test_first_vs_corrected_families.csv",
+  "crsp_test_first_vs_corrected_hypotheses.csv",
   "crsp_test_hedge_quality.csv",
   "crsp_test_mle_process_noise.json",
   "crsp_test_pairs_summary.csv",

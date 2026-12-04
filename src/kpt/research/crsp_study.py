@@ -2,7 +2,8 @@
 
     signals   select pairs and compute every model's signals for every period (parallel, cached per period)
     validate  backtest dev + validation splits for every configuration; freeze the best per family
-    test      run the frozen configurations on the test split ONCE; primary tests H1-H3 with Holm; ledger entry
+    test      run the frozen configurations on the test split; primary tests H1-H3 with Holm; every look is
+              logged in the holdout ledger and another look needs confirm=True (used once, Amendment 2)
     explore   secondary analyses S1-S7 (labelled exploratory)
 """
 from __future__ import annotations

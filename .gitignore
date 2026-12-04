@@ -16,3 +16,8 @@ __pycache__/
 /logs/
 /scratch/
 *.egg-info/
+/results/crsp/archive_v2_adjusted_prices/signals/
+/results/crsp/archive_v2_adjusted_prices/daily/
+/results/crsp/archive_v2_adjusted_prices/test_trades__*.csv
+/results/crsp/archive_v2_adjusted_prices/test_pair_diagnostics.csv
+/results/crsp/archive_v2_adjusted_prices/test_pairs.csv

@@ -9,7 +9,7 @@
 | `experiment_id` | string | `kpt-` + first 12 hex of SHA-256 over the canonical JSON of name, kind, config and model versions |
 | `name` | string | human-readable name |
 | `kind` | string | `backtest`, `synthetic`, `case_study` or `diagnostic` |
-| `evidence` | string | `out-of-sample test (pre-registered, single look)`, `synthetic (known truth)`, `case study (...)`, ... |
+| `evidence` | string | `out-of-sample test (pre-registered; corrected second look, Amendment 2)`, `synthetic (known truth)`, `case study (...)`, ... |
 | `created_at` | string | UTC ISO-8601 |
 | `package_version`, `model_versions` | string, object | code versions that produced the result (`kpt/version.py`) |
 | `data` | object | `dataset`, `source`, `licence`, `licensed`, `dataset_digest` (SHA-256 of the input), `period` |
@@ -40,6 +40,12 @@ returns file (`date,net`, SHA-256) and metrics. `qros ingest exports/kpt-<id>_qr
 `{"schema": "kpt.experiment-index/1", "project", "generated_at", "experiments": [{experiment_id, name, kind,
 evidence, created_at, file, sharpe, n_trades}]}`.
 
+`exports/archive_first_look/` keeps the envelopes, daily CSVs and manifests superseded by Amendment 2 (the first test
+evaluation with adjusted prices, and the case-study run with the first look's frozen configuration) under their
+original experiment ids; they are not in the catalogue. The
+diagnostic experiment "CRSP first look (superseded ...)" in the catalogue carries their hypothesis results and
+summaries.
+
 ## Tables (`exports/tables/*.csv`)
 
 | File | Rows |
@@ -52,10 +58,16 @@ evidence, created_at, file, sharpe, n_trades}]}`.
 | `synthetic_tracking_trading.csv` | process x model: tracking RMSE, hedged variance, gross/net Sharpe, trades |
 | `synthetic_break_detection.csv` | scenario x monitor: false alarms, detection within 126 days, median delay |
 | `synthetic_post_break.csv` | scenario x model: trades before/after the break, P&L after |
+| `crsp_test_first_vs_corrected_hypotheses.csv` | H1-H3: models, difference and Holm p in the first look and in the corrected run (+ CI, supported) |
+| `crsp_test_first_vs_corrected_families.csv` | family: frozen configuration, test Sharpe and costs in the first look and in the corrected run |
 | `case_studies_walk_forward.csv` | named pair x family: net and gross Sharpe, return, trades, drawdown |
+| `case_cat_basket_hedges.csv` | hedge (unhedged, ETF, single static/Kalman, basket static/rolling/Kalman): median next-day hedged variance relative to CAT/DE static, share of windows better, t of the log ratio, median daily volatility |
+| `case_cat_basket_common_trend.csv` | ticker: loading on the shared trend, AR(1) coefficient, half-life, deviation s.d., latest deviation z |
 
 ## Web payloads (`web/data/`)
 
-`overview.json` (study results and findings), `pairs/index.json`, `pairs/<Y>_<X>.json` (case payloads; long numeric
+`overview.json` (study results, findings, and `amendment`: the correction note with the first look's hypotheses),
+`pairs/index.json` (the basket row has `kind: "basket"`), `pairs/<Y>_<X>.json` (case payloads; `CAT_BASKET.json`
+holds the basket analysis; long numeric
 series are stored as `{"enc": "i16b64", "scale", "offset", "log", "data"}`: little-endian int16 in base64,
 value = offset + q/scale, or 10^(q/scale) when `log`, q = -32768 = missing), `downloads/` (copies of `exports/`).

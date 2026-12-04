@@ -6,6 +6,11 @@ analytics (hedge ratios, z-scores, backtest results) are published. Requests are
 Adjustments: ``adjclose`` is split- and dividend-adjusted. The adjusted open is open * adjclose / close (the same-day
 ratio removes the split/dividend factor without mixing days). Yahoo leaves the newest session's adjclose empty after
 the close; it is filled with the close (no corporate action assumed on that day; flagged in the frame).
+
+Yahoo's ``close`` (and ``volume``) are split-adjusted too, so ``close`` is NOT the price that traded before a later
+split. ``rawclose`` undoes the split events listed in the same file: raw_t = close_t * prod(numerator / denominator)
+over the splits dated after t. Per-share costs need ``rawclose``; dollar volume is close * volume (both adjusted, so
+the factors cancel).
 """
 from __future__ import annotations
 
@@ -76,8 +81,28 @@ def parse(path) -> pd.DataFrame:
     df["adjclose_filled"] = df["adjclose"].isna()
     df["adjclose"] = df["adjclose"].fillna(df["close"])
     df["adjopen"] = df["open"] * df["adjclose"] / df["close"]
+    df["rawclose"] = df["close"] * split_factor(df["date"], split_events(res))
     df["ticker"] = res["meta"].get("symbol", pathlib.Path(path).stem)
     return df
+
+
+def split_events(res: dict) -> list[tuple[pd.Timestamp, float]]:
+    """(ex-date, numerator/denominator) for each split in a chart result; dates on the exchange's calendar."""
+    off = int(res["meta"].get("gmtoffset", 0))
+    out = []
+    for s in (res.get("events") or {}).get("splits", {}).values():
+        d = pd.to_datetime(int(s["date"]) + off, unit="s").normalize()
+        out.append((d, float(s["numerator"]) / float(s["denominator"])))
+    return sorted(out)
+
+
+def split_factor(dates, events) -> np.ndarray:
+    """Multiplier from split-adjusted to traded prices: the product of the ratios of the splits after each date."""
+    d = pd.DatetimeIndex(dates).to_numpy()
+    f = np.ones(len(d))
+    for ex, ratio in events:
+        f[d < np.datetime64(ex)] *= ratio
+    return f
 
 
 def load_panel(raw_dir, tickers=None) -> pd.DataFrame:
