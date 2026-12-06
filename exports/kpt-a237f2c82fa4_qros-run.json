@@ -6,13 +6,13 @@
     "family": "kalman_hedge",
     "tags": [
       "backtest",
-      "out-of-sample test (pre-registered; corrected second look, Amendment 2)"
+      "out-of-sample test (pre-registered; corrected run, third look: Amendments 2 and 3)"
     ],
     "notes": "kpt experiment kpt-a237f2c82fa4"
   },
   "code": {
     "language": "python",
-    "commit": "1d18dda5c04b2c507eda1fe5be0d87e1edb70e54",
+    "commit": "cc904b64d0918733d224942d617ffc64e164f916",
     "dirty": true
   },
   "params": {
@@ -27,7 +27,7 @@
     {
       "role": "prices",
       "dataset": "crsp_study",
-      "sha256": "90647a6680e9e0d96d33e3a9459d5f9baa883ca4d917e2588961c89976f29d1f",
+      "sha256": "1d50b8e53cb1056da30c1c800df7e5c027cfa823878bc5cdc1e7f8c592a6a7fa",
       "source": "CRSP daily stock file via WRDS (dsf, dsenames, dsedelist, dsp500list)",
       "license": "CRSP/WRDS licence: raw data not redistributed; only derived, aggregated results are exported",
       "licensed": true
@@ -36,34 +36,34 @@
   "results": {
     "returns": {
       "path": "kpt-a237f2c82fa4_returns.csv",
-      "sha256": "4b623f4fb9283416b2e4d924906d328c36aa7ae9952ef54b4410401fcb23d340",
+      "sha256": "e9121d98719e08f9a83a25d1c1ce8f2b2133d8a3dc07bd528aa4f89da8a0c660",
       "date_column": "date"
     },
     "metrics": {
       "days": 3016.0,
-      "ann_return": 0.0013660554916164187,
-      "ann_vol": 0.015289109376176018,
-      "sharpe": 0.08934827124365076,
-      "sharpe_se": 0.2898810116241939,
-      "total_return": 0.015062332504156783,
-      "max_drawdown": -0.035385134011279074,
-      "avg_gross_leverage": 0.13807114359434242,
+      "ann_return": 0.0013669171184119728,
+      "ann_vol": 0.015289091968847644,
+      "sharpe": 0.08940472862594724,
+      "sharpe_se": 0.2898815754963892,
+      "total_return": 0.01507280322936455,
+      "max_drawdown": -0.03538514263535475,
+      "avg_gross_leverage": 0.1380711379990442,
       "time_in_market": 0.7125331564986738,
       "avg_open_pairs": 1.3693633952254642,
-      "sortino": 0.1249089364751786,
-      "calmar": 0.03860535023495986,
+      "sortino": 0.12498798963165295,
+      "calmar": 0.038629690785709304,
       "n_trades": 167.0,
       "trades_per_year": 13.953580901856764,
-      "win_rate": 0.5988023952095808,
-      "avg_trade_ret_on_gross": 0.0009451455593025658,
+      "win_rate": 0.6047904191616766,
+      "avg_trade_ret_on_gross": 0.0009457632765842916,
       "median_holding_days": 18.0,
-      "cost_spread_bps_yr": 3.2006665029351,
-      "cost_slippage_bps_yr": 2.7976039276923124,
-      "cost_impact_bps_yr": 12.304371215691539,
-      "cost_commission_bps_yr": 2.147036952332898,
-      "borrow_bps_yr": 1.6482196144936974,
-      "cost_total_bps_yr": 20.44967859865185,
-      "turnover_yr": 2.797603927692313
+      "cost_spread_bps_yr": 3.200668011741142,
+      "cost_slippage_bps_yr": 2.797605088783991,
+      "cost_impact_bps_yr": 12.29567630133766,
+      "cost_commission_bps_yr": 2.1470378737493205,
+      "borrow_bps_yr": 1.6482202543454614,
+      "cost_total_bps_yr": 20.440987275612112,
+      "turnover_yr": 2.797605088783991
     }
   },
   "periods": {
@@ -73,6 +73,6 @@
     ]
   },
   "periods_per_year": 252.0,
-  "started_at": "2026-12-04T06:03:50Z",
-  "finished_at": "2026-12-04T06:03:50Z"
+  "started_at": "2026-12-06T14:51:23Z",
+  "finished_at": "2026-12-06T14:51:23Z"
 }

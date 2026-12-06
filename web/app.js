@@ -157,7 +157,7 @@ async function renderOverview(force) {
     <div class="panel" style="margin-top:12px"><h2>The five research questions</h2>
       <div class="findings">${o.findings.map((f) => `<div class="finding"><b>${esc(f.q)}</b> <span class="badge ev">${esc(f.evidence)}</span><p>${esc(f.a)}</p></div>`).join("")}</div></div>
     <div class="panel" style="margin-top:12px"><h2>How to read the evidence</h2>
-      <p><span class="badge ev">out-of-sample test</span> pre-registered, frozen on validation, scored on the held-out test split (twice: a first look and the corrected run) &middot;
+      <p><span class="badge ev">out-of-sample test</span> pre-registered, frozen on validation, scored on the held-out test split (three times: a first look, the corrected run, and a re-run with corrected dollar volume) &middot;
       <span class="badge ev">exploratory</span> test-period analyses beyond the registered hypotheses &middot;
       <span class="badge ev">synthetic</span> generated data with a known truth &middot;
       <span class="badge ev">case study</span> hand-picked pairs: illustration only. No live trading results exist.</p></div>`;

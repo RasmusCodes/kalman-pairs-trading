@@ -3,7 +3,7 @@
     python scripts/run_crsp_study.py build      # CRSP panels (KPT_CRSP_DIR) -> data/processed/crsp_study.npz
     python scripts/run_crsp_study.py signals    # pair selection + all model signals, cached per period
     python scripts/run_crsp_study.py validate   # dev + validation backtests -> configs/frozen_test_config.json
-    python scripts/run_crsp_study.py test       # the one look at the test split (refuses a second look)
+    python scripts/run_crsp_study.py test       # the look at the test split (logged; another look needs --confirm)
     python scripts/run_crsp_study.py explore    # secondary analyses S1-S7
 """
 import argparse

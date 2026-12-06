@@ -1,14 +1,14 @@
 {
  "schema": "kpt.experiment-index/1",
  "project": "kalman-pairs-trading",
- "generated_at": "2026-12-04T06:03:51Z",
+ "generated_at": "2026-12-06T14:51:25Z",
  "experiments": [
   {
    "experiment_id": "kpt-0ef957921dce",
    "name": "Synthetic SYN2: break detection at matched false-alarm rate",
    "kind": "synthetic",
    "evidence": "synthetic (known truth)",
-   "created_at": "2026-12-04T06:03:50Z",
+   "created_at": "2026-12-06T14:51:24Z",
    "file": "kpt-0ef957921dce.json",
    "sharpe": null,
    "n_trades": null
@@ -17,10 +17,10 @@
    "experiment_id": "kpt-1546f1d37b46",
    "name": "CRSP test kalman_spread: KF-SPREAD (fixed rule)",
    "kind": "backtest",
-   "evidence": "out-of-sample test (pre-registered; corrected second look, Amendment 2)",
-   "created_at": "2026-12-04T06:03:50Z",
+   "evidence": "out-of-sample test (pre-registered; corrected run, third look: Amendments 2 and 3)",
+   "created_at": "2026-12-06T14:51:23Z",
    "file": "kpt-1546f1d37b46.json",
-   "sharpe": 0.01015799027049254,
+   "sharpe": 0.010324964095425257,
    "n_trades": 101
   },
   {
@@ -28,7 +28,7 @@
    "name": "Synthetic SYN1/SYN3: tracking and trading by data-generating process",
    "kind": "synthetic",
    "evidence": "synthetic (known truth)",
-   "created_at": "2026-12-04T06:03:50Z",
+   "created_at": "2026-12-06T14:51:24Z",
    "file": "kpt-1819fc3d24d4.json",
    "sharpe": null,
    "n_trades": null
@@ -38,7 +38,7 @@
    "name": "CRSP first look (superseded: adjusted prices used as raw prices)",
    "kind": "diagnostic",
    "evidence": "out-of-sample test, first look - superseded by the corrected run (Amendment 2)",
-   "created_at": "2026-12-04T06:03:50Z",
+   "created_at": "2026-12-06T14:51:24Z",
    "file": "kpt-55418c3d6d4c.json",
    "sharpe": null,
    "n_trades": null
@@ -47,20 +47,20 @@
    "experiment_id": "kpt-6712d6c88d29",
    "name": "CRSP test static: STATIC (vol rule)",
    "kind": "backtest",
-   "evidence": "out-of-sample test (pre-registered; corrected second look, Amendment 2)",
-   "created_at": "2026-12-04T06:03:49Z",
+   "evidence": "out-of-sample test (pre-registered; corrected run, third look: Amendments 2 and 3)",
+   "created_at": "2026-12-06T14:51:22Z",
    "file": "kpt-6712d6c88d29.json",
-   "sharpe": -0.2461341285993708,
+   "sharpe": -0.245717803272162,
    "n_trades": 582
   },
   {
    "experiment_id": "kpt-6eb5596d4412",
    "name": "CRSP test rolling: ROLL250 (fixed rule)",
    "kind": "backtest",
-   "evidence": "out-of-sample test (pre-registered; corrected second look, Amendment 2)",
-   "created_at": "2026-12-04T06:03:50Z",
+   "evidence": "out-of-sample test (pre-registered; corrected run, third look: Amendments 2 and 3)",
+   "created_at": "2026-12-06T14:51:23Z",
    "file": "kpt-6eb5596d4412.json",
-   "sharpe": 0.08721306283227181,
+   "sharpe": 0.08773764372091411,
    "n_trades": 635
   },
   {
@@ -68,7 +68,7 @@
    "name": "Case studies: named pairs, frozen configurations, walk-forward",
    "kind": "case_study",
    "evidence": "case study (hand-picked survivors; illustration, not evidence)",
-   "created_at": "2026-12-04T06:03:51Z",
+   "created_at": "2026-12-06T14:51:24Z",
    "file": "kpt-960c50b209e1.json",
    "sharpe": null,
    "n_trades": null
@@ -77,8 +77,8 @@
    "experiment_id": "kpt-9aedd70ce9d1",
    "name": "CRSP pre-registered hypotheses H1-H3",
    "kind": "diagnostic",
-   "evidence": "out-of-sample test (pre-registered; corrected second look, Amendment 2)",
-   "created_at": "2026-12-04T06:03:50Z",
+   "evidence": "out-of-sample test (pre-registered; corrected run, third look: Amendments 2 and 3)",
+   "created_at": "2026-12-06T14:51:24Z",
    "file": "kpt-9aedd70ce9d1.json",
    "sharpe": null,
    "n_trades": null
@@ -87,28 +87,38 @@
    "experiment_id": "kpt-a237f2c82fa4",
    "name": "CRSP test kalman_hedge: CHAN-d0.0001 (fixed rule)",
    "kind": "backtest",
-   "evidence": "out-of-sample test (pre-registered; corrected second look, Amendment 2)",
-   "created_at": "2026-12-04T06:03:50Z",
+   "evidence": "out-of-sample test (pre-registered; corrected run, third look: Amendments 2 and 3)",
+   "created_at": "2026-12-06T14:51:23Z",
    "file": "kpt-a237f2c82fa4.json",
-   "sharpe": 0.08934827124365076,
+   "sharpe": 0.08940472862594724,
    "n_trades": 167
   },
   {
    "experiment_id": "kpt-a4ed2956eeb3",
    "name": "CRSP test engle_granger: EG (fixed rule)",
    "kind": "backtest",
-   "evidence": "out-of-sample test (pre-registered; corrected second look, Amendment 2)",
-   "created_at": "2026-12-04T06:03:50Z",
+   "evidence": "out-of-sample test (pre-registered; corrected run, third look: Amendments 2 and 3)",
+   "created_at": "2026-12-06T14:51:22Z",
    "file": "kpt-a4ed2956eeb3.json",
-   "sharpe": -0.27762442489918415,
+   "sharpe": -0.27752750082519856,
    "n_trades": 100
+  },
+  {
+   "experiment_id": "kpt-a8315c5c63ce",
+   "name": "CRSP second look (superseded: dollar volume from adjusted close x adjusted volume)",
+   "kind": "diagnostic",
+   "evidence": "out-of-sample test, second look - superseded by the dollar-volume correction (Amendment 3)",
+   "created_at": "2026-12-06T14:51:24Z",
+   "file": "kpt-a8315c5c63ce.json",
+   "sharpe": null,
+   "n_trades": null
   },
   {
    "experiment_id": "kpt-de631eeea2d3",
    "name": "Case study: CAT against a basket of industrial peers (multivariate state space)",
    "kind": "case_study",
    "evidence": "case study (hand-picked; analysis as hedge and signal, not traded)",
-   "created_at": "2026-12-04T06:03:51Z",
+   "created_at": "2026-12-06T14:51:24Z",
    "file": "kpt-de631eeea2d3.json",
    "sharpe": null,
    "n_trades": null

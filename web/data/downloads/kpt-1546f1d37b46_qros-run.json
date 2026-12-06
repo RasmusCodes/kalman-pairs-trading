@@ -6,13 +6,13 @@
     "family": "kalman_spread",
     "tags": [
       "backtest",
-      "out-of-sample test (pre-registered; corrected second look, Amendment 2)"
+      "out-of-sample test (pre-registered; corrected run, third look: Amendments 2 and 3)"
     ],
     "notes": "kpt experiment kpt-1546f1d37b46"
   },
   "code": {
     "language": "python",
-    "commit": "1d18dda5c04b2c507eda1fe5be0d87e1edb70e54",
+    "commit": "cc904b64d0918733d224942d617ffc64e164f916",
     "dirty": true
   },
   "params": {
@@ -27,7 +27,7 @@
     {
       "role": "prices",
       "dataset": "crsp_study",
-      "sha256": "90647a6680e9e0d96d33e3a9459d5f9baa883ca4d917e2588961c89976f29d1f",
+      "sha256": "1d50b8e53cb1056da30c1c800df7e5c027cfa823878bc5cdc1e7f8c592a6a7fa",
       "source": "CRSP daily stock file via WRDS (dsf, dsenames, dsedelist, dsp500list)",
       "license": "CRSP/WRDS licence: raw data not redistributed; only derived, aggregated results are exported",
       "licensed": true
@@ -36,34 +36,34 @@
   "results": {
     "returns": {
       "path": "kpt-1546f1d37b46_returns.csv",
-      "sha256": "67ffc15822c672e437ad1426a11c8aa0eb1febe3b3d01a06ed2c031f12316261",
+      "sha256": "72517f4742cd3bdb0c5c2b96ec6b25075b4cdf8685adebb0694fc1e48c31732c",
       "date_column": "date"
     },
     "metrics": {
       "days": 3016.0,
-      "ann_return": 0.00013612804518411552,
-      "ann_vol": 0.013401080485334524,
-      "sharpe": 0.01015799027049254,
-      "sharpe_se": 0.28903010843936483,
-      "total_return": 0.0005552155246193458,
-      "max_drawdown": -0.05585241278950248,
-      "avg_gross_leverage": 0.10179847293865543,
+      "ann_return": 0.00013836628133405212,
+      "ann_vol": 0.013401139224819088,
+      "sharpe": 0.010324964095425257,
+      "sharpe_se": 0.2890296630840201,
+      "total_return": 0.0005820091046253584,
+      "max_drawdown": -0.055828494873538026,
+      "avg_gross_leverage": 0.10179846148215718,
       "time_in_market": 0.5268567639257294,
       "avg_open_pairs": 0.9920424403183024,
-      "sortino": 0.014565659715336661,
-      "calmar": 0.0024372813704066324,
+      "sortino": 0.01480515240411634,
+      "calmar": 0.002478416830822282,
       "n_trades": 101.0,
       "trades_per_year": 8.438992042440319,
       "win_rate": 0.4752475247524752,
-      "avg_trade_ret_on_gross": 0.0001737394925963713,
+      "avg_trade_ret_on_gross": 0.00017638062874120866,
       "median_holding_days": 25.0,
-      "cost_spread_bps_yr": 1.9606513941325099,
-      "cost_slippage_bps_yr": 1.7159378761806758,
-      "cost_impact_bps_yr": 7.318592674557404,
-      "cost_commission_bps_yr": 1.245661412292472,
-      "borrow_bps_yr": 1.2972321005320708,
-      "cost_total_bps_yr": 12.240843357163063,
-      "turnover_yr": 1.7159378761806758
+      "cost_spread_bps_yr": 1.960654278147911,
+      "cost_slippage_bps_yr": 1.715940144971859,
+      "cost_impact_bps_yr": 7.295830567784424,
+      "cost_commission_bps_yr": 1.2456630223185972,
+      "borrow_bps_yr": 1.2972335639748773,
+      "cost_total_bps_yr": 12.218088013222792,
+      "turnover_yr": 1.715940144971859
     }
   },
   "periods": {
@@ -73,6 +73,6 @@
     ]
   },
   "periods_per_year": 252.0,
-  "started_at": "2026-12-04T06:03:50Z",
-  "finished_at": "2026-12-04T06:03:50Z"
+  "started_at": "2026-12-06T14:51:24Z",
+  "finished_at": "2026-12-06T14:51:24Z"
 }

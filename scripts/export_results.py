@@ -25,6 +25,13 @@ OUT = ROOT / "exports"
 TAB = OUT / "tables"
 TAB.mkdir(parents=True, exist_ok=True)
 CRSP = ROOT / "results" / "crsp"
+# the test split's third look (holdout ledger): Amendment 2 (raw prices, daily delisting returns) and Amendment 3
+# (traded dollar volume, reports/REPORT.md section 11); the first and second looks are exported as superseded diagnostics
+TEST_EVIDENCE = "out-of-sample test (pre-registered; corrected run, third look: Amendments 2 and 3)"
+# SHA-256 of the study panels the superseded looks used, as recorded in their exports (exports/archive_first_look/ and
+# the 3 December 2026 exports): adjusted prices (first look), ADV from adjusted close x adjusted volume (second look)
+FIRST_LOOK_DIGEST = "3d439f066b7b3925507f7ea6395d1e7e30840d4a8c61b5d48db2d2dcf9f8a04e"
+SECOND_LOOK_DIGEST = "90647a6680e9e0d96d33e3a9459d5f9baa883ca4d917e2588961c89976f29d1f"
 
 
 def crsp_data():
@@ -43,7 +50,7 @@ def main():
     for fam, c in frozen["families"].items():
         daily = pd.read_parquet(CRSP / "daily" / f"test__{c['spec']}__{c['rule']}.parquet")
         write_experiment(OUT, name=f"CRSP test {fam}: {c['spec']} ({c['rule']} rule)", kind="backtest",
-                         evidence="out-of-sample test (pre-registered; corrected second look, Amendment 2)",
+                         evidence=TEST_EVIDENCE,
                          config={"family": fam, "spec": c["spec"], "rule": c["rule"], "split": "test",
                                  "execution": "next_open", "prereg_sha256": frozen["prereg_sha256"]},
                          metrics={k: v for k, v in test["summary"][fam].items() if not isinstance(v, dict)},
@@ -51,12 +58,12 @@ def main():
                          period=("2013-01-01", "2024-12-31"))
     # ---- hypothesis tests as one diagnostic experiment
     write_experiment(OUT, name="CRSP pre-registered hypotheses H1-H3", kind="diagnostic",
-                     evidence="out-of-sample test (pre-registered; corrected second look, Amendment 2)",
+                     evidence=TEST_EVIDENCE,
                      config={"prereg_sha256": frozen["prereg_sha256"], "test": "stationary bootstrap, Holm"},
                      metrics={f"{t['hypothesis']}_diff": t["diff"] for t in test["tests"]} |
                      {f"{t['hypothesis']}_p_holm": t["p_holm"] for t in test["tests"]},
                      data={**data, "period": ["2013-01-01", "2024-12-31"]}, extra={"tests": test["tests"]}, qros=False)
-    # ---- first look (adjusted-price bug) vs corrected second look
+    # ---- first look (adjusted-price bug) vs the corrected run
     old = json.loads((CRSP / "archive_v2_adjusted_prices" / "test_results.json").read_text())
     rows = []
     for fam, c in frozen["families"].items():
@@ -75,7 +82,35 @@ def main():
                      evidence="out-of-sample test, first look - superseded by the corrected run (Amendment 2)",
                      config={"prereg_sha256": old["prereg_sha256"], "frozen": {f: f"{c['spec']}|{c['rule']}" for f, c in old["frozen"]["families"].items()}},
                      metrics={f"{t['hypothesis']}_diff": t["diff"] for t in old["tests"]} | {f"{t['hypothesis']}_p_holm": t["p_holm"] for t in old["tests"]},
-                     data={**data, "period": ["2013-01-01", "2024-12-31"]}, extra={"tests": old["tests"], "summary": {f: {k: v for k, v in s_.items() if not isinstance(v, dict)} for f, s_ in old["summary"].items()}}, qros=False)
+                     data={**data, "dataset_digest": FIRST_LOOK_DIGEST, "period": ["2013-01-01", "2024-12-31"]}, extra={"tests": old["tests"], "summary": {f: {k: v for k, v in s_.items() if not isinstance(v, dict)} for f, s_ in old["summary"].items()}}, qros=False)
+    # ---- second look (dollar volume from adjusted close x adjusted volume) vs this run (Amendment 3)
+    sec = json.loads((CRSP / "archive_v3_adjusted_dollar_volume" / "test_results.json").read_text())
+    rows = []
+    for fam, c in frozen["families"].items():
+        sc = sec["frozen"]["families"][fam]
+        rows.append({"family": fam, "second_look_config": f"{sc['spec']}|{sc['rule']}",
+                     "second_look_sharpe": sec["summary"][fam]["sharpe"],
+                     "second_look_costs_bps_yr": sec["summary"][fam]["cost_total_bps_yr"],
+                     "second_look_n_trades": sec["summary"][fam]["n_trades"],
+                     "corrected_config": f"{c['spec']}|{c['rule']}", "corrected_sharpe": test["summary"][fam]["sharpe"],
+                     "corrected_costs_bps_yr": test["summary"][fam]["cost_total_bps_yr"],
+                     "corrected_n_trades": test["summary"][fam]["n_trades"]})
+    pd.DataFrame(rows).to_csv(TAB / "crsp_test_second_vs_corrected_families.csv", index=False)
+    hyp = [{"hypothesis": tn["hypothesis"], "second_look": f"{ts['spec_a']} vs {ts['spec_b']}", "second_look_diff": ts["diff"],
+            "second_look_ci_low": ts["ci95"][0], "second_look_ci_high": ts["ci95"][1], "second_look_p": ts["pvalue"],
+            "second_look_p_holm": ts["p_holm"], "corrected": f"{tn['spec_a']} vs {tn['spec_b']}", "corrected_diff": tn["diff"],
+            "corrected_ci_low": tn["ci95"][0], "corrected_ci_high": tn["ci95"][1], "corrected_p": tn["pvalue"],
+            "corrected_p_holm": tn["p_holm"], "corrected_supported": tn["supported"]}
+           for ts, tn in zip(sec["tests"], test["tests"])]
+    pd.DataFrame(hyp).to_csv(TAB / "crsp_test_second_vs_corrected_hypotheses.csv", index=False)
+    write_experiment(OUT, name="CRSP second look (superseded: dollar volume from adjusted close x adjusted volume)",
+                     kind="diagnostic",
+                     evidence="out-of-sample test, second look - superseded by the dollar-volume correction (Amendment 3)",
+                     config={"prereg_sha256": sec["prereg_sha256"], "dollar_volume": "adjusted close x adjusted volume",
+                             "frozen": {f: f"{c['spec']}|{c['rule']}" for f, c in sec["frozen"]["families"].items()}},
+                     metrics={f"{t['hypothesis']}_diff": t["diff"] for t in sec["tests"]} | {f"{t['hypothesis']}_p_holm": t["p_holm"] for t in sec["tests"]},
+                     data={**data, "dataset_digest": SECOND_LOOK_DIGEST, "period": ["2013-01-01", "2024-12-31"]},
+                     extra={"tests": sec["tests"], "summary": {f: {k: v for k, v in s_.items() if not isinstance(v, dict)} for f, s_ in sec["summary"].items()}}, qros=False)
     # ---- validation and exploratory tables
     val = pd.read_csv(CRSP / "validation_table.csv")
     keep = ["split", "spec", "rule", "sharpe", "sharpe_se", "ann_return", "ann_vol", "max_drawdown", "n_trades",

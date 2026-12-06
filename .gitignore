@@ -21,3 +21,7 @@ __pycache__/
 /results/crsp/archive_v2_adjusted_prices/test_trades__*.csv
 /results/crsp/archive_v2_adjusted_prices/test_pair_diagnostics.csv
 /results/crsp/archive_v2_adjusted_prices/test_pairs.csv
+/results/crsp/archive_v3_adjusted_dollar_volume/daily/
+/results/crsp/archive_v3_adjusted_dollar_volume/test_trades__*.csv
+/results/crsp/archive_v3_adjusted_dollar_volume/test_pair_diagnostics.csv
+/results/crsp/archive_v3_adjusted_dollar_volume/test_pairs.csv

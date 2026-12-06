@@ -4,11 +4,11 @@
 
 | family | config | val Sharpe | test Sharpe | s.e. | ann. return % | vol % | max DD % | trades | win % | costs bp/yr | borrow bp/yr | turnover/yr |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| static | STATIC / vol | 0.28 | -0.25 | 0.29 | -0.86 | 3.51 | -14.64 | 582 | 44.67 | 66.85 | 8.48 | 9.82 |
-| engle_granger | EG / fixed | 0.40 | -0.28 | 0.29 | -0.23 | 0.82 | -3.13 | 100 | 38.00 | 10.00 | 1.00 | 1.69 |
-| rolling | ROLL250 / fixed | 0.44 | 0.09 | 0.29 | 0.30 | 3.47 | -11.44 | 635 | 57.48 | 76.72 | 8.12 | 10.70 |
-| kalman_hedge | CHAN-d0.0001 / fixed | 0.88 | 0.09 | 0.29 | 0.14 | 1.53 | -3.54 | 167 | 59.88 | 20.45 | 1.65 | 2.80 |
-| kalman_spread | KF-SPREAD / fixed | 0.65 | 0.01 | 0.29 | 0.01 | 1.34 | -5.59 | 101 | 47.52 | 12.24 | 1.30 | 1.72 |
+| static | STATIC / vol | 0.29 | -0.25 | 0.29 | -0.86 | 3.51 | -14.62 | 582 | 44.67 | 66.71 | 8.48 | 9.82 |
+| engle_granger | EG / fixed | 0.40 | -0.28 | 0.29 | -0.23 | 0.82 | -3.13 | 100 | 38.00 | 9.99 | 1.00 | 1.69 |
+| rolling | ROLL250 / fixed | 0.45 | 0.09 | 0.29 | 0.30 | 3.47 | -11.44 | 635 | 57.48 | 76.55 | 8.12 | 10.70 |
+| kalman_hedge | CHAN-d0.0001 / fixed | 0.89 | 0.09 | 0.29 | 0.14 | 1.53 | -3.54 | 167 | 60.48 | 20.44 | 1.65 | 2.80 |
+| kalman_spread | KF-SPREAD / fixed | 0.65 | 0.01 | 0.29 | 0.01 | 1.34 | -5.58 | 101 | 47.52 | 12.22 | 1.30 | 1.72 |
 
 ## T2. Pre-registered hypotheses
 
@@ -22,20 +22,20 @@
 
 | spec | dev adaptive | dev fixed | dev vol | val adaptive | val fixed | val vol |
 |---:|---:|---:|---:|---:|---:|---:|
-| CHAN-d0.0001 | 0.54 | 0.51 | 0.35 | 0.88 | 0.88 | 0.81 |
-| EG | -0.51 | -0.52 | 0.06 | 0.40 | 0.40 | 0.17 |
-| KF-MLE | -1.76 | -2.97 | -2.43 | -1.37 | -1.37 | -1.42 |
-| KF-SPREAD | 0.26 | 0.24 | -0.11 | 0.65 | 0.65 | 0.26 |
-| KF-d0.0001 | 0.04 | 0.04 | -0.08 | 0.70 | 0.70 | 0.42 |
-| KF-d0.001 | 0.53 | 0.53 | 0.52 | 0.82 | 0.82 | 0.68 |
-| KF-d0.01 | 0.17 | 0.11 | 0.26 | 0.37 | 0.37 | 0.31 |
+| CHAN-d0.0001 | 0.55 | 0.52 | 0.36 | 0.89 | 0.89 | 0.82 |
+| EG | -0.50 | -0.52 | 0.06 | 0.40 | 0.40 | 0.17 |
+| KF-MLE | -1.75 | -2.93 | -2.39 | -1.31 | -1.31 | -1.37 |
+| KF-SPREAD | 0.25 | 0.25 | -0.11 | 0.65 | 0.65 | 0.26 |
+| KF-d0.0001 | 0.04 | 0.05 | -0.08 | 0.70 | 0.70 | 0.43 |
+| KF-d0.001 | 0.54 | 0.54 | 0.52 | 0.83 | 0.83 | 0.69 |
+| KF-d0.01 | 0.17 | 0.12 | 0.26 | 0.38 | 0.38 | 0.31 |
 | KF-d0.1 | 0.01 | 0.01 | 0.02 | -0.17 | -0.17 | -0.13 |
-| KF-d1e-05 | -0.25 | -0.26 | -0.15 | 0.62 | 0.62 | 0.46 |
-| KF-d1e-06 | -0.28 | -0.29 | -0.22 | 0.73 | 0.73 | 0.52 |
-| ROLL120 | -0.26 | -0.29 | -0.07 | 0.34 | 0.34 | 0.20 |
-| ROLL250 | -0.32 | -0.32 | -0.22 | 0.44 | 0.44 | 0.33 |
-| ROLL60 | -0.57 | -0.70 | -0.55 | 0.18 | 0.18 | 0.21 |
-| STATIC | -0.69 | -0.68 | -0.28 | -0.05 | -0.05 | 0.28 |
+| KF-d1e-05 | -0.24 | -0.25 | -0.14 | 0.63 | 0.63 | 0.47 |
+| KF-d1e-06 | -0.28 | -0.29 | -0.21 | 0.74 | 0.74 | 0.53 |
+| ROLL120 | -0.25 | -0.28 | -0.06 | 0.35 | 0.35 | 0.21 |
+| ROLL250 | -0.31 | -0.31 | -0.21 | 0.45 | 0.45 | 0.33 |
+| ROLL60 | -0.55 | -0.69 | -0.54 | 0.20 | 0.20 | 0.22 |
+| STATIC | -0.68 | -0.67 | -0.28 | -0.04 | -0.04 | 0.29 |
 
 ## T4. Test split, every model with the frozen Kalman rule (exploratory S1/S2)
 
@@ -43,7 +43,7 @@
 |---:|---:|---:|---:|
 | CHAN-d0.0001 | 0.23 | 0.09 | 167.00 |
 | EG | -0.14 | -0.28 | 100.00 |
-| KF-MLE | 0.54 | -1.02 | 2064.00 |
+| KF-MLE | 0.54 | -1.01 | 2064.00 |
 | KF-SPREAD | 0.11 | 0.01 | 101.00 |
 | KF-d0.0001 | -0.12 | -0.29 | 316.00 |
 | KF-d0.001 | 0.50 | 0.35 | 159.00 |
@@ -79,7 +79,7 @@
 | S6 execution | static | STATIC | vol | next_close | -0.26 | 582 |
 | S6 execution | engle_granger | EG | fixed | same_close | -0.23 | 100 |
 | S6 execution | engle_granger | EG | fixed | next_close | -0.26 | 100 |
-| S6 execution | rolling | ROLL250 | fixed | same_close | 0.26 | 640 |
+| S6 execution | rolling | ROLL250 | fixed | same_close | 0.27 | 640 |
 | S6 execution | rolling | ROLL250 | fixed | next_close | 0.08 | 635 |
 | S6 execution | kalman_hedge | CHAN-d0.0001 | fixed | same_close | 0.41 | 168 |
 | S6 execution | kalman_hedge | CHAN-d0.0001 | fixed | next_close | 0.04 | 167 |
@@ -229,11 +229,11 @@
 
 | family | first_look_config | first_look_sharpe | first_look_costs_bps_yr | corrected_config | corrected_sharpe | corrected_costs_bps_yr |
 |---:|---:|---:|---:|---:|---:|---:|
-| static | STATIC|vol | -0.25 | 68.47 | STATIC|vol | -0.25 | 66.85 |
-| engle_granger | EG|fixed | -0.28 | 10.21 | EG|fixed | -0.28 | 10.00 |
-| rolling | ROLL250|fixed | 0.08 | 78.29 | ROLL250|fixed | 0.09 | 76.72 |
-| kalman_hedge | KF-d1e-06|fixed | -0.28 | 66.05 | CHAN-d0.0001|fixed | 0.09 | 20.45 |
-| kalman_spread | KF-SPREAD|fixed | 0.01 | 12.46 | KF-SPREAD|fixed | 0.01 | 12.24 |
+| static | STATIC\|vol | -0.25 | 68.47 | STATIC\|vol | -0.25 | 66.71 |
+| engle_granger | EG\|fixed | -0.28 | 10.21 | EG\|fixed | -0.28 | 9.99 |
+| rolling | ROLL250\|fixed | 0.08 | 78.29 | ROLL250\|fixed | 0.09 | 76.55 |
+| kalman_hedge | KF-d1e-06\|fixed | -0.28 | 66.05 | CHAN-d0.0001\|fixed | 0.09 | 20.44 |
+| kalman_spread | KF-SPREAD\|fixed | 0.01 | 12.46 | KF-SPREAD\|fixed | 0.01 | 12.22 |
 
 ## T15. CAT basket (analysis only): next-day hedged-return variance over 40 walk-forward windows
 
@@ -256,3 +256,21 @@
 | CMI | 0.885 | 0.993 | 103.787 | 0.096 | -0.233 |
 | PCAR | 0.767 | 0.996 | 155.396 | 0.131 | -1.380 |
 | URI | 1.102 | 0.989 | 62.504 | 0.104 | -0.597 |
+
+## T17. Amendment 3: pre-registered hypotheses, second look (dollar volume from adjusted close x adjusted volume) vs corrected run
+
+| hypothesis | second_look | second_look_diff | second_look_ci_low | second_look_ci_high | second_look_p | second_look_p_holm | corrected | corrected_diff | corrected_ci_low | corrected_ci_high | corrected_p | corrected_p_holm | corrected_supported |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| H1 | CHAN-d0.0001 vs ROLL250 | 0.0021 | -0.5780 | 0.6071 | 0.9965 | 1.0000 | CHAN-d0.0001 vs ROLL250 | 0.0017 | -0.5786 | 0.6066 | 0.9975 | 1.0000 | False |
+| H2 | CHAN-d0.0001 vs STATIC | 0.3355 | -0.2662 | 0.9368 | 0.2845 | 0.8535 | CHAN-d0.0001 vs STATIC | 0.3351 | -0.2665 | 0.9364 | 0.2850 | 0.8550 | False |
+| H3 | KF-SPREAD vs ROLL250 | -0.0771 | -0.6641 | 0.5190 | 0.8175 | 1.0000 | KF-SPREAD vs ROLL250 | -0.0774 | -0.6645 | 0.5188 | 0.8170 | 1.0000 | False |
+
+## T18. Amendment 3: test Sharpe, costs and trades per family, second look vs corrected run
+
+| family | second_look_config | second_look_sharpe | second_look_costs_bps_yr | second_look_n_trades | corrected_config | corrected_sharpe | corrected_costs_bps_yr | corrected_n_trades |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| static | STATIC\|vol | -0.2461 | 66.8543 | 582 | STATIC\|vol | -0.2457 | 66.7071 | 582 |
+| engle_granger | EG\|fixed | -0.2776 | 9.9969 | 100 | EG\|fixed | -0.2775 | 9.9889 | 100 |
+| rolling | ROLL250\|fixed | 0.0872 | 76.7209 | 635 | ROLL250\|fixed | 0.0877 | 76.5475 | 635 |
+| kalman_hedge | CHAN-d0.0001\|fixed | 0.0893 | 20.4497 | 167 | CHAN-d0.0001\|fixed | 0.0894 | 20.4410 | 167 |
+| kalman_spread | KF-SPREAD\|fixed | 0.0102 | 12.2408 | 101 | KF-SPREAD\|fixed | 0.0103 | 12.2181 | 101 |

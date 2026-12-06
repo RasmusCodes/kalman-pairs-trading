@@ -9,10 +9,10 @@
   },
   "prereg_sha256": "62554a91ac9900e4e07edd7c3c77c7946037f0c1f05e223fcc018b6715211584"
  },
- "created_at": "2026-12-04T06:03:50Z",
+ "created_at": "2026-12-06T14:51:24Z",
  "data": {
   "dataset": "crsp_study",
-  "dataset_digest": "90647a6680e9e0d96d33e3a9459d5f9baa883ca4d917e2588961c89976f29d1f",
+  "dataset_digest": "3d439f066b7b3925507f7ea6395d1e7e30840d4a8c61b5d48db2d2dcf9f8a04e",
   "licence": "CRSP/WRDS licence: raw data not redistributed; only derived, aggregated results are exported",
   "licensed": true,
   "period": [

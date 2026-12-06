@@ -38,9 +38,10 @@ on Windows, `~/.pgpass` elsewhere). libpq reads the password itself; the code ne
 | File | Field | Use |
 |---|---|---|
 | `panel_prc` | \|PRC\| | the traded price: the $5 filter and per-share commissions |
-| `panel_close` | \|PRC\| / CFACPR | split-adjusted; only same-day ratios and dollar volume |
+| `panel_close` | \|PRC\| / CFACPR | split-adjusted; only same-day ratios |
 | `panel_open`, `panel_bid`, `panel_ask` | \|OPENPRC\|, BID, ASK, each / CFACPR | adjusted open, half-spreads |
-| `panel_volume` | VOL x CFACSHR | dollar volume (adjusted price x adjusted shares) |
+| `panel_dvol` | \|PRC\| x VOL | traded dollar volume: the 21-day ADV of the impact cost and the cost-aware entry threshold |
+| `panel_volume` | VOL x CFACSHR | split-adjusted shares (kept for `verify`; not used for dollar volume) |
 | `panel_mcap` | \|PRC\| x SHROUT / 1000 | market capitalisation ($M), pair orientation |
 | `panel_tr` | total return | RET (CRSP's codes below -100% become missing) compounded with the daily delisting return |
 | `panel_member` | S&P 500 member that day | `dsp500list` spells |
@@ -56,6 +57,18 @@ dropped stocks that would later split heavily (about 5 per development period, u
 looked dearer because of a later reverse split, and per-share commissions were overstated before splits. The same first panel booked CRSP's *monthly* delisting return on the delisting day.
 Both are fixed in these panels; see [PREREGISTRATION.md](PREREGISTRATION.md) for the second look at the test split.
 
+**Dollar volume (correction, 5 December 2026).** The study panel computed dollar volume as `panel_close` x
+`panel_volume` = |PRC| x VOL x CFACSHR / CFACPR, although this page specified |PRC| x VOL. The two agree only where
+CRSP's price and share factors agree. Spin-offs and similar distributions change CFACPR but not CFACSHR, so before
+such an event the product understated traded dollar volume. On the study's member-days it was too low on 17.8% of
+days and never too high; where it differed, the median was 0.68 of the traded value. The panels now include
+`panel_dvol` = |PRC| x VOL, `build_study_panel` builds ADV from it and refuses to run without it, and a unit test
+covers the spin-off case. Only ADV changes. Every other array of `crsp_study.npz` and every other panel is identical
+cell by cell, and `panel_dvol` matches statarb's corrected `panel_dvol` exactly (2.09 million values, the same missing
+cells). The study was re-validated and the test split evaluated a third time on 6 December 2026 (Amendment 3); the
+effect on the results is in
+[REPORT.md, section 11](../reports/REPORT.md#11-the-dollar-volume-correction-amendment-3).
+
 **Verification (3 December 2026).** Two WRDS samples (AAPL around its February 2005 split; AAPL and Sun Microsystems
 around Sun's January 2010 delisting) built by this code matched the earlier panels exactly in close, open, bid, ask,
 volume, market capitalisation and membership; total returns differed only on Sun's delisting day, where the earlier
@@ -66,8 +79,8 @@ membership and half-spreads, and 133 daily returns (delisting days) differ.
 
 **Study panel build rules.** The total-return index cumulates daily returns (NaN on days without a return); adjusted
 open = index x OPENPRC / PRC (same day); half-spread = trailing 21-day median of (ask - bid)/(ask + bid), valid when
-bid > 0, ask > bid and the ratio is below 0.2; dollar volume = |PRC| x VOL; FF48 industries from point-in-time SIC
-codes, applied from each month-end onward. The panel covers 8,817 days x 370 securities (ever S&P 500 members in the
+bid > 0, ask > bid and the ratio is below 0.2; dollar volume = |PRC| x VOL (`panel_dvol`), ADV = its trailing 21-day
+mean (at least 5 days); FF48 industries from point-in-time SIC codes, applied from each month-end onward. The panel covers 8,817 days x 370 securities (ever S&P 500 members in the
 target industries). Median half-spreads: 62 bp (1993), 25 bp (2002), 3 bp (2005), 1 bp (2024).
 
 ## Yahoo daily bars

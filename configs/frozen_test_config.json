@@ -1,5 +1,5 @@
 {
- "created_at": "2026-12-03T20:09:22Z",
+ "created_at": "2026-12-06T05:58:26Z",
  "prereg_sha256": "41082c2c6dc670237d2c26b0a8ca4e9366aaaa9bab44e56d454ccd742aea8134",
  "package_version": "1.0.0",
  "model_versions": {
@@ -20,31 +20,31 @@
   "static": {
    "spec": "STATIC",
    "rule": "vol",
-   "val_sharpe": 0.2814158226983482,
+   "val_sharpe": 0.2876647208979448,
    "val_n_trades": 336
   },
   "engle_granger": {
    "spec": "EG",
    "rule": "fixed",
-   "val_sharpe": 0.3958561241083845,
+   "val_sharpe": 0.39742842940372336,
    "val_n_trades": 46
   },
   "rolling": {
    "spec": "ROLL250",
    "rule": "fixed",
-   "val_sharpe": 0.43961079889394866,
+   "val_sharpe": 0.4484530947417465,
    "val_n_trades": 386
   },
   "kalman_hedge": {
    "spec": "CHAN-d0.0001",
    "rule": "fixed",
-   "val_sharpe": 0.8791634341107738,
+   "val_sharpe": 0.8873689220104888,
    "val_n_trades": 116
   },
   "kalman_spread": {
    "spec": "KF-SPREAD",
    "rule": "fixed",
-   "val_sharpe": 0.6465689161178814,
+   "val_sharpe": 0.652507599806723,
    "val_n_trades": 56
   }
  }

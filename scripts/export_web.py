@@ -99,8 +99,23 @@ def main():
     frozen = json.loads((ROOT / "configs" / "frozen_test_config.json").read_text())["families"]
     test = json.loads((CRSP / "test_results.json").read_text())
     first = json.loads((CRSP / "archive_v2_adjusted_prices" / "test_results.json").read_text())
+    second = json.loads((CRSP / "archive_v3_adjusted_dollar_volume" / "test_results.json").read_text())
     summ = test["summary"]
     tests = test["tests"]
+    # Amendment 3 (reports/REPORT.md section 11): what the dollar-volume correction changed, from the result files
+    s_fam = second["frozen"]["families"]
+    same_frozen = all((s_fam[f]["spec"], s_fam[f]["rule"]) == (frozen[f]["spec"], frozen[f]["rule"]) for f in FAMS)
+    same_n = all(second["summary"][f]["n_trades"] == summ[f]["n_trades"] for f in FAMS)
+    move = max(abs(summ[f]["sharpe"] - second["summary"][f]["sharpe"]) for f in FAMS)
+    verdicts = [x["supported"] for x in second["tests"]] == [x["supported"] for x in tests]
+    amendment3 = (
+        "Amendment 3 (5 Dec 2026): the impact cost and the cost-aware threshold had used adjusted close x adjusted "
+        "volume as dollar volume, which understated traded value before spin-offs; it is now |PRC| x VOL. "
+        + ("Validation froze the same configurations" if same_frozen else "Validation froze different configurations")
+        + (", the test made the same number of trades" if same_n else ", trade counts changed")
+        + f" and no test Sharpe ratio moved by more than {np.ceil(move * 1000) / 1000:.3f}"
+        + ("; the hypothesis results are unchanged. The test split has now been evaluated three times."
+           if verdicts else "; a hypothesis result changed. The test split has now been evaluated three times."))
     val = pd.read_csv(CRSP / "validation_table.csv")
     ex = pd.read_csv(CRSP / "explore_table.csv")
     hq = pd.read_csv(ROOT / "exports" / "tables" / "crsp_test_hedge_quality.csv")
@@ -200,8 +215,9 @@ def main():
                f"(Holm p {t['H2']['p_holm']:.2f}); Kalman spread vs rolling {t['H3']['diff']:+.2f} "
                f"(Holm p {t['H3']['p_holm']:.2f}). "
                f"None supported. The validation winner (Sharpe {frozen['kalman_hedge']['val_sharpe']:.2f}) fell to "
-               f"{summ['kalman_hedge']['sharpe']:.2f}. (Corrected second look; the first look, with the adjusted-price "
-               f"bug, had {first['tests'][0]['sharpe_a']:.2f} vs {first['tests'][0]['sharpe_b']:.2f}.)"),
+               f"{summ['kalman_hedge']['sharpe']:.2f}. (Corrected run, the third evaluation of the test split; the first "
+               f"look, with the adjusted-price bug, had {first['tests'][0]['sharpe_a']:.2f} vs "
+               f"{first['tests'][0]['sharpe_b']:.2f}.)"),
          "evidence": "out-of-sample test"},
         {"q": "How sensitive is it to process noise?",
          "a": (f"Very. Test net Sharpe ranges from {min(delta_curve['net']):.2f} to {max(delta_curve['net']):.2f} across "
@@ -246,7 +262,7 @@ def main():
                      "belong: in the $5 candidate filter (a look-ahead that dropped future heavy splitters) and in "
                      "per-share commissions; delisting days used CRSP's monthly delisting return. With raw prices and "
                      "daily delisting returns the study was re-validated and the test split evaluated a second time "
-                     "(recorded in the holdout ledger). Conclusions are unchanged."),
+                     "(recorded in the holdout ledger). Conclusions are unchanged. " + amendment3),
             "first_look": [{"hypothesis": t_["hypothesis"], "a": t_["spec_a"], "b": t_["spec_b"], "diff": t_["diff"],
                             "p_holm": t_["p_holm"]} for t_ in first["tests"]]},
         "cost_curve": cost_curve, "hedge_quality": json.loads(hq.to_json(orient="records")), "other": other,

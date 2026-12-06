@@ -6,7 +6,7 @@
  "version": "1.0.0",
  "status": "done",
  "created": "2026-11-27",
- "updated": "2026-12-03",
+ "updated": "2026-12-06",
  "license": "MIT",
  "repository": "https://github.com/RasmusCodes/kalman-pairs-trading",
  "website": "https://rasmuscodes.github.io/projects/kalman-pairs/",
@@ -22,7 +22,7 @@
   "pre-registered"
  ],
  "research_question": "Can dynamically estimated (Kalman-filter) hedge ratios identify more attractive relative-value opportunities than static or rolling regression, out of sample and after realistic costs?",
- "answer": "No in this test: Kalman hedges estimate and hedge better (lower hedged-return variance) but none of the three pre-registered trading comparisons is significant; results depend strongly on process noise and maximum likelihood picks the worst setting for trading. The test split was evaluated twice (Amendment 2: raw prices and daily delisting returns); both looks reached the same verdict.",
+ "answer": "No in this test: Kalman hedges estimate and hedge better (lower hedged-return variance) but none of the three pre-registered trading comparisons is significant; results depend strongly on process noise and maximum likelihood picks the worst setting for trading. The test split was evaluated three times (Amendment 2: raw prices and daily delisting returns; Amendment 3: traded dollar volume); every look reached the same verdict.",
  "evidence": {
   "preregistration": "docs/PREREGISTRATION.md",
   "preregistration_sha256": "41082c2c6dc670237d2c26b0a8ca4e9366aaaa9bab44e56d454ccd742aea8134",
@@ -32,9 +32,11 @@
   "report": "reports/REPORT.md",
   "amendments": [
    "Amendment 1: volatility-adjusted threshold uses daily changes of z (before the test)",
-   "Amendment 2: raw prices for the price filter and commissions, daily delisting returns; re-validated, re-frozen, test evaluated a second time"
+   "Amendment 2: raw prices for the price filter and commissions, daily delisting returns; re-validated, re-frozen, test evaluated a second time",
+   "Amendment 3: traded dollar volume |PRC| x VOL for the impact cost and the cost-aware threshold; re-validated (same frozen configurations), test evaluated a third time with the same trades (reports/REPORT.md section 11)"
   ],
-  "first_look": "results/crsp/archive_v2_adjusted_prices/test_results.json"
+  "first_look": "results/crsp/archive_v2_adjusted_prices/test_results.json",
+  "second_look": "results/crsp/archive_v3_adjusted_dollar_volume/test_results.json"
  },
  "headline_results": [
   {
@@ -42,17 +44,17 @@
    "a": "CHAN-d0.0001",
    "b": "ROLL250",
    "sharpe_a": 0.089,
-   "sharpe_b": 0.087,
+   "sharpe_b": 0.088,
    "diff": 0.002,
    "ci95": [
-    -0.578,
+    -0.579,
     0.607
    ],
    "p_holm": 1.0,
    "supported": false,
    "split": "test 2013-2024",
    "net_of_costs": true,
-   "look": "corrected (second look, Amendment 2)"
+   "look": "corrected (third look, Amendments 2 and 3)"
   },
   {
    "hypothesis": "H2",
@@ -62,31 +64,31 @@
    "sharpe_b": -0.246,
    "diff": 0.335,
    "ci95": [
-    -0.266,
-    0.937
+    -0.267,
+    0.936
    ],
-   "p_holm": 0.853,
+   "p_holm": 0.855,
    "supported": false,
    "split": "test 2013-2024",
    "net_of_costs": true,
-   "look": "corrected (second look, Amendment 2)"
+   "look": "corrected (third look, Amendments 2 and 3)"
   },
   {
    "hypothesis": "H3",
    "a": "KF-SPREAD",
    "b": "ROLL250",
    "sharpe_a": 0.01,
-   "sharpe_b": 0.087,
+   "sharpe_b": 0.088,
    "diff": -0.077,
    "ci95": [
-    -0.664,
+    -0.665,
     0.519
    ],
    "p_holm": 1.0,
    "supported": false,
    "split": "test 2013-2024",
    "net_of_costs": true,
-   "look": "corrected (second look, Amendment 2)"
+   "look": "corrected (third look, Amendments 2 and 3)"
   }
  ],
  "entry_points": {
@@ -169,7 +171,7 @@
  },
  "tests": {
   "runner": "pytest",
-  "count": 61,
+  "count": 62,
   "browser_parity": "node web/test/run_node.mjs (36 checks)"
  },
  "first_look_results": [

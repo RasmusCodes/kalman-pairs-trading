@@ -12,12 +12,17 @@ only derived, aggregated results leave the machine.
 
     panel_prc.parquet     |PRC|, the RAW price: the $5 filter and per-share commissions must use it
     panel_close.parquet   |PRC| / CFACPR (split-adjusted); open / bid / ask the same way
+    panel_dvol.parquet    |PRC| x VOL, the traded dollar volume (the 21-day ADV of the impact cost is built from it)
     panel_volume.parquet  VOL x CFACSHR             panel_tr.parquet   total return incl. CRSP's daily delisting return
     panel_member.parquet  S&P 500 member on the day (bool)        panel_mcap.parquet   market capitalisation ($M)
 
 Correction (2026-12-03, docs/PREREGISTRATION.md Amendment 2): the first study panel read split-ADJUSTED closes as if
 they were raw prices. Adjusted prices embed later splits, so the $5 filter dropped future heavy splitters (a look-ahead)
 and commissions per share were overstated. ``build_study_panel`` now requires ``panel_prc``.
+
+Correction (2026-12-05, docs/DATA.md): dollar volume was panel_close x panel_volume = |PRC| x VOL x CFACSHR / CFACPR.
+It equals the traded |PRC| x VOL only where CRSP's price and share factors agree; before a later spin-off CFACPR
+exceeds CFACSHR and the product understated dollar volume. ``build_study_panel`` now requires ``panel_dvol``.
 
 Output (``build_study_panel``): compact float32 arrays for the selected PERMNOs and dates, saved as
 data/processed/crsp_study.npz + crsp_securities.csv.
@@ -84,14 +89,16 @@ def build_study_panel(src_dir=None, out_dir="data/processed", start: str = "1990
 
     tr = load("tr")
     dates = tr.index
-    if not (src / "panel_prc.parquet").exists():
-        raise FileNotFoundError("panel_prc.parquet (raw |PRC|) is required: build the panels with "
-                                "scripts/pull_crsp_wrds.py (adjusted prices must not drive filters or commissions)")
-    close_raw = load("prc").abs()                  # RAW price: $5 filter, per-share commissions, dollar volume
+    for name, why in (("prc", "raw |PRC|: adjusted prices must not drive filters or commissions"),
+                      ("dvol", "|PRC| x VOL: adjusted close x adjusted volume is not the traded dollar volume")):
+        if not (src / f"panel_{name}.parquet").exists():
+            raise FileNotFoundError(f"panel_{name}.parquet ({why}) is required: build the panels with "
+                                    "scripts/pull_crsp_wrds.py build")
+    close_raw = load("prc").abs()                  # RAW price: $5 filter, per-share commissions
     close_adj = load("close").abs()                # split-adjusted, only used for same-day ratios
     open_raw = load("open").abs()
     bid, ask = load("bid"), load("ask")
-    vol_sh = load("volume")
+    dvol = load("dvol")                            # |PRC| x VOL, traded dollars
     member = load("member").fillna(False).astype(bool)
     mcap = load("mcap")
     # total-return index: cumulative log return; NaN on days without a return
@@ -104,8 +111,7 @@ def build_study_panel(src_dir=None, out_dir="data/processed", start: str = "1990
         rel = (a - b) / (a + b)
         rel = np.where((b > 0) & (a > b) & (rel < 0.2), rel, np.nan)
     hs = pd.DataFrame(rel).rolling(21, min_periods=5).median().to_numpy()
-    dv = close_adj.to_numpy(float) * vol_sh.to_numpy(float)      # adjusted price x adjusted shares = dollars
-    adv = pd.DataFrame(dv).rolling(21, min_periods=5).mean().to_numpy()
+    adv = pd.DataFrame(dvol.to_numpy(float)).rolling(21, min_periods=5).mean().to_numpy()
     r = np.diff(np.log(tri), axis=0, prepend=np.nan)
     vol = pd.DataFrame(r).rolling(63, min_periods=20).std().to_numpy()
     # point-in-time FF48: the month-end value applies from that month-end onward

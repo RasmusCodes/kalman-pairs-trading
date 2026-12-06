@@ -9,7 +9,7 @@
 | `experiment_id` | string | `kpt-` + first 12 hex of SHA-256 over the canonical JSON of name, kind, config and model versions |
 | `name` | string | human-readable name |
 | `kind` | string | `backtest`, `synthetic`, `case_study` or `diagnostic` |
-| `evidence` | string | `out-of-sample test (pre-registered; corrected second look, Amendment 2)`, `synthetic (known truth)`, `case study (...)`, ... |
+| `evidence` | string | `out-of-sample test (pre-registered; corrected run, third look: Amendments 2 and 3)`, `synthetic (known truth)`, `case study (...)`, ... |
 | `created_at` | string | UTC ISO-8601 |
 | `package_version`, `model_versions` | string, object | code versions that produced the result (`kpt/version.py`) |
 | `data` | object | `dataset`, `source`, `licence`, `licensed`, `dataset_digest` (SHA-256 of the input), `period` |
@@ -46,6 +46,13 @@ original experiment ids; they are not in the catalogue. The
 diagnostic experiment "CRSP first look (superseded ...)" in the catalogue carries their hypothesis results and
 summaries.
 
+The second evaluation (3 December 2026) was superseded by Amendment 3, the traded-dollar-volume correction
+([REPORT.md, section 11](../reports/REPORT.md#11-the-dollar-volume-correction-amendment-3)). Its
+frozen configurations did not change, so the corrected run's envelopes have the same experiment ids and replaced its
+files in place (the superseded files are in the repository history, and its result files in
+`results/crsp/archive_v3_adjusted_dollar_volume/`). The diagnostic experiment "CRSP second look (superseded ...)"
+carries its hypothesis results and summaries.
+
 ## Tables (`exports/tables/*.csv`)
 
 | File | Rows |
@@ -60,13 +67,16 @@ summaries.
 | `synthetic_post_break.csv` | scenario x model: trades before/after the break, P&L after |
 | `crsp_test_first_vs_corrected_hypotheses.csv` | H1-H3: models, difference and Holm p in the first look and in the corrected run (+ CI, supported) |
 | `crsp_test_first_vs_corrected_families.csv` | family: frozen configuration, test Sharpe and costs in the first look and in the corrected run |
+| `crsp_test_second_vs_corrected_hypotheses.csv` | H1-H3: models, difference, CI, p and Holm p in the second look (dollar volume from adjusted close x adjusted volume) and in the corrected run (+ supported) |
+| `crsp_test_second_vs_corrected_families.csv` | family: frozen configuration, test Sharpe, costs and trades in the second look and in the corrected run |
 | `case_studies_walk_forward.csv` | named pair x family: net and gross Sharpe, return, trades, drawdown |
 | `case_cat_basket_hedges.csv` | hedge (unhedged, ETF, single static/Kalman, basket static/rolling/Kalman): median next-day hedged variance relative to CAT/DE static, share of windows better, t of the log ratio, median daily volatility |
 | `case_cat_basket_common_trend.csv` | ticker: loading on the shared trend, AR(1) coefficient, half-life, deviation s.d., latest deviation z |
 
 ## Web payloads (`web/data/`)
 
-`overview.json` (study results, findings, and `amendment`: the correction note with the first look's hypotheses),
+`overview.json` (study results, findings, and `amendment`: the correction notes for Amendments 2 and 3 with the first
+look's hypotheses),
 `pairs/index.json` (the basket row has `kind: "basket"`), `pairs/<Y>_<X>.json` (case payloads; `CAT_BASKET.json`
 holds the basket analysis; long numeric
 series are stored as `{"enc": "i16b64", "scale", "offset", "log", "data"}`: little-endian int16 in base64,

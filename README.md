@@ -28,18 +28,25 @@ mathematics.
 
 Configurations were chosen on 2005-2012 validation, frozen, and run on 2013-2024
 ([pre-registration](docs/PREREGISTRATION.md), [holdout ledger](results/crsp/holdout_ledger.json)). **The test split
-has been evaluated twice.** After the first look, a WRDS rebuild of the data showed that split-adjusted prices had
-been used for the $5 price filter (a look-ahead) and for per-share commissions, and that monthly delisting returns
+has been evaluated three times.** After the first look, a WRDS rebuild of the data showed that split-adjusted prices
+had been used for the $5 price filter (a look-ahead) and for per-share commissions, and that monthly delisting returns
 had been booked on a daily panel. Both were fixed, validation was re-run and re-frozen, and the test was evaluated
 again ([Amendment 2](docs/PREREGISTRATION.md#amendment-2-2026-12-03-after-the-test-split-had-been-evaluated-once)).
 The first look reached the same verdict: H1 -0.36 (Holm p 0.55), H2 -0.03, H3 -0.07, with delta 1e-6 frozen for the
-Kalman hedge.
+Kalman hedge. A smaller fix then led to the third evaluation:
+
+**Amendment 3 (5 December 2026).** The impact cost's dollar volume had been the split-adjusted price times the
+split-adjusted volume, which understates traded dollar volume before spin-offs. With |PRC| x VOL, validation froze the
+same configurations and the third evaluation of the test split made the same trades; every test Sharpe ratio moved by
+less than 0.001 and the table above did not change. The validation winner's Sharpe rose from 0.88 to 0.89 and the MLE
+filter's test Sharpe from -1.02 to -1.01
+([report, section 11](reports/REPORT.md#11-the-dollar-volume-correction-amendment-3)).
 
 | Research question | What the evidence says | Evidence |
 |---|---|---|
 | When does a Kalman hedge beat rolling OLS? | At **hedging**, consistently: next-day hedged-return variance 8% lower than 250-day rolling OLS in 80% of 480 test pair-windows (t = -13); on synthetic pairs with a drifting hedge ratio, tracking error 0.046 vs 0.326 for 120-day rolling OLS. Short rolling windows estimate the slope from too little variation. | test (exploratory), synthetic |
-| Does it improve out-of-sample Sharpe? | No (table above). The validation winner (Sharpe 0.88) scored 0.09 on the test. | pre-registered test |
-| How sensitive is it to process noise? | Extremely: test net Sharpe from -0.30 to +0.75 across delta = 1e-6...1e-1, and **maximum likelihood is the worst setting** (-1.02 net, 2,064 trades): it puts the process noise at a median q/h of 56 (28% of fits run off above 1e6) because a random-walk intercept that absorbs the mean-reverting spread fits best - and leaves nothing to trade. | test (exploratory) |
+| Does it improve out-of-sample Sharpe? | No (table above). The validation winner (Sharpe 0.89) scored 0.09 on the test. | pre-registered test |
+| How sensitive is it to process noise? | Extremely: test net Sharpe from -0.30 to +0.75 across delta = 1e-6...1e-1, and **maximum likelihood is the worst setting** (-1.01 net, 2,064 trades): it puts the process noise at a median q/h of 56 (28% of fits run off above 1e6) because a random-walk intercept that absorbs the mean-reverting spread fits best - and leaves nothing to trade. | test (exploratory) |
 | Can it detect structural breaks? | An adaptive filter tends to **follow** a broken relationship: when cointegration dies, a Page CUSUM on the MLE filter's innovations catches 18% within 126 days at a matched 20% false-alarm rate, against 58% for the same monitor on a frozen formation spread. Textbook CUSUM rejects 96% of *stable* pairs (persistent spreads break its iid assumption). | synthetic, test |
 | Does the improvement survive costs? | There is little to survive: test gross Sharpe 0.23 (Kalman hedge), 0.33 (rolling), -0.03 (static), 0.11 (Kalman spread); costs (10-77 bp a year) take 0.10-0.24 of Sharpe. Same-close fills would have added an illusory +0.02 to +0.32. | test (exploratory) |
 
@@ -71,7 +78,7 @@ The mathematics, derived step by step: [docs/math](docs/math/README.md).
 ```bash
 python -m venv .venv && .venv/Scripts/activate      # Windows; source .venv/bin/activate elsewhere
 pip install -e ".[dev]"
-pytest -q                                           # 61 tests, synthetic data only, ~3 minutes
+pytest -q                                           # 62 tests, synthetic data only, ~3 minutes
 kpt demo                                            # filter a synthetic pair with every model
 kpt serve                                           # terminal + API on http://127.0.0.1:8820
 ```
@@ -90,7 +97,7 @@ python scripts/run_crsp_study.py test               # the look at 2013-2024 (log
 python scripts/run_crsp_study.py explore            # secondary analyses S1-S7
 python scripts/run_synthetic.py                     # SYN1-SYN4 (~2 min)
 python scripts/run_cases.py                         # 24 named pairs + the CAT basket (~45 min: MLE in every window)
-python scripts/export_results.py && python scripts/export_web.py && python scripts/make_figures.py
+python scripts/export_results.py && python scripts/export_web.py && python scripts/make_figures.py && python scripts/make_report_tables.py
 ```
 
 ## Data, licences and what is (not) in the repository
@@ -132,6 +139,10 @@ files that would let prices be reconstructed.
   dropped) and for per-share commissions, and booked monthly delisting returns on the daily panel. Found by
   rebuilding the data from WRDS and comparing cell by cell; fixed, re-validated, re-frozen, test evaluated a second
   time. Both evaluations are reported and archived.
+- **Dollar volume (Amendment 3).** The average daily dollar volume behind the impact cost and the cost-aware threshold
+  was the split-adjusted close times the split-adjusted volume, which understates traded value before spin-offs (too
+  low on 17.8% of the study's member-days). Fixed to |PRC| x VOL with a unit test; validation froze the same
+  configurations and the test, evaluated a third time, made the same trades. The superseded run is archived.
 - **Split-adjusted Yahoo prices.** Yahoo's "close" is split-adjusted, and it set the per-share commission in the
   case studies (60 times too high for NVDA before its 2007 split). The traded price is rebuilt from the split events
   in the same files and checked against known closes; the case studies were re-run.

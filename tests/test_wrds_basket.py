@@ -1,6 +1,7 @@
 """WRDS panel builder (no connection needed: synthetic raw tables) and the multivariate basket models."""
 import numpy as np
 import pandas as pd
+import pytest
 
 from kpt.data import ff48, wrds
 from kpt.research.basket import fit_common_trend, kalman_basket
@@ -66,13 +67,21 @@ def _raw(tmp_path):
         if d <= pd.Timestamp("2020-02-04"):
             rows.append({"permno": 2, "date": d, "prc": -20.0, "ret": -99.0 if i == 2 else 0.002, "vol": 50.0,
                          "shrout": 100.0, "openprc": 20.0, "bid": 19.9, "ask": 20.1, "cfacpr": 1.0, "cfacshr": 1.0})
+        # C: spin-off ex-date 2020-02-03 worth 20% of the price: CRSP adjusts prices (CFACPR 1.25 -> 1) but not
+        # shares (CFACSHR stays 1), so adjusted close x adjusted volume is 0.8 x the traded dollars before it
+        c_px = 50.0 if d < pd.Timestamp("2020-02-03") else 40.0
+        rows.append({"permno": 3, "date": d, "prc": c_px, "ret": 0.0, "vol": 2000.0, "shrout": 300.0, "openprc": c_px,
+                     "bid": c_px - 0.05, "ask": c_px + 0.05, "cfacpr": 1.25 if d < pd.Timestamp("2020-02-03") else 1.0,
+                     "cfacshr": 1.0})
     pd.DataFrame(rows).to_parquet(tmp_path / "dsf_2020.parquet", index=False)
-    pd.DataFrame({"permno": [1, 2], "start": pd.to_datetime(["2000-01-01", "2020-01-29"]),
-                  "ending": pd.to_datetime(["2024-12-31", "2020-02-04"])}).to_parquet(tmp_path / "dsp500list.parquet", index=False)
-    pd.DataFrame({"permno": [1, 2], "permco": [11, 22], "namedt": pd.to_datetime(["1990-01-01", "1990-01-01"]),
-                  "nameendt": pd.to_datetime(["2024-12-31", "2020-02-04"]), "shrcd": [11, 11], "exchcd": [3, 1],
-                  "siccd": [3571, 3674], "ticker": ["AAA", "BBB"], "comnam": ["A INC", "B INC"]}).to_parquet(
-        tmp_path / "dsenames.parquet", index=False)
+    pd.DataFrame({"permno": [1, 2, 3], "start": pd.to_datetime(["2000-01-01", "2020-01-29", "2000-01-01"]),
+                  "ending": pd.to_datetime(["2024-12-31", "2020-02-04", "2024-12-31"])}).to_parquet(
+        tmp_path / "dsp500list.parquet", index=False)
+    pd.DataFrame({"permno": [1, 2, 3], "permco": [11, 22, 33],
+                  "namedt": pd.to_datetime(["1990-01-01", "1990-01-01", "1990-01-01"]),
+                  "nameendt": pd.to_datetime(["2024-12-31", "2020-02-04", "2024-12-31"]), "shrcd": [11, 11, 11],
+                  "exchcd": [3, 1, 1], "siccd": [3571, 3674, 3674], "ticker": ["AAA", "BBB", "CCC"],
+                  "comnam": ["A INC", "B INC", "C INC"]}).to_parquet(tmp_path / "dsenames.parquet", index=False)
     pd.DataFrame({"permno": [1, 2], "dlstdt": pd.to_datetime(["2024-12-31", "2020-02-04"]), "dlret": [np.nan, 0.05],
                   "dlstcd": [100, 233]}).to_parquet(tmp_path / "dsedelist.parquet", index=False)
     (tmp_path / "sic.txt").write_text(SIC, encoding="latin-1")
@@ -101,6 +110,31 @@ def test_build_panels_rules(tmp_path):
     # January: inside the name spell -> Chips (36); February month-end falls after the last name record
     # (delisted 4 Feb) -> no point-in-time industry, as in CRSP's monthly file
     assert b.loc[pd.Timestamp("2020-01-31")] == 36 and np.isnan(b.loc[pd.Timestamp("2020-02-07")])
+
+
+def test_dollar_volume_is_raw_price_times_raw_shares(tmp_path):
+    """ADV comes from |PRC| x VOL (docs/DATA.md). Adjusted close x adjusted volume equals it across a split, where
+    CFACPR and CFACSHR move together, but understates it before a spin-off, where only CFACPR moves."""
+    from kpt.data.crsp import build_study_panel, load_study_panel
+
+    _raw(tmp_path)
+    out = tmp_path / "panels"
+    wrds.build_panels(tmp_path, out, siccodes=tmp_path / "sic.txt", log=lambda s: None)
+    dvol = pd.read_parquet(out / "panel_dvol.parquet")
+    adj = pd.read_parquet(out / "panel_close.parquet") * pd.read_parquet(out / "panel_volume.parquet")
+    before, after = pd.Timestamp("2020-01-31"), pd.Timestamp("2020-02-03")
+    assert dvol.loc[before, "1"] == 104_000.0 and adj.loc[before, "1"] == 104_000.0   # split: both agree
+    assert dvol.loc[before, "2"] == 1_000.0                                           # |PRC| x VOL (PRC < 0)
+    assert dvol.loc[before, "3"] == 100_000.0 and adj.loc[before, "3"] == 80_000.0     # spin-off: product too low
+    assert dvol.loc[after, "3"] == 80_000.0 and adj.loc[after, "3"] == 80_000.0
+    P = load_study_panel(build_study_panel(out, tmp_path / "processed"))
+    j = list(P.permnos).index(3)
+    expect = dvol["3"].astype(float).rolling(21, min_periods=5).mean().to_numpy()
+    np.testing.assert_allclose(P.adv[:, j], expect, rtol=1e-6)
+    assert P.adv[-1, j] == pytest.approx(90_000.0)   # 5 x 100,000 and 5 x 80,000; the adjusted product gave 80,000
+    (out / "panel_dvol.parquet").unlink()
+    with pytest.raises(FileNotFoundError, match="panel_dvol"):
+        build_study_panel(out, tmp_path / "processed_again")
 
 
 def test_kalman_basket_recovers_weights():

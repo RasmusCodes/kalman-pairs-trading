@@ -1,0 +1,24 @@
+[
+ {
+  "run_at": "2026-11-29T08:29:38Z",
+  "prereg_sha256": "62554a91ac9900e4e07edd7c3c77c7946037f0c1f05e223fcc018b6715211584",
+  "configs": {
+   "static": "STATIC|vol",
+   "engle_granger": "EG|fixed",
+   "rolling": "ROLL250|fixed",
+   "kalman_hedge": "KF-d1e-06|fixed",
+   "kalman_spread": "KF-SPREAD|fixed"
+  }
+ },
+ {
+  "run_at": "2026-12-03T20:09:43Z",
+  "prereg_sha256": "41082c2c6dc670237d2c26b0a8ca4e9366aaaa9bab44e56d454ccd742aea8134",
+  "configs": {
+   "static": "STATIC|vol",
+   "engle_granger": "EG|fixed",
+   "rolling": "ROLL250|fixed",
+   "kalman_hedge": "CHAN-d0.0001|fixed",
+   "kalman_spread": "KF-SPREAD|fixed"
+  }
+ }
+]

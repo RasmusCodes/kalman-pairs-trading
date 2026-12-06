@@ -20,5 +20,16 @@
    "kalman_hedge": "CHAN-d0.0001|fixed",
    "kalman_spread": "KF-SPREAD|fixed"
   }
+ },
+ {
+  "run_at": "2026-12-06T06:00:52Z",
+  "prereg_sha256": "41082c2c6dc670237d2c26b0a8ca4e9366aaaa9bab44e56d454ccd742aea8134",
+  "configs": {
+   "static": "STATIC|vol",
+   "engle_granger": "EG|fixed",
+   "rolling": "ROLL250|fixed",
+   "kalman_hedge": "CHAN-d0.0001|fixed",
+   "kalman_spread": "KF-SPREAD|fixed"
+  }
  }
 ]

@@ -11,7 +11,7 @@
   {
    "experiment_id": "kpt-1546f1d37b46",
    "name": "CRSP test kalman_spread: KF-SPREAD (fixed rule)",
-   "evidence": "out-of-sample test (pre-registered; corrected second look, Amendment 2)",
+   "evidence": "out-of-sample test (pre-registered; corrected run, third look: Amendments 2 and 3)",
    "files": [
     "kpt-1546f1d37b46.json",
     "kpt-1546f1d37b46_daily.csv",
@@ -37,7 +37,7 @@
   {
    "experiment_id": "kpt-6712d6c88d29",
    "name": "CRSP test static: STATIC (vol rule)",
-   "evidence": "out-of-sample test (pre-registered; corrected second look, Amendment 2)",
+   "evidence": "out-of-sample test (pre-registered; corrected run, third look: Amendments 2 and 3)",
    "files": [
     "kpt-6712d6c88d29.json",
     "kpt-6712d6c88d29_daily.csv",
@@ -47,7 +47,7 @@
   {
    "experiment_id": "kpt-6eb5596d4412",
    "name": "CRSP test rolling: ROLL250 (fixed rule)",
-   "evidence": "out-of-sample test (pre-registered; corrected second look, Amendment 2)",
+   "evidence": "out-of-sample test (pre-registered; corrected run, third look: Amendments 2 and 3)",
    "files": [
     "kpt-6eb5596d4412.json",
     "kpt-6eb5596d4412_daily.csv",
@@ -65,7 +65,7 @@
   {
    "experiment_id": "kpt-9aedd70ce9d1",
    "name": "CRSP pre-registered hypotheses H1-H3",
-   "evidence": "out-of-sample test (pre-registered; corrected second look, Amendment 2)",
+   "evidence": "out-of-sample test (pre-registered; corrected run, third look: Amendments 2 and 3)",
    "files": [
     "kpt-9aedd70ce9d1.json"
    ]
@@ -73,7 +73,7 @@
   {
    "experiment_id": "kpt-a237f2c82fa4",
    "name": "CRSP test kalman_hedge: CHAN-d0.0001 (fixed rule)",
-   "evidence": "out-of-sample test (pre-registered; corrected second look, Amendment 2)",
+   "evidence": "out-of-sample test (pre-registered; corrected run, third look: Amendments 2 and 3)",
    "files": [
     "kpt-a237f2c82fa4.json",
     "kpt-a237f2c82fa4_daily.csv",
@@ -83,11 +83,19 @@
   {
    "experiment_id": "kpt-a4ed2956eeb3",
    "name": "CRSP test engle_granger: EG (fixed rule)",
-   "evidence": "out-of-sample test (pre-registered; corrected second look, Amendment 2)",
+   "evidence": "out-of-sample test (pre-registered; corrected run, third look: Amendments 2 and 3)",
    "files": [
     "kpt-a4ed2956eeb3.json",
     "kpt-a4ed2956eeb3_daily.csv",
     "kpt-a4ed2956eeb3_qros-run.json"
+   ]
+  },
+  {
+   "experiment_id": "kpt-a8315c5c63ce",
+   "name": "CRSP second look (superseded: dollar volume from adjusted close x adjusted volume)",
+   "evidence": "out-of-sample test, second look - superseded by the dollar-volume correction (Amendment 3)",
+   "files": [
+    "kpt-a8315c5c63ce.json"
    ]
   },
   {
@@ -110,6 +118,8 @@
   "crsp_test_hedge_quality.csv",
   "crsp_test_mle_process_noise.json",
   "crsp_test_pairs_summary.csv",
+  "crsp_test_second_vs_corrected_families.csv",
+  "crsp_test_second_vs_corrected_hypotheses.csv",
   "synthetic_break_detection.csv",
   "synthetic_post_break.csv",
   "synthetic_tracking_trading.csv"

@@ -10,6 +10,8 @@ Panels written to ``out_dir`` (index = trading date, columns = PERMNO as text):
     panel_prc     |PRC|, the RAW closing price (what an order is placed at; used for commissions and price filters)
     panel_close   |PRC| / CFACPR, split-adjusted close     panel_open / panel_bid / panel_ask: same adjustment
     panel_volume  VOL x CFACSHR (split-adjusted shares)    panel_mcap: |PRC| x SHROUT / 1000 ($ millions)
+    panel_dvol    |PRC| x VOL, the traded dollar volume. panel_close x panel_volume is |PRC| x VOL x CFACSHR / CFACPR,
+                  which differs from it wherever the two factors differ (spin-offs, rights issues)
     panel_tr      RET (CRSP codes below -100% -> missing) with each DAILY delisting return (crsp.dsedelist) booked on
                   the first trading day after the last trade, or on the delisting date if later (Shumway 1997 fill for
                   performance delistings without a return)
@@ -194,7 +196,7 @@ def build_panels(raw_dir, out_dir, siccodes=None, log=print, dsf_dir=None, permn
     permnos = pd.Index(np.unique(keys["permno"].to_numpy()))
     sids = [str(p) for p in permnos]
     shape = (len(cal), len(permnos))
-    arr = {k: np.full(shape, np.nan) for k in ("tr", "prc", "close", "open", "bid", "ask", "volume", "mcap")}
+    arr = {k: np.full(shape, np.nan) for k in ("tr", "prc", "close", "open", "bid", "ask", "volume", "dvol", "mcap")}
     for f in files:
         d = _load(f, ["permno", "date", "prc", "ret", "vol", "shrout", "openprc", "bid", "ask", "cfacpr", "cfacshr"])
         i = cal.get_indexer(d["date"].astype("datetime64[ns]"))
@@ -213,6 +215,7 @@ def build_panels(raw_dir, out_dir, siccodes=None, log=print, dsf_dir=None, permn
         arr["bid"][i, j] = adj(d["bid"]).to_numpy()
         arr["ask"][i, j] = adj(d["ask"]).to_numpy()
         arr["volume"][i, j] = (d["vol"] * d["cfacshr"]).where(d["vol"] >= 0).to_numpy()
+        arr["dvol"][i, j] = (px * d["vol"]).where((px > 0) & (d["vol"] >= 0)).to_numpy()
         arr["mcap"][i, j] = (px * d["shrout"] / 1000.0).where(px > 0).to_numpy()
     ev = booking_dates(keys, delisting_events(dl, names), cal)
     hit = ev.dropna(subset=["book_date"])
@@ -255,11 +258,15 @@ def build_panels(raw_dir, out_dir, siccodes=None, log=print, dsf_dir=None, permn
     return diag
 
 
-def verify(new_dir, ref_dir, fields=("tr", "close", "open", "bid", "ask", "volume", "mcap", "member")) -> dict:
-    """Cell-by-cell comparison of a fresh build with an existing panel directory on their common dates x PERMNOs."""
+def verify(new_dir, ref_dir, fields=("tr", "close", "open", "bid", "ask", "volume", "dvol", "mcap", "member")) -> dict:
+    """Cell-by-cell comparison of a fresh build with an existing panel directory on their common dates x PERMNOs
+    (a field whose file is missing in either directory is reported as skipped)."""
     new_dir, ref_dir = pathlib.Path(new_dir), pathlib.Path(ref_dir)
     rep = {}
     for f in fields:
+        if not ((new_dir / f"panel_{f}.parquet").exists() and (ref_dir / f"panel_{f}.parquet").exists()):
+            rep[f] = {"skipped": "file missing in one of the directories"}
+            continue
         a = pd.read_parquet(new_dir / f"panel_{f}.parquet")
         b = pd.read_parquet(ref_dir / f"panel_{f}.parquet")
         rows = a.index.intersection(b.index)

@@ -1,0 +1,306 @@
+{
+ "run_at": "2026-12-03T20:09:43Z",
+ "prereg_sha256": "41082c2c6dc670237d2c26b0a8ca4e9366aaaa9bab44e56d454ccd742aea8134",
+ "frozen": {
+  "created_at": "2026-12-03T20:09:22Z",
+  "prereg_sha256": "41082c2c6dc670237d2c26b0a8ca4e9366aaaa9bab44e56d454ccd742aea8134",
+  "package_version": "1.0.0",
+  "model_versions": {
+   "kalman_filter": "1.0",
+   "dynreg": "1.0",
+   "pci": "1.0",
+   "static_ols": "1.0",
+   "rolling_ols": "1.0",
+   "engle_granger": "1.0",
+   "ou": "1.0",
+   "breaks": "1.0",
+   "backtest": "1.0",
+   "export_schema": "1.0",
+   "signals": "1.1"
+  },
+  "selection_metric": "net Sharpe on the validation split",
+  "families": {
+   "static": {
+    "spec": "STATIC",
+    "rule": "vol",
+    "val_sharpe": 0.2814158226983482,
+    "val_n_trades": 336
+   },
+   "engle_granger": {
+    "spec": "EG",
+    "rule": "fixed",
+    "val_sharpe": 0.3958561241083845,
+    "val_n_trades": 46
+   },
+   "rolling": {
+    "spec": "ROLL250",
+    "rule": "fixed",
+    "val_sharpe": 0.43961079889394866,
+    "val_n_trades": 386
+   },
+   "kalman_hedge": {
+    "spec": "CHAN-d0.0001",
+    "rule": "fixed",
+    "val_sharpe": 0.8791634341107738,
+    "val_n_trades": 116
+   },
+   "kalman_spread": {
+    "spec": "KF-SPREAD",
+    "rule": "fixed",
+    "val_sharpe": 0.6465689161178814,
+    "val_n_trades": 56
+   }
+  }
+ },
+ "tests": [
+  {
+   "hypothesis": "H1",
+   "a": "kalman_hedge",
+   "b": "rolling",
+   "spec_a": "CHAN-d0.0001",
+   "spec_b": "ROLL250",
+   "sharpe_a": 0.08934827124365076,
+   "sharpe_b": 0.08721306283227181,
+   "diff": 0.0021352084113789443,
+   "pvalue": 0.9965,
+   "ci95": [
+    -0.5780277347192926,
+    0.6070996197430796
+   ],
+   "B": 2000,
+   "T": 3016,
+   "corr": 0.3828034355360549,
+   "p_holm": 1.0,
+   "supported": false
+  },
+  {
+   "hypothesis": "H2",
+   "a": "kalman_hedge",
+   "b": "static",
+   "spec_a": "CHAN-d0.0001",
+   "spec_b": "STATIC",
+   "sharpe_a": 0.08934827124365076,
+   "sharpe_b": -0.2461341285993708,
+   "diff": 0.3354823998430216,
+   "pvalue": 0.2845,
+   "ci95": [
+    -0.26624179974189527,
+    0.9368060325372265
+   ],
+   "B": 2000,
+   "T": 3016,
+   "corr": 0.3495691006545845,
+   "p_holm": 0.8534999999999999,
+   "supported": false
+  },
+  {
+   "hypothesis": "H3",
+   "a": "kalman_spread",
+   "b": "rolling",
+   "spec_a": "KF-SPREAD",
+   "spec_b": "ROLL250",
+   "sharpe_a": 0.01015799027049254,
+   "sharpe_b": 0.08721306283227181,
+   "diff": -0.07705507256177928,
+   "pvalue": 0.8175,
+   "ci95": [
+    -0.6640683470525579,
+    0.5189912314131326
+   ],
+   "B": 2000,
+   "T": 3016,
+   "corr": 0.3466832191606254,
+   "p_holm": 1.0,
+   "supported": false
+  }
+ ],
+ "summary": {
+  "static": {
+   "start": "2013-01-08",
+   "end": "2024-12-31",
+   "days": 3016,
+   "ann_return": -0.008648438215673902,
+   "ann_vol": 0.035137094822599135,
+   "sharpe": -0.2461341285993708,
+   "sharpe_se": 0.2888815892728176,
+   "total_return": -0.10496823445870318,
+   "max_drawdown": -0.14638192589837706,
+   "avg_gross_leverage": 0.6695743948826413,
+   "time_in_market": 0.9960212201591512,
+   "avg_open_pairs": 6.560344827586207,
+   "sortino": -0.3425328890004946,
+   "calmar": -0.05908132552975099,
+   "n_trades": 582,
+   "trades_per_year": 48.62864721485411,
+   "win_rate": 0.44673539518900346,
+   "avg_trade_ret_on_gross": -0.001786784050325887,
+   "median_holding_days": 32.0,
+   "cost_spread_bps_yr": 10.823932443474536,
+   "cost_slippage_bps_yr": 9.815165270171324,
+   "cost_impact_bps_yr": 38.84172108565308,
+   "cost_commission_bps_yr": 7.373496183436262,
+   "borrow_bps_yr": 8.477734304939343,
+   "exit_reasons": {
+    "window_end": 192,
+    "stop_z": 171,
+    "time_stop": 129,
+    "converged": 89,
+    "leg_stopped_trading": 1
+   },
+   "cost_total_bps_yr": 66.8543149827352,
+   "turnover_yr": 9.815165270171327,
+   "rejected": {
+    "max_name_weight": 1054
+   }
+  },
+  "engle_granger": {
+   "start": "2013-01-08",
+   "end": "2024-12-31",
+   "days": 3016,
+   "ann_return": -0.002283750692273437,
+   "ann_vol": 0.008226043847196633,
+   "sharpe": -0.27762442489918415,
+   "sharpe_se": 0.2860191343081661,
+   "total_return": -0.02735646570603456,
+   "max_drawdown": -0.031287015216665215,
+   "avg_gross_leverage": 0.08076255549953795,
+   "time_in_market": 0.5308355437665783,
+   "avg_open_pairs": 0.7984084880636605,
+   "sortino": -0.3678471517276341,
+   "calmar": -0.07299356223207204,
+   "n_trades": 100,
+   "trades_per_year": 8.355437665782492,
+   "win_rate": 0.38,
+   "avg_trade_ret_on_gross": -0.00275200931568792,
+   "median_holding_days": 19.5,
+   "cost_spread_bps_yr": 1.6162048388759966,
+   "cost_slippage_bps_yr": 1.6908054467917906,
+   "cost_impact_bps_yr": 5.701616737709393,
+   "cost_commission_bps_yr": 0.9882374973774362,
+   "borrow_bps_yr": 1.0004366088281886,
+   "exit_reasons": {
+    "stop_z": 51,
+    "window_end": 22,
+    "converged": 19,
+    "time_stop": 8
+   },
+   "cost_total_bps_yr": 9.996864520754617,
+   "turnover_yr": 1.6908054467917908,
+   "rejected": {
+    "max_name_weight": 3
+   }
+  },
+  "rolling": {
+   "start": "2013-01-08",
+   "end": "2024-12-31",
+   "days": 3016,
+   "ann_return": 0.003027499283174846,
+   "ann_vol": 0.034713828236915996,
+   "sharpe": 0.08721306283227181,
+   "sharpe_se": 0.2895772407276082,
+   "total_return": 0.029443234631668425,
+   "max_drawdown": -0.11436206128508353,
+   "avg_gross_leverage": 0.6580144524127541,
+   "time_in_market": 0.9963527851458885,
+   "avg_open_pairs": 6.48607427055703,
+   "sortino": 0.12256542372049321,
+   "calmar": 0.026472933848471377,
+   "n_trades": 635,
+   "trades_per_year": 53.05702917771883,
+   "win_rate": 0.5748031496062992,
+   "avg_trade_ret_on_gross": 0.0005605757027123062,
+   "median_holding_days": 27.0,
+   "cost_spread_bps_yr": 11.633823361310375,
+   "cost_slippage_bps_yr": 10.700320406743122,
+   "cost_impact_bps_yr": 46.569758948005834,
+   "cost_commission_bps_yr": 7.817044628834593,
+   "borrow_bps_yr": 8.115020814075516,
+   "exit_reasons": {
+    "converged": 340,
+    "window_end": 149,
+    "time_stop": 91,
+    "stop_z": 54,
+    "leg_stopped_trading": 1
+   },
+   "cost_total_bps_yr": 76.72094734489393,
+   "turnover_yr": 10.700320406743122,
+   "rejected": {
+    "max_name_weight": 963
+   }
+  },
+  "kalman_hedge": {
+   "start": "2013-01-08",
+   "end": "2024-12-31",
+   "days": 3016,
+   "ann_return": 0.0013660554916164187,
+   "ann_vol": 0.015289109376176018,
+   "sharpe": 0.08934827124365076,
+   "sharpe_se": 0.2898810116241939,
+   "total_return": 0.015062332504156783,
+   "max_drawdown": -0.035385134011279074,
+   "avg_gross_leverage": 0.13807114359434242,
+   "time_in_market": 0.7125331564986738,
+   "avg_open_pairs": 1.3693633952254642,
+   "sortino": 0.1249089364751786,
+   "calmar": 0.03860535023495986,
+   "n_trades": 167,
+   "trades_per_year": 13.953580901856764,
+   "win_rate": 0.5988023952095808,
+   "avg_trade_ret_on_gross": 0.0009451455593025658,
+   "median_holding_days": 18.0,
+   "cost_spread_bps_yr": 3.2006665029351,
+   "cost_slippage_bps_yr": 2.7976039276923124,
+   "cost_impact_bps_yr": 12.304371215691539,
+   "cost_commission_bps_yr": 2.147036952332898,
+   "borrow_bps_yr": 1.6482196144936974,
+   "exit_reasons": {
+    "converged": 109,
+    "window_end": 34,
+    "stop_z": 15,
+    "time_stop": 9
+   },
+   "cost_total_bps_yr": 20.44967859865185,
+   "turnover_yr": 2.797603927692313,
+   "rejected": {
+    "max_name_weight": 74
+   }
+  },
+  "kalman_spread": {
+   "start": "2013-01-08",
+   "end": "2024-12-31",
+   "days": 3016,
+   "ann_return": 0.00013612804518411552,
+   "ann_vol": 0.013401080485334524,
+   "sharpe": 0.01015799027049254,
+   "sharpe_se": 0.28903010843936483,
+   "total_return": 0.0005552155246193458,
+   "max_drawdown": -0.05585241278950248,
+   "avg_gross_leverage": 0.10179847293865543,
+   "time_in_market": 0.5268567639257294,
+   "avg_open_pairs": 0.9920424403183024,
+   "sortino": 0.014565659715336661,
+   "calmar": 0.0024372813704066324,
+   "n_trades": 101,
+   "trades_per_year": 8.438992042440319,
+   "win_rate": 0.4752475247524752,
+   "avg_trade_ret_on_gross": 0.0001737394925963713,
+   "median_holding_days": 25.0,
+   "cost_spread_bps_yr": 1.9606513941325099,
+   "cost_slippage_bps_yr": 1.7159378761806758,
+   "cost_impact_bps_yr": 7.318592674557404,
+   "cost_commission_bps_yr": 1.245661412292472,
+   "borrow_bps_yr": 1.2972321005320708,
+   "exit_reasons": {
+    "window_end": 36,
+    "converged": 30,
+    "time_stop": 19,
+    "stop_z": 16
+   },
+   "cost_total_bps_yr": 12.240843357163063,
+   "turnover_yr": 1.7159378761806758,
+   "rejected": {
+    "max_name_weight": 5
+   }
+  }
+ }
+}
