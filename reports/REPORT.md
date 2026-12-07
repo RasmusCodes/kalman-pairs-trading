@@ -23,8 +23,8 @@ study re-validated and the test split evaluated a second time (Amendment 2). Thi
 keeps the first look for comparison (section 3). The conclusion did not change: no hypothesis was supported in any
 evaluation. A smaller correction followed on 5 December (Amendment 3): the impact cost's dollar volume had been
 understated before spin-offs. Validation froze the same configurations and the test split was evaluated a third time,
-with the same trades. This report gives that run; no test Sharpe ratio moved by as much as 0.001 and no hypothesis
-result changed (section 11).
+with the same trades. This report gives that run; no registered strategy's test Sharpe ratio moved by as much as
+0.001, the exploratory backtests moved by at most 0.003, and no hypothesis result changed (section 11).
 
 ## 1. Question and design
 
@@ -280,7 +280,8 @@ q/h), synthetic experiments, CAT basket and case studies do not use ADV. Validat
 every family, and the five frozen configurations' validation Sharpe ratios rose by 0.002 to 0.009, so the frozen
 choices did not change. The test split was then evaluated a third time with those configurations and the same
 signals. Every family entered and exited the same pairs on the same days; only impact costs fell, by 0.07% to 0.37% of
-each family's impact cost. Nothing was chosen on the test split.
+each family's impact cost. The exploratory backtests made the same number of trades, and their Sharpe ratios moved by
+at most 0.003 (the largest move: maximum likelihood, -1.0169 to -1.0143). Nothing was chosen on the test split.
 `docs/PREREGISTRATION.md` is not edited, because its SHA-256 (41082c2c...) identifies the registered design in the frozen
 configuration, the holdout ledger and every export. This amendment is recorded here and in DATA.md instead.
 
@@ -319,8 +320,8 @@ to +0.75); gross Sharpe ratios; the share of Sharpe taken by costs (0.10-0.24); 
 and 1.4x); the break-alarm exits (S3); the same-close range (+0.02 to +0.32); hedge quality; and everything outside
 the CRSP backtests.
 
-**Conclusion: unchanged.** No hypothesis is supported, the same configurations are frozen, and every test Sharpe
-moved by less than 0.001.
+**Conclusion: unchanged.** No hypothesis is supported, the same configurations are frozen, and every registered test
+Sharpe moved by less than 0.001 (the exploratory backtests by at most 0.003).
 
 **Files.** The corrected `scripts/pull_crsp_wrds.py build` rebuilt the panels from the same local CRSP files as on
 3 December (no new download); every earlier panel came out identical cell by cell, and only the new `panel_dvol` was

@@ -37,9 +37,10 @@ Kalman hedge. A smaller fix then led to the third evaluation:
 
 **Amendment 3 (5 December 2026).** The impact cost's dollar volume had been the split-adjusted price times the
 split-adjusted volume, which understates traded dollar volume before spin-offs. With |PRC| x VOL, validation froze the
-same configurations and the third evaluation of the test split made the same trades; every test Sharpe ratio moved by
-less than 0.001 and the table above did not change. The validation winner's Sharpe rose from 0.88 to 0.89 and the MLE
-filter's test Sharpe from -1.02 to -1.01
+same configurations and the third evaluation of the test split made the same trades; the five registered strategies'
+test Sharpe ratios moved by less than 0.001 and the table above did not change. The validation winner's Sharpe rose
+from 0.88 to 0.89. The exploratory backtests on the test years moved by at most 0.003, enough to take the MLE filter's
+test Sharpe from -1.02 to -1.01
 ([report, section 11](reports/REPORT.md#11-the-dollar-volume-correction-amendment-3)).
 
 | Research question | What the evidence says | Evidence |

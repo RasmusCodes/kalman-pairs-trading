@@ -108,16 +108,28 @@ def main():
     same_n = all(second["summary"][f]["n_trades"] == summ[f]["n_trades"] for f in FAMS)
     move = max(abs(summ[f]["sharpe"] - second["summary"][f]["sharpe"]) for f in FAMS)
     verdicts = [x["supported"] for x in second["tests"]] == [x["supported"] for x in tests]
+    # the exploratory test-period backtests (S1, S2, S3, S6) moved more than the registered ones: say how much
+    ex = pd.read_csv(CRSP / "explore_table.csv")
+    ex_second = pd.read_csv(CRSP / "archive_v3_adjusted_dollar_volume" / "explore_table.csv")
+    keys = ["analysis", "spec", "rule", "costs", "family", "cost_mult", "execution"]
+    pair = ex.assign(**{k: ex[k].astype(str) for k in keys}).merge(
+        ex_second.assign(**{k: ex_second[k].astype(str) for k in keys}), on=keys, how="outer",
+        suffixes=("", "_second"), indicator=True, validate="one_to_one")
+    if not (pair["_merge"] == "both").all():
+        raise SystemExit("explore_table.csv rows differ from the archived second look's")
+    emove = float((pair["sharpe"] - pair["sharpe_second"]).abs().max())
+    e_same_n = bool((pair["n_trades"] == pair["n_trades_second"]).all())
     amendment3 = (
         "Amendment 3 (5 Dec 2026): the impact cost and the cost-aware threshold had used adjusted close x adjusted "
         "volume as dollar volume, which understated traded value before spin-offs; it is now |PRC| x VOL. "
         + ("Validation froze the same configurations" if same_frozen else "Validation froze different configurations")
         + (", the test made the same number of trades" if same_n else ", trade counts changed")
-        + f" and no test Sharpe ratio moved by more than {np.ceil(move * 1000) / 1000:.3f}"
+        + f" and no registered strategy's test Sharpe ratio moved by more than {np.ceil(move * 1000) / 1000:.3f}"
+        + f" (exploratory backtests on the test years: at most {np.ceil(emove * 1000) / 1000:.3f}, "
+        + ("same trade counts)" if e_same_n else "trade counts changed)")
         + ("; the hypothesis results are unchanged. The test split has now been evaluated three times."
            if verdicts else "; a hypothesis result changed. The test split has now been evaluated three times."))
     val = pd.read_csv(CRSP / "validation_table.csv")
-    ex = pd.read_csv(CRSP / "explore_table.csv")
     hq = pd.read_csv(ROOT / "exports" / "tables" / "crsp_test_hedge_quality.csv")
     s7 = json.loads((ROOT / "exports" / "tables" / "crsp_test_mle_process_noise.json").read_text())
     pairs_sum = pd.read_csv(ROOT / "exports" / "tables" / "crsp_test_pairs_summary.csv").iloc[0].to_dict()
